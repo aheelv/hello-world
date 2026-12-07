@@ -116,6 +116,20 @@
       ]
     },
     {
+      "group": "teaching",
+      "groupName": "教学建设",
+      "name": "教创赛资料库 · 教学创新大赛作品检索",
+      "desc": "全国高校教师教学创新大赛获奖与参赛作品结构化检索：417 条记录覆盖新文科、管理、大数据与运筹学方向，支持五维筛选、关键词检索、详情来源跳转与 CSV 导出。",
+      "url": "jiaochuang-sai/",
+      "rawUrl": "jiaochuang-sai/",
+      "tags": [
+        "417 条作品",
+        "5 维筛选",
+        "来源可核对"
+      ],
+      "featured": false
+    },
+    {
       "group": "agents",
       "groupName": "交互课件",
       "name": "运筹学 · 交互式课件中心",
