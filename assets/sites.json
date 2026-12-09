@@ -72,6 +72,12 @@
       "no": "12",
       "name": "功法资料库",
       "desc": "中国养生功法公开资料库：公开文献线索索引、传承脉络与可核对来源清单，VitePress 多页静态站。"
+    },
+    {
+      "id": "bdpan",
+      "no": "13",
+      "name": "网盘资源库",
+      "desc": "基于百度网盘全量检索整理的资源目录：视频按系列合并、文档按内容分类，均支持搜索与筛选。"
     }
   ],
   "items": [
@@ -1084,6 +1090,48 @@
         "VitePress"
       ],
       "featured": false
+    },
+    {
+      "group": "bdpan",
+      "groupName": "网盘资源库",
+      "name": "百度网盘视频资源库",
+      "desc": "2101 个视频系列、15025 个视频文件的全量目录：同一内容的不同分集合并为系列条目，支持 10 类筛选、关键词搜索与渐进加载。",
+      "url": "pan-video/",
+      "rawUrl": "pan-video/",
+      "tags": [
+        "2101 系列",
+        "15025 视频",
+        "10 分类"
+      ],
+      "featured": true
+    },
+    {
+      "group": "bdpan",
+      "groupName": "网盘资源库",
+      "name": "百度网盘文档资料库",
+      "desc": "5631 个资料合集、29037 个文档按 9 类整理，已剔除程序中间文件；支持搜索、分类筛选与合集展开。",
+      "url": "pan-docs/",
+      "rawUrl": "pan-docs/",
+      "tags": [
+        "5631 合集",
+        "29037 文档",
+        "9 分类"
+      ],
+      "featured": true
+    },
+    {
+      "group": "writing",
+      "groupName": "科研写作与发表教程",
+      "name": "SCI / SSCI 论文写作 · 动态演示教程",
+      "desc": "85 页 reveal.js 幻灯片，8 章覆盖选题、研究设计、逐章写作、投稿、同行评审与修回重投，含自查点与句式模板。",
+      "url": "sci-tutorial/",
+      "rawUrl": "sci-tutorial/",
+      "tags": [
+        "85 页",
+        "8 章",
+        "reveal.js"
+      ],
+      "featured": true
     }
   ],
   "sites": [
