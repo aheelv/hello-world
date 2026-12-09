@@ -1,0 +1,49 @@
+name: Assemble large pages
+
+# 触发：仅当出现 .assemble/READY 标记文件时运行（保证所有分片已就位）
+on:
+  push:
+    paths:
+      - '.assemble/READY'
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Rebuild pages from base64 chunks
+        run: |
+          python3 - <<'PY'
+          import base64, pathlib
+          root = pathlib.Path('.assemble')
+          groups = {}
+          for p in sorted(root.glob('*.b64.*')):
+              target = p.name.split('.b64.')[0].replace('@', '/')
+              groups.setdefault(target, []).append(p)
+          for target, parts in groups.items():
+              parts.sort(key=lambda x: x.name)
+              data = b''.join(base64.b64decode(p.read_text().strip()) for p in parts)
+              out = pathlib.Path(target)
+              out.parent.mkdir(parents=True, exist_ok=True)
+              out.write_bytes(data)
+              print(f'{target}: {len(data)} bytes from {len(parts)} parts')
+          PY
+
+      - name: Clean temporary artefacts
+        run: |
+          rm -rf .assemble .probe
+          ls -l pan-video/index.html pan-docs/index.html sci-tutorial/index.html
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "build: assemble pan-video / pan-docs pages from chunks; drop temp files"
+          git push
