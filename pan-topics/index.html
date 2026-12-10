@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>网盘专题资料汇总 · 七个专题</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1f2329;--sub:#646a73;--line:#e5e6eb;
+  --accent:#2563eb;--accent-soft:#eff4ff;--chip:#f2f3f5;--shadow:0 2px 12px rgba(0,0,0,.06);
+  --radius:14px;--warn:#b45309;--warn-bg:#fff7ed;--ok:#0f766e;--ok-bg:#ecfdf5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:14px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 70px}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:10px}
+.crumb a{color:var(--sub)}
+header h1{font-size:27px;margin:0 0 6px;letter-spacing:-.3px}
+header .sub{color:var(--sub);font-size:14px}
+.hero-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.pbtn{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:9px 15px;font-size:13px;font-weight:600}
+.pbtn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.topicnav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.topicnav a{font-size:12.5px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.topicnav a.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);min-width:112px}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat span{color:var(--sub);font-size:12px}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.94);backdrop-filter:blur(8px);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1 1 260px;min-width:220px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;outline:none}
+input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px;font-family:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.chip em{font-style:normal;color:#9aa0a8;margin-left:6px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.chip.on em{color:rgba(255,255,255,.82)}
+.hint{color:var(--sub);font-size:12.5px;margin:8px 0 0}
+section.pgroup{margin:0 0 26px}
+.phead{display:flex;align-items:baseline;gap:10px;margin:18px 0 10px;border-left:4px solid var(--accent);padding-left:10px}
+.phead h2{font-size:17px;margin:0}
+.phead .n{color:var(--sub);font-size:12.5px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+.row[hidden],section.pgroup[hidden]{display:none}
+.row h3{margin:0 0 4px;font-size:15px;font-weight:650;line-height:1.45;word-break:break-word}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-left:8px;vertical-align:2px}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.meta{color:var(--sub);font-size:12.5px;margin-bottom:6px}
+.sum{margin:0 0 8px;color:#3d4450;font-size:13.5px}
+.src{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:#8a9099;word-break:break-all;background:var(--chip);padding:6px 9px;border-radius:8px}
+.legend{background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:14px 18px;margin:22px 0}
+.legend h3{margin:0 0 8px;font-size:14px}
+.legend p{margin:6px 0;color:var(--sub);font-size:13px}
+footer{margin-top:26px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+.empty{display:none;text-align:center;color:var(--sub);padding:40px 0}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.hubcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.hubcard h3{margin:0 0 6px;font-size:17px}
+.hubcard p{color:var(--sub);font-size:13px;margin:0 0 12px;min-height:42px}
+.hubcard .k{font-size:12px;color:var(--accent);font-weight:600}
+@media(max-width:720px){.wrap{padding:20px 14px 60px}header h1{font-size:22px}.stat{flex:1 1 44%;min-width:0}.row{padding:12px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../">数字资源中心</a> / <a href="../pan-docs/">网盘文档资料库</a> / 专题资料汇总</div>
+  <header>
+    <h1>网盘专题资料汇总</h1>
+    <div class="sub">七个专题入口：人工智能、数据分析、量化投资、PPT模板、教学资料、健康养生、国学资料。各页沿用统一版式、分类筛选、搜索排序与页面间跳转。</div>
+    <div class="hero-actions">
+      <a class="pbtn ghost" href="../pan-docs/">← 返回文档资料库</a>
+      <a class="pbtn ghost" href="../">站点首页</a>
+    </div>
+    <nav class="topicnav" aria-label="专题资料页面间跳转">
+      <a href="./" class="on">汇总</a>
+      <a href="./ai/">人工智能资料</a>
+      <a href="./data/">数据分析资料</a>
+      <a href="./quant/">量化投资资料</a>
+      <a href="./ppt/">PPT模板资料</a>
+      <a href="./teaching/">教学资料</a>
+      <a href="./health/">健康养生资料</a>
+      <a href="./guoxue/">国学资料</a>
+    </nav>
+    <div class="stats">
+      <div class="stat"><b>7</b><span>专题资料页</span></div>
+      <div class="stat"><b>6833</b><span>资料合集</span></div>
+      <div class="stat"><b>29687</b><span>文件总数</span></div>
+      <div class="stat"><b>待补充</b><span>网盘分享链接</span></div>
+    </div>
+  </header>
+  <main class="hubgrid">
+      <a class="hubcard" href="./ai/">
+        <div class="k">人工智能资料 →</div>
+        <h3>172 个合集 · 1203 份文件</h3>
+        <p>大模型、AIGC、机器学习、AI 工具与提示词、人工智能课程与书籍等网盘资料合集。</p>
+        <div class="meta">6 个内容分类 · 网盘链接待补充</div>
+      </a>
+      <a class="hubcard" href="./data/">
+        <div class="k">数据分析资料 →</div>
+        <h3>121 个合集 · 1617 份文件</h3>
+        <p>数据分析、数据挖掘、统计学与 SPSS、数据库 SQL、可视化 BI、数学建模与运筹学资料。</p>
+        <div class="meta">7 个内容分类 · 网盘链接待补充</div>
+      </a>
+      <a class="hubcard" href="./quant/">
+        <div class="k">量化投资资料 →</div>
+        <h3>370 个合集 · 3142 份文件</h3>
+        <p>量化投资、证券交易、金融教材、基金理财、宏观经济与投资策略类网盘资料。</p>
+        <div class="meta">6 个内容分类 · 网盘链接待补充</div>
+      </a>
+      <a class="hubcard" href="./ppt/">
+        <div class="k">PPT模板资料 →</div>
+        <h3>1678 个合集 · 6249 份文件</h3>
+        <p>PPT 模板、答辩汇报、教学设计课件、竞赛汇报、学科课件与技术商务演示资料。</p>
+        <div class="meta">6 个内容分类 · 网盘链接待补充</div>
+      </a>
+      <a class="hubcard" href="./teach/">
+        <div class="k">教学资料 →</div>
+        <h3>4322 个合集 · 14932 份文件</h3>
+        <p>高校与中小学教学设计、教案课件、试卷题库、教学竞赛、课程思政及教师培训资料。</p>
+        <div class="meta">7 个内容分类 · 网盘链接待补充</div>
+      </a>
+      <a class="hubcard" href="./health/">
+        <div class="k">健康养生资料 →</div>
+        <h3>120 个合集 · 1398 份文件</h3>
+        <p>中医古籍与经典、方剂验方、养生保健、食疗按摩、男女健康专题与健康科普资料。</p>
+        <div class="meta">6 个内容分类 · 网盘链接待补充</div>
+      </a>
+      <a class="hubcard" href="./guoxue/">
+        <div class="k">国学资料 →</div>
+        <h3>50 个合集 · 1146 份文件</h3>
+        <p>儒释道经典、道藏丹道、诸子历史、诗词文赋、传统文化与民俗命理类网盘资料。</p>
+        <div class="meta">5 个内容分类 · 网盘链接待补充</div>
+      </a>
+  </main>
+  <div class="legend">
+    <h3>使用说明</h3>
+    <p><b>统一结构</b>：每个专题页均含统计概览、专题导航、搜索/格式筛选/分类标签、分类分组条目、来源路径、返回入口与页脚跳转。</p>
+    <p><b>链接口径</b>：原始网盘资料只提供路径元数据，未提供真实分享链接；所有条目的网盘链接统一标注「待补充」，不编造具体 URL。</p>
+  </div>
+  <footer><p>返回：<a href="../pan-docs/">网盘文档资料库</a> · <a href="../">站点首页</a></p></footer>
+</div>
+</body>
+</html>
