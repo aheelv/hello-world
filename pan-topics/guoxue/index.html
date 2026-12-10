@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>国学资料 · 网盘专题资料</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1f2329;--sub:#646a73;--line:#e5e6eb;
+  --accent:#2563eb;--accent-soft:#eff4ff;--chip:#f2f3f5;--shadow:0 2px 12px rgba(0,0,0,.06);
+  --radius:14px;--warn:#b45309;--warn-bg:#fff7ed;--ok:#0f766e;--ok-bg:#ecfdf5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:14px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 70px}
+.crumb{font-size:13px;color:var(--sub);margin-bottom:10px}
+.crumb a{color:var(--sub)}
+header h1{font-size:27px;margin:0 0 6px;letter-spacing:-.3px}
+header .sub{color:var(--sub);font-size:14px}
+.hero-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.pbtn{display:inline-block;background:var(--accent);color:#fff;border-radius:10px;padding:9px 15px;font-size:13px;font-weight:600}
+.pbtn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.topicnav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.topicnav a{font-size:12.5px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.topicnav a.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);min-width:112px}
+.stat b{display:block;font-size:22px;line-height:1.2}
+.stat span{color:var(--sub);font-size:12px}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(245,246,248,.94);backdrop-filter:blur(8px);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1 1 260px;min-width:220px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff;outline:none}
+input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13px;font-family:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.chip em{font-style:normal;color:#9aa0a8;margin-left:6px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.chip.on em{color:rgba(255,255,255,.82)}
+.hint{color:var(--sub);font-size:12.5px;margin:8px 0 0}
+section.pgroup{margin:0 0 26px}
+.phead{display:flex;align-items:baseline;gap:10px;margin:18px 0 10px;border-left:4px solid var(--accent);padding-left:10px}
+.phead h2{font-size:17px;margin:0}
+.phead .n{color:var(--sub);font-size:12.5px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+.row[hidden],section.pgroup[hidden]{display:none}
+.row h3{margin:0 0 4px;font-size:15px;font-weight:650;line-height:1.45;word-break:break-word}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-left:8px;vertical-align:2px}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.meta{color:var(--sub);font-size:12.5px;margin-bottom:6px}
+.sum{margin:0 0 8px;color:#3d4450;font-size:13.5px}
+.src{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11.5px;color:#8a9099;word-break:break-all;background:var(--chip);padding:6px 9px;border-radius:8px}
+.legend{background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:14px 18px;margin:22px 0}
+.legend h3{margin:0 0 8px;font-size:14px}
+.legend p{margin:6px 0;color:var(--sub);font-size:13px}
+footer{margin-top:26px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);padding-top:16px}
+.empty{display:none;text-align:center;color:var(--sub);padding:40px 0}
+.hubgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.hubcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.hubcard h3{margin:0 0 6px;font-size:17px}
+.hubcard p{color:var(--sub);font-size:13px;margin:0 0 12px;min-height:42px}
+.hubcard .k{font-size:12px;color:var(--accent);font-weight:600}
+@media(max-width:720px){.wrap{padding:20px 14px 60px}header h1{font-size:22px}.stat{flex:1 1 44%;min-width:0}.row{padding:12px 14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="../../">数字资源中心</a> / <a href="../../pan-docs/">网盘文档资料库</a> / <a href="../">专题资料汇总</a> / 国学资料</div>
+  <header>
+    <h1>国学资料</h1>
+    <div class="sub">儒释道经典、道藏丹道、诸子历史、诗词文赋、传统文化与民俗命理类网盘资料。　本页按内容分类、组内按名称排序；来源路径可定位到网盘，具体分享链接待补充，未编造。</div>
+    <div class="hero-actions">
+      <a class="pbtn ghost" href="../">← 返回专题汇总</a>
+      <a class="pbtn ghost" href="../../pan-docs/">返回文档资料库</a>
+      <a class="pbtn ghost" href="../../">站点首页</a>
+    </div>
+    <nav class="topicnav" aria-label="专题资料页面间跳转">
+      <a href="../">汇总</a>
+      <a href="../ai/">人工智能资料</a>
+      <a href="../data/">数据分析资料</a>
+      <a href="../quant/">量化投资资料</a>
+      <a href="../ppt/">PPT模板资料</a>
+      <a href="../teaching/">教学资料</a>
+      <a href="../health/">健康养生资料</a>
+      <a href="../guoxue/" class="on">国学资料</a>
+    </nav>
+    <div class="stats">
+      <div class="stat"><b>50</b><span>资料合集</span></div>
+      <div class="stat"><b>1146</b><span>文件总数</span></div>
+      <div class="stat"><b>5</b><span>内容分类</span></div>
+      <div class="stat"><b>PDF</b><span>主要格式</span></div>
+      <div class="stat"><b>6.9 GB</b><span>资料体量</span></div>
+      <div class="stat"><b>待补充</b><span>网盘分享链接</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="搜索名称、分类、摘要或来源路径…" autocomplete="off">
+      <select id="ext"><option value="all">全部格式</option>
+        <option value="DOC">DOC</option>
+        <option value="PDF">PDF</option>
+        <option value="TXT">TXT</option>
+      </select>
+      <select id="sort">
+        <option value="cat">分类 → 名称</option>
+        <option value="name">仅按名称</option>
+        <option value="count">按文件数（多→少）</option>
+        <option value="path">按来源路径</option>
+      </select>
+    </div>
+    <div class="chips" id="cats">
+      <button class="chip on" data-cat="all">全部分类<em>50</em></button>
+      <button class="chip" data-cat="道藏与丹道">道藏与丹道<em>27</em></button>
+<button class="chip" data-cat="儒释道经典">儒释道经典<em>9</em></button>
+<button class="chip" data-cat="其他国学资料">其他国学资料<em>6</em></button>
+<button class="chip" data-cat="国学合集与工具书">国学合集与工具书<em>5</em></button>
+<button class="chip" data-cat="传统文化与民俗">传统文化与民俗<em>3</em></button>
+    </div>
+    <p class="hint" id="hint">共 50 个合集 · 1146 份文件</p>
+  </div>
+
+  <main id="list"></main>
+  <p class="empty" id="empty">没有匹配的资料，试试更短的关键词或切换分类。</p>
+
+  <div class="legend">
+    <h3>字段与口径说明</h3>
+    <p><b>条目粒度</b>：以网盘中的资料合集（通常为同一目录/同一主题的一组文件）为一条，显示合集名称、内容分类、文件数、主要格式、摘要与来源位置。</p>
+    <p><b>网盘链接</b>：本页不编造具体分享链接；所有条目均标注「待补充」，可凭来源路径到百度网盘定位。如需对外分享，请另行生成真实分享链接后替换。</p>
+    <p><b>摘要</b>：依据合集名称、目录路径与文件名推断，未逐份打开正文核验；示例文件名仅用于帮助识别。</p>
+  </div>
+
+  <footer>
+    <p>数据来源：百度网盘文档资料合集（去重后 6833 个专题条目池中的「国学资料」子集）。生成时间：2026-12-11。</p>
+    <p>返回：<a href="../">专题汇总</a> · <a href="../../pan-docs/">文档资料库</a> · <a href="../../">站点首页</a></p>
+  </footer>
+</div>
+
+<script id="data" type="application/json">[{"n":"bak","c":"传统文化与民俗","e":"PDF","f":14,"z":395598994,"d":"/bak","s":"传统文化与民俗类资料合集，位于 /bak，共 14 份文件（主要为 PDF）。示例：2010绝版珍藏家居风水大全、578295Scala编程完整版。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"pdf","c":"传统文化与民俗","e":"PDF","f":6,"z":101873087,"d":"/Downloads/pdf","s":"传统文化与民俗类资料合集，位于 /Downloads/pdf，共 6 份文件（主要为 PDF）。示例：万万没想到[www.j9p.com]、备孕怀孕营养胎教全书[www.j9p.com]。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"其他","c":"传统文化与民俗","e":"PDF","f":5,"z":81993483,"d":"/100book/其他","s":"传统文化与民俗类资料合集，位于 /100book/其他，共 5 份文件（主要为 PDF）。示例：[阴阳双修法诀(修炼部)].李国兴.手抄版、只有偏执狂才能生存。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"100book","c":"儒释道经典","e":"PDF","f":32,"z":667898020,"d":"/100book","s":"儒释道经典类资料合集，位于 /100book，共 32 份文件（主要为 PDF）。示例：[投资者的圣经：证券分析].（美）本杰明·格雷厄姆&戴维·多德.扫描版、《汉魏两晋南。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"qq","c":"儒释道经典","e":"PDF","f":121,"z":797838424,"d":"/常用软件/qq","s":"儒释道经典类资料合集，位于 /常用软件/qq，共 121 份文件（主要为 PDF）。示例：(道家)- 仙術秘庫、--内功的本质~（修).。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"【c780702】作品合集","c":"儒释道经典","e":"TXT","f":6,"z":661645,"d":"/htxt/txt/作者合集/【c780702】作品合集","s":"儒释道经典类资料合集，位于 /htxt/txt/作者合集/【c780702】作品合集，共 6 份文件（主要为 TXT）。示例：【亡国公主的下场】【更新至2章】作者：c780702、【捕抓女奴─佛克英神殿】【完结。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"丹道周天","c":"儒释道经典","e":"DOC","f":6,"z":479232,"d":"/常用软件/qq/丹道周天","s":"儒释道经典类资料合集，位于 /常用软件/qq/丹道周天，共 6 份文件（主要为 DOC）。示例：《庄子》中散在的修真要诀、传统内丹学的基本修炼方法（一）。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"佛学","c":"儒释道经典","e":"TXT","f":7,"z":542536,"d":"/心理及其他/《南怀瑾著述大全共58本》全（TXT）作者：南怀瑾/佛学","s":"儒释道经典类资料合集，位于 /心理及其他/《南怀瑾著述大全共58本》全（TXT）作者：南怀瑾/佛学，共 7 份文件（主要为 TXT）。示例：《维摩精舍丛书》之《中庸胜唱》、《维摩精舍丛书》之《榴窗随判》。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"国学历史儒道","c":"儒释道经典","e":"TXT","f":3,"z":176697,"d":"/心理及其他/《南怀瑾著述大全共58本》全（TXT）作者：南怀瑾/国学历史儒道","s":"儒释道经典类资料合集，位于 /心理及其他/《南怀瑾著述大全共58本》全（TXT）作者：南怀瑾/国学历史儒道，共 3 份文件（主要为 TXT）。示例：中国道教发展史略--(录摘）、中国道教发展史略。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"开示","c":"儒释道经典","e":"TXT","f":5,"z":79298,"d":"/心理及其他/《南怀瑾著述大全共58本》全（TXT）作者：南怀瑾/佛学/开示","s":"儒释道经典类资料合集，位于 /心理及其他/《南怀瑾著述大全共58本》全（TXT）作者：南怀瑾/佛学/开示，共 5 份文件（主要为 TXT）。示例：且说“三际托空”——禅宗的观心法门、佛教的孝道思想。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"真题卷","c":"儒释道经典","e":"DOC","f":4,"z":3749376,"d":"/tools/数学教学/高中数学/人教版数学/二下/人教二下数学-教师资源包/真题卷","s":"儒释道经典类资料合集，位于 /tools/数学教学/高中数学/人教版数学/二下/人教二下数学-教师资源包/真题卷，共 4 份文件（主要为 DOC）。示例：小学学业水平抽样检测二年级数学试卷（含答案）、小学学业水平抽样检测二年级数学试题1（。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"道家始祖：老子(宝贵珍)","c":"儒释道经典","e":"PDF","f":1,"z":5683008,"d":"/修真资料大全/辅助文件(1)","s":"儒释道经典类资料合集，位于 /修真资料大全/辅助文件(1)，共 1 份文件（主要为 PDF）。示例：道家始祖：老子(宝贵珍)。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"09藏外-186种","c":"其他国学资料","e":"TXT","f":12,"z":4945486,"d":"/tools/books_neidan/scripta_daozang/09藏外-186种","s":"其他国学资料类资料合集，位于 /tools/books_neidan/scripta_daozang/09藏外-186种，共 12 份文件（主要为 TXT）。示例：上阳子金丹大要-元-陈致虚、中和集-元-李道纯。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"[西方哲学史.学术版]","c":"其他国学资料","e":"PDF","f":3,"z":99037154,"d":"/心理及其他/[西方哲学史.学术版]","s":"其他国学资料类资料合集，位于 /心理及其他/[西方哲学史.学术版]，共 3 份文件（主要为 PDF）。示例：西方哲学史  学术版  第一卷 总论、西方哲学史  学术版  第三卷 中世纪哲学。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"homeinmists","c":"其他国学资料","e":"PDF","f":7,"z":576628916,"d":"/tools/books_neidan/homeinmists","s":"其他国学资料类资料合集，位于 /tools/books_neidan/homeinmists，共 7 份文件（主要为 PDF）。示例：S15、S17。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"newdu_daojia","c":"其他国学资料","e":"TXT","f":14,"z":8540242,"d":"/tools/books_neidan/newdu_daojia","s":"其他国学资料类资料合集，位于 /tools/books_neidan/newdu_daojia，共 14 份文件（主要为 TXT）。示例：上清太上帝君九真中、古书隐楼藏书。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"其他","c":"其他国学资料","e":"PDF","f":12,"z":747942825,"d":"/常用软件/其他","s":"其他国学资料类资料合集，位于 /常用软件/其他，共 12 份文件（主要为 PDF）。示例：115366跟老齐学Python+从入门到精通、2013 最新版—— 肌肉健美训练图。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"情商","c":"其他国学资料","e":"PDF","f":45,"z":1254712877,"d":"/常用软件/情商","s":"其他国学资料类资料合集，位于 /常用软件/情商，共 45 份文件（主要为 PDF）。示例：19 新五代史、A0119西方哲学史 下。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"75本必读书","c":"国学合集与工具书","e":"PDF","f":33,"z":468722438,"d":"/read/75本必读书","s":"国学合集与工具书类资料合集，位于 /read/75本必读书，共 33 份文件（主要为 PDF）。示例：20 欢乐的经济学、A0401理想国。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"stock","c":"国学合集与工具书","e":"PDF","f":19,"z":620643039,"d":"/myroom/book/stock","s":"国学合集与工具书类资料合集，位于 /myroom/book/stock，共 19 份文件（主要为 PDF）。示例：【www.guziyuan.cn】2017《市场哲学的数学原理完全配图手册》PDF文。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"其他文章（搞笑、鬼畜、吐槽、科研技巧等）","c":"国学合集与工具书","e":"PDF","f":15,"z":65029795,"d":"/AI/GPT4ALL/大模型AI全栈手册/夕小瑶AI全栈手册/10.其他文章（搞笑、鬼畜、吐槽、科研技巧等）","s":"国学合集与工具书类资料合集，位于 /AI/GPT4ALL/大模型AI全栈手册/夕小瑶AI全栈手册/10.其他文章（搞笑、鬼畜、吐槽、科研技巧等），共 15 份文件（主要为 PDF）。示例：19位算法工程师总结：机器学习项目成功落地的三条秘诀、“AI不会凉！” 她要扛起中国。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"控制论","c":"国学合集与工具书","e":"PDF","f":11,"z":96416753,"d":"/数学/控制论","s":"国学合集与工具书类资料合集，位于 /数学/控制论，共 11 份文件（主要为 PDF）。示例：数学丛书.-.[控制论].[信号数学处理的数学原理]、数学丛书.-.[控制论].[具。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"计算机编程图书（人工智能）","c":"国学合集与工具书","e":"PDF","f":6,"z":79094621,"d":"/常用软件/计算机编程图书（嵌入式开发+人工智能+数据结构与算法+数据库）/计算机编程图书（人工智能）","s":"国学合集与工具书类资料合集，位于 /常用软件/计算机编程图书（嵌入式开发+人工智能+数据结构与算法+数据库）/计算机编程图书（人工智能），共 6 份文件（主要为 PDF）。示例：A Tutorial on Support Vector Machines for 。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"01正统道藏洞神部-369部","c":"道藏与丹道","e":"TXT","f":25,"z":667292,"d":"/tools/books_neidan/scripta_daozang/01正统道藏洞神部-369部","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/scripta_daozang/01正统道藏洞神部-369部，共 25 份文件（主要为 TXT）。示例：三元延寿参赞书-元-李鹏飞、上清丹天三气玉皇六辰飞纲司命大箓。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"02正统道藏洞玄部-311部","c":"道藏与丹道","e":"TXT","f":17,"z":1221731,"d":"/tools/books_neidan/scripta_daozang/02正统道藏洞玄部-311部","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/scripta_daozang/02正统道藏洞玄部-311部，共 17 份文件（主要为 TXT）。示例：上方大洞真元图书继说终篇、上方大洞真元阴阳陟降图书后解。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"03正统道藏洞真部-326部","c":"道藏与丹道","e":"TXT","f":32,"z":2558591,"d":"/tools/books_neidan/scripta_daozang/03正统道藏洞真部-326部","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/scripta_daozang/03正统道藏洞真部-326部，共 32 份文件（主要为 TXT）。示例：上清大洞真经玉诀音义-宋-陈景元、修真十书悟真篇卷。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"04正统道藏太平部-65部","c":"道藏与丹道","e":"TXT","f":3,"z":74637,"d":"/tools/books_neidan/scripta_daozang/04正统道藏太平部-65部","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/scripta_daozang/04正统道藏太平部-65部，共 3 份文件（主要为 TXT）。示例：太上洞玄灵宝中和经、太古集-金-郝大通。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"05正统道藏太清部-24部","c":"道藏与丹道","e":"TXT","f":3,"z":92351,"d":"/tools/books_neidan/scripta_daozang/05正统道藏太清部-24部","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/scripta_daozang/05正统道藏太清部-24部，共 3 份文件（主要为 TXT）。示例：太上老君中经珠宫玉历、黄石公素书一-汉-黄石公。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"06正统道藏太玄部-113部","c":"道藏与丹道","e":"TXT","f":9,"z":414881,"d":"/tools/books_neidan/scripta_daozang/06正统道藏太玄部-113部","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/scripta_daozang/06正统道藏太玄部-113部，共 9 份文件（主要为 TXT）。示例：上清大渊神龙琼胎乘景上玄玉章、上阳子金丹大要-元-陈致虚。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"07正统道藏正一部-237部","c":"道藏与丹道","e":"TXT","f":24,"z":2463819,"d":"/tools/books_neidan/scripta_daozang/07正统道藏正一部-237部","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/scripta_daozang/07正统道藏正一部-237部，共 24 份文件（主要为 TXT）。示例：上清九丹上化胎精中记经、上清元始变化宝真上经九灵大妙龟山玄箓。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"08正统道藏续道藏-58部","c":"道藏与丹道","e":"TXT","f":4,"z":99960,"d":"/tools/books_neidan/scripta_daozang/08正统道藏续道藏-58部","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/scripta_daozang/08正统道藏续道藏-58部，共 4 份文件（主要为 TXT）。示例：续道藏-化书-南唐、续道藏-大洞经吉祥神咒法。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"aaa","c":"道藏与丹道","e":"TXT","f":43,"z":145705292,"d":"/htxt/aaa","s":"道藏与丹道类资料合集，位于 /htxt/aaa，共 43 份文件（主要为 TXT）。示例：soushu2022.com@《一路向仙（修改版）》 作者：紫钗恨[搜书吧]、sou。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"kanripo","c":"道藏与丹道","e":"TXT","f":84,"z":5539261,"d":"/tools/books_neidan/kanripo","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/kanripo，共 84 份文件（主要为 TXT）。示例：三壇圓滿天仙大戒略說 Santan Yuanman Tianxian Dajie L。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"newdu","c":"道藏与丹道","e":"TXT","f":100,"z":5152992,"d":"/tools/books_neidan/newdu","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/newdu，共 100 份文件（主要为 TXT）。示例：三元延寿参赞书、上方大洞真元图书继。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"txt","c":"道藏与丹道","e":"TXT","f":88,"z":3202353,"d":"/tools/books_neidan/txt","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/txt，共 88 份文件（主要为 TXT）。示例：三元参赞延寿书、上清大洞三景玉清隱書訣籙。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"中华道藏","c":"道藏与丹道","e":"PDF","f":27,"z":768187869,"d":"/修真资料大全/中华道藏","s":"道藏与丹道类资料合集，位于 /修真资料大全/中华道藏，共 27 份文件（主要为 PDF）。示例：中华道藏01、中华道藏02。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"中华道藏","c":"道藏与丹道","e":"PDF","f":10,"z":279714413,"d":"/技术/spack/中华道藏","s":"道藏与丹道类资料合集，位于 /技术/spack/中华道藏，共 10 份文件（主要为 PDF）。示例：中华道藏07、中华道藏09。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"丹道周天","c":"道藏与丹道","e":"DOC","f":4,"z":232550,"d":"/修真资料大全/丹道周天(1)","s":"道藏与丹道类资料合集，位于 /修真资料大全/丹道周天(1)，共 4 份文件（主要为 DOC）。示例：传统内丹学的基本修炼方法（一）、内丹养生延年益寿的奥秘。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"丹道周天","c":"道藏与丹道","e":"DOC","f":2,"z":185958,"d":"/修真资料大全/丹道周天","s":"道藏与丹道类资料合集，位于 /修真资料大全/丹道周天，共 2 份文件（主要为 DOC）。示例：河图洛书、浅谈《金华宗旨》的实修方法。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"修真新手入门","c":"道藏与丹道","e":"PDF","f":1,"z":7502299,"d":"/修真资料大全/参考借鉴","s":"道藏与丹道类资料合集，位于 /修真资料大全/参考借鉴，共 1 份文件（主要为 PDF）。示例：修真新手入门(1)。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"修真资料大全","c":"道藏与丹道","e":"PDF","f":6,"z":34895412,"d":"/修真资料大全/修真资料大全","s":"道藏与丹道类资料合集，位于 /修真资料大全/修真资料大全，共 6 份文件（主要为 PDF）。示例：《戒者录》、严新气功现象。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"初学者宜采取平坐的姿势练功","c":"道藏与丹道","e":"TXT","f":1,"z":1026,"d":"/修真资料大全/真气运行法入门和五步功法(1)","s":"道藏与丹道类资料合集，位于 /修真资料大全/真气运行法入门和五步功法(1)，共 1 份文件（主要为 TXT）。示例：初学者宜采取平坐的姿势练功。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"参考借鉴","c":"道藏与丹道","e":"PDF","f":2,"z":27085124,"d":"/修真资料大全/参考借鉴(1)","s":"道藏与丹道类资料合集，位于 /修真资料大全/参考借鉴(1)，共 2 份文件（主要为 PDF）。示例：修真新手入门(1)、呼吸之间。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"易筋洗髓经修订本_周明_周稔丰_1994年","c":"道藏与丹道","e":"PDF","f":1,"z":3501989,"d":"/修真资料大全/易筋经不同版本文件夹（杂乱）","s":"道藏与丹道类资料合集，位于 /修真资料大全/易筋经不同版本文件夹（杂乱），共 1 份文件（主要为 PDF）。示例：易筋洗髓经修订本_周明_周稔丰_1994年。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"易筋洗髓经修订本_周明_周稔丰_1994年","c":"道藏与丹道","e":"PDF","f":1,"z":3501989,"d":"/修真资料大全/易筋经不同版本文件夹（杂乱）(1)","s":"道藏与丹道类资料合集，位于 /修真资料大全/易筋经不同版本文件夹（杂乱）(1)，共 1 份文件（主要为 PDF）。示例：易筋洗髓经修订本_周明_周稔丰_1994年。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"灵符古籍文库","c":"道藏与丹道","e":"TXT","f":124,"z":2006758,"d":"/tools/books_neidan/lfglib","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/lfglib，共 124 份文件（主要为 TXT）。示例：三元延寿参赞书、上方大洞真元图书继说终篇。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"真气运行法经典珍藏版","c":"道藏与丹道","e":"PDF","f":1,"z":1318981,"d":"/修真资料大全/核心功法","s":"道藏与丹道类资料合集，位于 /修真资料大全/核心功法，共 1 份文件（主要为 PDF）。示例：真气运行法经典珍藏版。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"真气运行法经典珍藏版","c":"道藏与丹道","e":"PDF","f":1,"z":1318981,"d":"/修真资料大全/核心功法(1)","s":"道藏与丹道类资料合集，位于 /修真资料大全/核心功法(1)，共 1 份文件（主要为 PDF）。示例：真气运行法经典珍藏版。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"自发功","c":"道藏与丹道","e":"PDF","f":1,"z":11853104,"d":"/修真资料大全/入道基础功法推荐(1)","s":"道藏与丹道类资料合集，位于 /修真资料大全/入道基础功法推荐(1)，共 1 份文件（主要为 PDF）。示例：自发功。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"},{"n":"道藏典籍文本","c":"道藏与丹道","e":"TXT","f":145,"z":14553087,"d":"/tools/books_neidan/daozang_text","s":"道藏与丹道类资料合集，位于 /tools/books_neidan/daozang_text，共 145 份文件（主要为 TXT）。示例：三元延寿参赞书、上方大洞真元图书继说终篇。（摘要依据目录名与文件名推断，未逐份核验正文；网盘链接待补充）"}]</script>
+<script>
+(function(){
+  var items=JSON.parse(document.getElementById('data').textContent);
+  var order=["道藏与丹道", "儒释道经典", "其他国学资料", "国学合集与工具书", "传统文化与民俗"];
+  var list=document.getElementById('list'),q=document.getElementById('q'),hint=document.getElementById('hint'),empty=document.getElementById('empty');
+  var state={cat:'all',ext:'all',sort:'cat',kw:''};
+  var groups={},frag={};
+  order.forEach(function(c){
+    var sec=document.createElement('section');sec.className='pgroup';sec.dataset.cat=c;
+    sec.innerHTML='<div class="phead"><h2>'+esc(c)+'</h2><span class="n"></span></div><div class="rows"></div>';
+    groups[c]=sec;list.appendChild(sec);frag[c]=document.createDocumentFragment();
+  });
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];})}
+  function fmt(n){if(n>1048576)return (n/1048576).toFixed(1)+' MB';if(n>1024)return Math.round(n/1024)+' KB';return n+' B';}
+  items.forEach(function(it){
+    var sec=groups[it.c]||groups[Object.keys(groups)[0]];
+    var el=document.createElement('article');el.className='row';
+    el.dataset.cat=it.c;el.dataset.ext=it.e;el.dataset.count=it.f;el.dataset.name=it.n;el.dataset.path=it.d;
+    el.dataset.kw=(it.n+' '+it.c+' '+it.s+' '+it.d).toLowerCase();
+    el.innerHTML='<h3>'+esc(it.n)+'<span class="badge">'+esc(it.e)+'</span><span class="badge warn">链接待补充</span></h3>'+
+      '<div class="meta">'+esc(it.c)+' · '+it.f+' 份文件 · '+fmt(it.z)+'</div>'+
+      '<p class="sum">'+esc(it.s)+'</p>'+
+      '<div class="src">来源路径：'+esc(it.d)+'</div>';
+    frag[it.c].appendChild(el);
+  });
+  order.forEach(function(c){groups[c].querySelector('.rows').appendChild(frag[c]);});
+  var zh=function(a,b){return String(a).localeCompare(String(b),'zh-Hans-CN');};
+  function sortRows(){
+    order.forEach(function(c){
+      var box=groups[c].querySelector('.rows'),rows=Array.prototype.slice.call(box.children);
+      rows.sort(function(a,b){
+        if(state.sort==='count')return (+b.dataset.count)-(+a.dataset.count)||zh(a.dataset.name,b.dataset.name);
+        if(state.sort==='path')return zh(a.dataset.path,b.dataset.path);
+        return zh(a.dataset.name,b.dataset.name);
+      });
+      rows.forEach(function(r){box.appendChild(r);});
+    });
+  }
+  function apply(){
+    var kw=state.kw.trim().toLowerCase(),total=0,shown=0;
+    order.forEach(function(c){
+      var sec=groups[c],rows=Array.prototype.slice.call(sec.querySelectorAll('.row')),vis=0;
+      rows.forEach(function(r){
+        total++;
+        var ok= (state.cat==='all'||r.dataset.cat===state.cat)&&
+                (state.ext==='all'||r.dataset.ext===state.ext)&&
+                (!kw||r.dataset.kw.indexOf(kw)>=0);
+        r.hidden=!ok;if(ok)vis++;
+      });
+      sec.hidden=(vis===0);sec.querySelector('.n').textContent=vis+' 条';shown+=vis;
+    });
+    empty.style.display=shown?'none':'block';
+    hint.textContent='当前显示 '+shown+' / '+total+' 个合集'+
+      (state.cat!=='all'?' · '+state.cat:'')+(state.ext!=='all'?' · '+state.ext:'');
+  }
+  q.addEventListener('input',function(){state.kw=q.value;apply();});
+  document.getElementById('ext').addEventListener('change',function(){state.ext=this.value;apply();});
+  document.getElementById('sort').addEventListener('change',function(){state.sort=this.value;sortRows();apply();});
+  document.getElementById('cats').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;state.cat=b.dataset.cat;
+    Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});apply();
+  });
+  sortRows();apply();
+})();
+</script>
+</body>
+</html>
