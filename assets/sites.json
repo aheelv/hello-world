@@ -1132,6 +1132,20 @@
         "reveal.js"
       ],
       "featured": true
+    },
+    {
+      "group": "bdpan",
+      "groupName": "网盘资源库",
+      "name": "网盘专题资料汇总 · 七专题",
+      "desc": "人工智能、数据分析、量化投资、PPT模板、教学资料、健康养生、国学资料七个专题入口，统一分类浏览与页面间跳转。",
+      "url": "pan-topics/",
+      "rawUrl": "pan-topics/",
+      "tags": [
+        "7 专题",
+        "6833 合集",
+        "链接待补充"
+      ],
+      "featured": true
     }
   ],
   "sites": [
