@@ -1146,6 +1146,45 @@
         "1489 修行"
       ],
       "featured": true
+    },
+    {
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "系统工程未解难题",
+      "desc": "面向社会系统与管理科学的 10 个标志性开放问题：问题边界、研究路线、未决原因与 15 条可核验文献。",
+      "url": "research/se-open-problems.html",
+      "rawUrl": "research/se-open-problems.html",
+      "tags": [
+        "10 个议题",
+        "文献核验"
+      ],
+      "featured": true
+    },
+    {
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "AI 治理 SSCI 选题报告",
+      "desc": "自主 AI 极端风险治理：控制问题与制度准备缺口、2024–2026 进展、7 个可写方向、论文思路与 10 本期刊匹配排序。",
+      "url": "research/ai-governance-ssci-topics.html",
+      "rawUrl": "research/ai-governance-ssci-topics.html",
+      "tags": [
+        "7 个方向",
+        "期刊匹配"
+      ],
+      "featured": true
+    },
+    {
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "专题 03 · 系统性风险与网络传染",
+      "desc": "个体安全不等于系统安全：5 大放大机制、标志性开放问题、7 个可写选题与期刊/会议/专题栏目投稿地图。",
+      "url": "research/systemic-risk-network-contagion.html",
+      "rawUrl": "research/systemic-risk-network-contagion.html",
+      "tags": [
+        "专题 03",
+        "7 个选题"
+      ],
+      "featured": true
     }
   ],
   "sites": [
