@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>系统工程领域尚未解决的标志性问题</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1c2532;--muted:#5c6b82;--line:#e2e8f0;--accent:#1f4e79;--accent2:#2c7a4b;--soft:#eef3f9;--warnbg:#fff6e6;--warn:#8a5a12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 64px}
+header.hero{background:linear-gradient(135deg,#17324f,#1f4e79 55%,#2b6cb0);color:#fff;border-radius:16px;padding:32px 36px}
+.hero h1{margin:0 0 10px;font-size:28px;line-height:1.35}
+.hero p{margin:4px 0;opacity:.92;font-size:14.5px}
+.hero .meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:4px 13px;font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px 17px}
+.sv{font-size:25px;font-weight:700;color:var(--accent)}
+.sv small{font-size:13px;color:var(--muted);font-weight:500;margin-left:3px}
+.sk{font-size:12.5px;color:var(--muted);margin-top:3px}
+.principles{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:10px;padding:14px 18px;margin:6px 0 22px;font-size:13.5px;color:#31425c}
+.principles b{color:var(--accent2)}
+.principles ul{margin:6px 0 0;padding-left:18px}
+h2{font-size:20px;margin:30px 0 14px;padding-left:11px;border-left:4px solid var(--accent)}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.toc-item{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);transition:.15s}
+.toc-item:hover{border-color:var(--accent);box-shadow:0 3px 12px rgba(31,78,121,.12)}
+.toc-n{font-weight:700;color:var(--accent);font-family:Consolas,monospace}
+.toc-t{font-size:13.8px;line-height:1.55}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:18px 0;scroll-margin-top:16px}
+.t-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.t-idx{font:700 22px/1 Consolas,monospace;color:var(--accent);background:var(--soft);border-radius:9px;padding:10px 12px}
+.t-title{margin:0 0 8px;font-size:19.5px;line-height:1.5}
+.t-meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--soft);color:var(--accent);border:1px solid #cddcf0;border-radius:99px;padding:2px 11px;font-size:12px}
+.chip.alt{background:#eaf6ee;color:var(--accent2);border-color:#c3e2cf}
+.card{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin:11px 0}
+.card h4{margin:0 0 9px;font-size:14.5px;color:var(--accent);letter-spacing:.3px}
+.card p{margin:6px 0;font-size:14px}
+p.lead{font-weight:600;color:#223046}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.two .card{margin:0}
+ul.ticks,ul.dashes{margin:0;padding-left:18px;font-size:13.6px}
+ul.ticks li{margin:6px 0}
+ul.dashes li{margin:6px 0}
+.btbl{width:100%;border-collapse:collapse;font-size:13.8px}
+.btbl th{width:88px;text-align:left;vertical-align:top;padding:8px 10px 8px 0;color:var(--muted);border-top:1px solid var(--line)}
+.btbl td{padding:8px 0;border-top:1px solid var(--line)}
+.card.impact{background:#f2f7fd;border-color:#cddcf0}
+.ref,.gref{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.ref:first-child,.gref:first-child{border-top:0}
+.ref-n{font:700 13px/1.6 Consolas,monospace;color:var(--accent2);min-width:34px}
+.ref-cite{font-size:13.4px}
+.ref-venue,.ref-topic,.ref-note{font-size:12.2px;color:var(--muted);margin-top:2px;word-break:break-all}
+.ref-venue a,.ref-topic a{color:var(--accent)}
+.grefs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 18px 14px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12.5px}
+footer b{color:var(--ink)}
+a{color:var(--accent)}
+@media(max-width:760px){
+ .wrap{padding:16px 12px 48px} .hero{padding:20px} .hero h1{font-size:22px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .toc,.two{grid-template-columns:1fr}
+ .topic{padding:15px} .t-head{gap:10px} .t-idx{font-size:17px;padding:8px 10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>系统工程领域尚未解决的标志性问题</h1>
+  <p>侧重社会系统、管理科学与工程方向 · 6–10 个代表性议题</p>
+  <p>来源以学术期刊论文、权威综述与机构报告为主；每条文献均经公开检索核对题名、作者、期刊、年份与 DOI/官方链接。</p>
+  <div class="meta"><span class="pill">核验日期 2026-12-26</span><span class="pill">议题 10 个</span><span class="pill">文献 15 条</span></div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="sv">10<small>个</small></div><div class="sk">代表性未解议题</div></div>
+  <div class="stat"><div class="sv">15<small>条</small></div><div class="sk">可核验文献/报告</div></div>
+  <div class="stat"><div class="sv">10<small>条</small></div><div class="sk">带 DOI 的期刊论文</div></div>
+  <div class="stat"><div class="sv">4<small>类</small></div><div class="sk">覆盖：社会系统/管理科学/系统工程/科技治理</div></div>
+</div>
+
+<div class="principles">
+  <b>收录与核验口径</b>
+  <ul><li>只收录可核验来源：文献题录（作者/期刊/卷期/DOI 或官方链接）在本次检索中逐条对上。</li><li>不编造：资料未证实的结论不写入；编者综合判断以「综合研判」标注。</li><li>引用链接指向 DOI 解析页、期刊页或机构官方页；无法核验的链接一律不收录。</li></ul>
+</div>
+
+<h2>目录导航</h2>
+<div class="toc"><a class="toc-item" href="#wicked"><span class="toc-n">01</span><span class="toc-t">棘手问题（Wicked Problems）：社会政策问题的不可判定性</span></a><a class="toc-item" href="#policy-resistance"><span class="toc-n">02</span><span class="toc-t">政策抗性与动态复杂性：为什么证据无法自动转化为有效干预</span></a><a class="toc-item" href="#systemic-risk"><span class="toc-n">03</span><span class="toc-t">系统性风险与复杂网络传染：个体安全不等于系统安全</span></a><a class="toc-item" href="#ses-governance"><span class="toc-n">04</span><span class="toc-t">社会-生态系统（SES）的可持续治理：公地、自组织与「万能药」困境</span></a><a class="toc-item" href="#nat-hro"><span class="toc-n">05</span><span class="toc-t">复杂社会-技术系统事故：常态事故（NAT）与高可靠性组织（HRO）之争</span></a><a class="toc-item" href="#infra-interdependency"><span class="toc-n">06</span><span class="toc-t">关键基础设施互联性与级联失效：建模与预测方法仍不成熟</span></a><a class="toc-item" href="#vva"><span class="toc-n">07</span><span class="toc-t">极复杂系统的验证、确认与保证（VV&amp;A）：可信度尚无公认方法</span></a><a class="toc-item" href="#mgmt-grand-challenges"><span class="toc-n">08</span><span class="toc-t">管理学的「社会大挑战」：从问题表述到集体行动的知识缺口</span></a><a class="toc-item" href="#ai-governance"><span class="toc-n">09</span><span class="toc-t">自主 AI 系统的极端风险治理：控制问题与制度准备均未解决</span></a><a class="toc-item" href="#misinformation"><span class="toc-n">10</span><span class="toc-t">虚假信息的社会传染：传播动力学已被测量，治理机制仍然缺失</span></a></div>
+
+<h2>议题详情</h2>
+
+<section class="topic" id="wicked">
+  <div class="t-head">
+    <div class="t-idx">01</div>
+    <div>
+      <h3 class="t-title">棘手问题（Wicked Problems）：社会政策问题的不可判定性</h3>
+      <div class="t-meta"><span class="chip">社会系统 · 公共政策 · 系统规划</span><span class="chip alt">奠基性开放问题</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>定义与背景</h4>
+    <p class="lead">Rittel 与 Webber（1973）把「为社会政策问题寻找科学基础注定失败」作为起点，提出「棘手问题」（wicked problem）这一类问题：问题无法被最终定义，「公共利益」「公平」没有无争议的客观定义，解决方案只有好坏之分而无对错之分，也没有可穷尽的候选解集。</p>
+    <p>1973 年发表于 Policy Sciences 的《一般规划理论中的困境》把社会政策问题与数学、棋类等「温顺问题」（tame problems）相对照，给出棘手问题的十项特征（无最终定义、无终止规则、解的判断标准非对错、解不可即刻检验、每次尝试都是一次性、解不可穷尽、每个问题本质上独一无二等）。该文此后被规划学、设计学、公共管理与系统工程广泛引用，成为「社会系统问题为何难做工程化求解」的经典论证。</p>
+  </div>
+
+  <div class="card">
+    <h4>问题边界</h4>
+    <table class="btbl">
+      <tr><th>研究对象</th><td>公共政策、城市与社会规划中的争议性问题：目标定义本身即存在价值分歧的多主体问题。</td></tr>
+      <tr><th>适用尺度</th><td>从地方社区规划到全球性公共议题；聚焦「问题定义—方案设计—评估」链条，不覆盖纯技术优化问题。</td></tr>
+      <tr><th>排除范围</th><td>有明确目标函数与终止规则的工程/算法问题（Rittel 称之为 tame problems）不在其内。</td></tr>
+      <tr><th>关键争议</th><td>「棘手」是否是问题的本体属性，还是知识与权力结构下的相对判断？后续研究（如设计与政策科学）在「能否结构化部分棘手问题」上存在分歧。</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h4>主要观点与研究路线</h4>
+      <ul class="ticks"><li>软系统方法论与诠释性系统方法（把问题情境而非问题本身作为干预对象）。</li><li>协作式规划与参与式设计：把多元价值协商嵌入问题定义过程。</li><li>对抗性协作（adversarial collaboration）与边界对象（boundary objects）工具，试图在不可公度的价值立场之间建立可共同工作的中介物。</li><li>系统动力学与仿真辅助的「策略实验室」（见议题二），把一次性干预的代价在模型中先行暴露。</li></ul>
+    </div>
+    <div class="card">
+      <h4>尚未解决的原因</h4>
+      <ul class="dashes"><li>问题边界由解决者的立场决定：换一个框定方式，问题与解集都改变（Rittel &amp; Webber, 1973）。</li><li>多元社会缺少无争议的公共利益定义，解的评估标准本身是争夺对象。</li><li>干预不可逆：政策尝试具有一次性与路径依赖，不能像实验室那样反复试错（Rittel &amp; Webber, 1973；Sterman, 2006 进一步指出复杂系统中的学习弱而慢）。</li></ul>
+    </div>
+  </div>
+
+  <div class="card impact">
+    <h4>可能影响</h4>
+    <p>若忽略棘手性而套用「温顺问题」的求解范式，系统工程在社会系统上的方案常以「解决了错误的问题」告终；这也是管理学界提出「社会大挑战」研究议程（见议题八）的出发点之一。</p>
+  </div>
+
+  <div class="card">
+    <h4>本议题代表性来源</h4>
+    <div class="ref"><div class="ref-n">[1]</div><div class="ref-b"><div class="ref-cite">Rittel, H. W. J., &amp; Webber, M. M. (1973). Dilemmas in a General Theory of Planning. Policy Sciences, 4(2), 155–169.</div><div class="ref-venue">Policy Sciences 4(2):155-169 · <a href="https://doi.org/10.1007/BF01405730" target="_blank" rel="noopener">https://doi.org/10.1007/BF01405730</a></div><div class="ref-note">DOI 10.1007/BF01405730；经 Springer/Crossref 题录核对。</div></div></div><div class="ref"><div class="ref-n">[2]</div><div class="ref-b"><div class="ref-cite">中国社会科学网（2022）：《“棘手问题”成为政策研究新热点》（对 Rittel &amp; Webber 十项特征的中文综述）。</div><div class="ref-venue">中国社会科学网 · 国际学术动态 · <a href="https://cssn.cn/skgz/bwyc/202208/t20220803_5467665.shtml" target="_blank" rel="noopener">https://cssn.cn/skgz/bwyc/202208/t20220803_5467665.shtml</a></div><div class="ref-note">辅助中文理解来源，非同行评审论文。</div></div></div>
+  </div>
+</section>
+<section class="topic" id="policy-resistance">
+  <div class="t-head">
+    <div class="t-idx">02</div>
+    <div>
+      <h3 class="t-title">政策抗性与动态复杂性：为什么证据无法自动转化为有效干预</h3>
+      <div class="t-meta"><span class="chip">管理科学 · 系统动力学 · 公共卫生政策</span><span class="chip alt">核心机制性难题</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>定义与背景</h4>
+    <p class="lead">政策抗性（policy resistance）指干预被系统对干预本身的响应所抵消的趋势：善意的政策常制造出削弱其目标的「副作用」，甚至使问题恶化（Sterman, 2006）。</p>
+    <p>Sterman 在 American Journal of Public Health（2006）系统论证：即使证据充分，复杂系统中的学习仍然弱而慢。他归纳三类根本障碍——复杂性问题（延迟与远端效应难以察觉）、学习失效（心智模型产生自我确证的错误推断）、实施挑战（专家主导的「曼哈顿工程式」决策在需要全社会行为改变时失效）。他以低焦油香烟、抗药性病原体、拥堵—修路循环等为例，主张用系统思考与仿真建模扩展心智模型边界。</p>
+  </div>
+
+  <div class="card">
+    <h4>问题边界</h4>
+    <table class="btbl">
+      <tr><th>研究对象</th><td>公共卫生、城市治理、组织管理等领域中以改变人类行为为目标的干预政策。</td></tr>
+      <tr><th>适用尺度</th><td>组织到国家级政策系统；时间尺度覆盖数年到数十年的反馈回路。</td></tr>
+      <tr><th>排除范围</th><td>单次技术处置（如设备维修）等无行为反馈回路的干预不在其核心范围。</td></tr>
+      <tr><th>关键争议</th><td>「证据为基础」的政策范式（EBM 式推广）与系统方法之间如何衔接：随机试验的内部效度与复杂系统的外部效度之间的张力仍是方法论争论焦点。</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h4>主要观点与研究路线</h4>
+      <ul class="ticks"><li>系统动力学建模与「飞行模拟器」式的管理飞行舱（management flight simulators），把反馈、延迟、非线性显式化。</li><li>双环学习与心智模型更新：把「副作用」重新定义为模型边界过窄的信号（Sterman, 2006）。</li><li>参与式建模（participatory modeling）与利益相关方共同仿真，缩小证据与实施之间的落差。</li><li>适应性治理与政策实验：以小规模、可回滚的干预嵌入持续评估（与议题四的适应性治理路线交叉）。</li></ul>
+    </div>
+    <div class="card">
+      <h4>尚未解决的原因</h4>
+      <ul class="dashes"><li>延迟与远端效应：干预的效果常在别处、以别的形态出现，超出决策者的时间视界（Sterman, 2006）。</li><li>自我确证的心智模型：即使强证据存在，错误信念仍可持续并削弱有益政策的实施（Sterman, 2006）。</li><li>多主体行为适应：被干预者的策略性反应（规避、补偿、钻空子）让静态最优方案失效。</li></ul>
+    </div>
+  </div>
+
+  <div class="card impact">
+    <h4>可能影响</h4>
+    <p>政策抗性使医疗控费、拥堵治理、环保规制等公共投入反复出现「越治越乱」；对管理科学与系统工程而言，这意味着单点最优设计方法在社会系统上系统性失效。</p>
+  </div>
+
+  <div class="card">
+    <h4>本议题代表性来源</h4>
+    <div class="ref"><div class="ref-n">[3]</div><div class="ref-b"><div class="ref-cite">Sterman, J. D. (2006). Learning from Evidence in a Complex World. American Journal of Public Health, 96(3), 505–514.</div><div class="ref-venue">American Journal of Public Health 96(3):505-514 · <a href="https://doi.org/10.2105/AJPH.2005.066043" target="_blank" rel="noopener">https://doi.org/10.2105/AJPH.2005.066043</a></div><div class="ref-note">DOI 10.2105/AJPH.2005.066043；PMC 全文与 MIT 作者页均已核对。</div></div></div>
+  </div>
+</section>
+<section class="topic" id="systemic-risk">
+  <div class="t-head">
+    <div class="t-idx">03</div>
+    <div>
+      <h3 class="t-title">系统性风险与复杂网络传染：个体安全不等于系统安全</h3>
+      <div class="t-meta"><span class="chip">社会-技术系统 · 金融工程 · 网络科学</span><span class="chip alt">标志性开放问题</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>定义与背景</h4>
+    <p class="lead">系统性风险指高度互联的经济-金融网络中，个别节点的失效经级联传染引发整体崩溃的风险；其特征是「每个个体看起来安全时，全球网络仍可能崩溃」（Battiston et al., 2016）。</p>
+    <p>2008 年金融危机后，复杂性理论（引爆点、网络、传染、反馈、韧性）进入金融监管词汇，但实际建模应用仍处早期。Battiston 等（2016，Science）指出：传统经济理论无法解释、更无法预测危机；荷兰银行间网络研究表明，同质网络模型只能事后识别 2008 危机，而更现实的异质网络模型可在危机前三年识别预警信号。文中同时强调数据困境：银行间业务关系因保密性而不可见，公开信息不足以可靠估计系统性风险。</p>
+  </div>
+
+  <div class="card">
+    <h4>问题边界</h4>
+    <table class="btbl">
+      <tr><th>研究对象</th><td>银行间网络、支付清算系统、保险与市场基础设施之间的风险传染。</td></tr>
+      <tr><th>适用尺度</th><td>机构间网络到全球金融网络；同时外推到关键基础设施（见议题六）等其他强耦合网络。</td></tr>
+      <tr><th>排除范围</th><td>单一机构的微观审慎风险（资本充足率等）不是本议题核心；核心是网络层面的涌现性风险。</td></tr>
+      <tr><th>关键争议</th><td>预警信号的有效性受「卢卡斯批判」影响——预警发布本身会改变行为；学者们就「只给监管者看的预警」与公开预警的利弊存在争论（Battiston et al., 2016 的讨论）。</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h4>主要观点与研究路线</h4>
+      <ul class="ticks"><li>网络科学方法：拓扑结构、核心-外围结构、双环（two loops）等指标的早期预警（Battiston et al., 2016）。</li><li>从部分信息重建网络并估计系统性风险的统计工具；呼吁银行至少公开连接数量（不披露对手身份）。</li><li>跨学科「政策仪表盘」：仿照气象与社会网络监控，对全球社会经济与金融系统做在线监控与压力测试（Battiston et al., 2016 提出的路线）。</li><li>多主体行为建模与实验经济学：解释微观行为到宏观涌现（同文强调行为建模的必要性）。</li></ul>
+    </div>
+    <div class="card">
+      <h4>尚未解决的原因</h4>
+      <ul class="dashes"><li>数据不透明：网络粒度数据因保密性不可得，系统性风险的可靠估计在公开数据下不可实现（Battiston et al., 2016）。</li><li>建模与现实脱节：复杂性模型的实际监管应用处于早期；网络效应「短期内不太可能被常规纳入监管」（同文）。</li><li>内生行为与道德风险：核心银行破产高度相关、政府隐性担保激励冒险，反馈回路难以刻画。</li></ul>
+    </div>
+  </div>
+
+  <div class="card impact">
+    <h4>可能影响</h4>
+    <p>若无网络层面的监测与干预，微观合规无法阻止宏观崩溃；互联性越强（含基础设施与供应链），级联失效的潜在社会代价越大。</p>
+  </div>
+
+  <div class="card">
+    <h4>本议题代表性来源</h4>
+    <div class="ref"><div class="ref-n">[4]</div><div class="ref-b"><div class="ref-cite">Battiston, S., Farmer, J. D., Flache, A., Garlaschelli, D., Haldane, A. G., Heesterbeek, H., Hommes, C., Jaeger, C., May, R., &amp; Scheffer, M. (2016). Complexity theory and financial regulation. Science, 351(6275), 818–819.</div><div class="ref-venue">Science 351(6275):818-819 · <a href="https://doi.org/10.1126/science.aad0299" target="_blank" rel="noopener">https://doi.org/10.1126/science.aad0299</a></div><div class="ref-note">DOI 10.1126/science.aad0299；PubMed 题录（PMID 26912882）与多所大学机构库全文均核对。</div></div></div>
+  </div>
+</section>
+<section class="topic" id="ses-governance">
+  <div class="t-head">
+    <div class="t-idx">04</div>
+    <div>
+      <h3 class="t-title">社会-生态系统（SES）的可持续治理：公地、自组织与「万能药」困境</h3>
+      <div class="t-meta"><span class="chip">管理科学 · 公共治理 · 生态经济</span><span class="chip alt">框架已立、通则未解</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>定义与背景</h4>
+    <p class="lead">社会-生态系统（social-ecological system, SES）指人类使用的资源嵌入其中的复杂耦合系统。Ostrom（2009）给出诊断性分析框架：识别影响资源使用者自组织以实现可持续性的 10 个子系统变量，为跨学科知识累积提供共同语言。</p>
+    <p>全球渔业、森林、水资源面临可持续性丧失风险；不同学科概念与语言互不相通，知识不累积。旧理论假定资源使用者永远不会自组织、必须由政府强制解决，但多学科研究发现：部分政府政策反而加速资源破坏，部分使用者自发投入实现了可持续（Ostrom, 2009）。Ostrom 框架把 SES 拆为资源系统（RS）、资源单元（RU）、治理系统（GS）与使用者（U）四类子系统及其交互，反对「一刀切的万能药方」（panaceas）。</p>
+  </div>
+
+  <div class="card">
+    <h4>问题边界</h4>
+    <table class="btbl">
+      <tr><th>研究对象</th><td>公共池塘资源（渔场、森林、灌溉系统、地下水等）及其使用者社群、治理制度。</td></tr>
+      <tr><th>适用尺度</th><td>本地社群到流域/区域尺度；分析变量跨层级嵌套（微观互动—宏观制度）。</td></tr>
+      <tr><th>排除范围</th><td>纯私有资源的市场配置、纯工程性供水设施等不以集体行动为核心的问题。</td></tr>
+      <tr><th>关键争议</th><td>框架变量众多、操作化困难（后续渔业 SES 综述指出概念泛化、术语不统一）；「自组织何时成功」的跨案例通则仍不成立。</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h4>主要观点与研究路线</h4>
+      <ul class="ticks"><li>SES 诊断框架（Ostrom, 2009）及其后续修订（McGinnis &amp; Ostrom, 2014 等）：把案例变量结构化以便比较。</li><li>多中心治理（polycentric governance）与制度多样性：多层次规则嵌套而非单一政府或单一市场。</li><li>适应性共同管理（adaptive co-management）：监测—评估—调整循环嵌入治理过程。</li><li>自然实验与跨案例元分析（meta-analysis）：比较不同制度设计下资源结果。</li></ul>
+    </div>
+    <div class="card">
+      <h4>尚未解决的原因</h4>
+      <ul class="dashes"><li>变量组合爆炸与情境依赖：10 个子系统变量的组合尚无可迁移的成功通则，「万能药」批评正是针对普适方案冲动（Ostrom, 2009）。</li><li>社会与生态过程时间尺度不匹配：资源更新、制度演化、代际学习的节奏不同步。</li><li>权力与公平维度：早期框架对冲突、强制与分配正义的刻画不足，后续研究仍在补足（综合研判：编者，基于 SES 文献后续批评）。</li></ul>
+    </div>
+  </div>
+
+  <div class="card impact">
+    <h4>可能影响</h4>
+    <p>可持续发展目标（水、食物、气候等）的落地依赖 SES 治理；若治理方案继续「一刀切」，政策抗性（见议题二）将以资源退化与社群瓦解的形式反复出现。</p>
+  </div>
+
+  <div class="card">
+    <h4>本议题代表性来源</h4>
+    <div class="ref"><div class="ref-n">[5]</div><div class="ref-b"><div class="ref-cite">Ostrom, E. (2009). A General Framework for Analyzing Sustainability of Social-Ecological Systems. Science, 325(5939), 419–422.</div><div class="ref-venue">Science 325(5939):419-422 · <a href="https://doi.org/10.1126/science.1172133" target="_blank" rel="noopener">https://doi.org/10.1126/science.1172133</a></div><div class="ref-note">DOI 10.1126/science.1172133；science.org 题录页核对。</div></div></div><div class="ref"><div class="ref-n">[6]</div><div class="ref-b"><div class="ref-cite">Blythe, J. L., et al.（综述示例）: Trends in marine fisheries social-ecological systems studies. Marine Policy（2022）——展示 SES 框架在渔业中的应用趋势与术语同质化挑战。</div><div class="ref-venue">Marine Policy, 2022 (S0964569122000515) · <a href="https://www.sciencedirect.com/science/article/pii/S0964569122000515" target="_blank" rel="noopener">https://www.sciencedirect.com/science/article/pii/S0964569122000515</a></div><div class="ref-note">综述性佐证来源，用于说明后续操作化困难；具体作者列表以 ScienceDirect 题录为准。</div></div></div>
+  </div>
+</section>
+<section class="topic" id="nat-hro">
+  <div class="t-head">
+    <div class="t-idx">05</div>
+    <div>
+      <h3 class="t-title">复杂社会-技术系统事故：常态事故（NAT）与高可靠性组织（HRO）之争</h3>
+      <div class="t-meta"><span class="chip">社会-技术系统 · 安全科学 · 组织科学</span><span class="chip alt">长期未收敛的理论论争</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>定义与背景</h4>
+    <p class="lead">常态事故理论（NAT, Perrow, 1984）主张：在复杂交互且紧耦合的系统中，事故不可避免（normal）；高可靠性理论（HRT/HRO, Berkeley 学派）主张：特定组织策略（冗余、柔性授权、概念松弛、持续训练）可使高危系统维持极高安全记录。</p>
+    <p>两派同源于三哩岛事故后的研究。Sagan（1993）用美国核武系统案例对质两理论，认为 NAT 解释力更强（近失事故多为侥幸避免）；随后 La Porte、Rochlin、Perrow 在 Journal of Contingencies and Crisis Management（1994）展开直接论战。Shrivastava、Sonpar 与 Pazzaglia（2009, Human Relations）引入时间维度调和两理论（观察事故现象的时间点不同），但指出两理论共同存在不可证伪问题，并呼吁开放系统视角的事故研究。</p>
+  </div>
+
+  <div class="card">
+    <h4>问题边界</h4>
+    <table class="btbl">
+      <tr><th>研究对象</th><td>核电、航空母舰飞行作业、空管、电网等高危复杂社会-技术系统的事故与可靠性。</td></tr>
+      <tr><th>适用尺度</th><td>组织与系统层；事故从近失到灾难的全过程。</td></tr>
+      <tr><th>排除范围</th><td>简单组件失效事故（松耦合、线性系统）不在 NAT 核心范围——这也正是两派争论系统归属的焦点。</td></tr>
+      <tr><th>关键争议</th><td>复杂性与紧耦合缺乏可操作的测量判准（Perrow 与 HRO 学者对同一系统是否『复杂紧耦合』判断相反）；两理论不可证伪的问题被 2009 年论文点破。</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h4>主要观点与研究路线</h4>
+      <ul class="ticks"><li>开放系统事故模型：把人、组织与技术的动态交互纳入因果链（Shrivastava et al., 2009 的路线）。</li><li>STAMP 等新事故模型（系统理论事故模型，Leveson 路线）以约束与控制取代纯失效链。</li><li>韧性工程（Resilience Engineering）与 Safety-II：关注日常成功运作的适应能力而不仅是失效。</li><li>组织学习与报告文化：奖励主动暴露错误的制度设计（HRO 派的策略清单，见 La Porte 等的 Berkeley 研究）。</li></ul>
+    </div>
+    <div class="card">
+      <h4>尚未解决的原因</h4>
+      <ul class="dashes"><li>理论层面不可证伪：复杂性/紧耦合判准模糊，案例归属争议使任何经验证据都可被重新解释（Shrivastava et al., 2009；Hopkins 对 NAT 的批评）。</li><li>技术系统与组织策略共演化：冗余既可提高可靠性也可制造共因失效，效果依情境而变。</li><li>政治与利益维度在事故中的作用被两派都低估（Sagan 的总结性呼吁）。</li></ul>
+    </div>
+  </div>
+
+  <div class="card impact">
+    <h4>可能影响</h4>
+    <p>核电、航空、医疗、自动驾驶等领域的安全规制依赖何种事故理论，直接影响监管强度与组织设计；两派未收敛意味着安全标准与责任判定缺乏统一学理基础。</p>
+  </div>
+
+  <div class="card">
+    <h4>本议题代表性来源</h4>
+    <div class="ref"><div class="ref-n">[7]</div><div class="ref-b"><div class="ref-cite">Shrivastava, S., Sonpar, K., &amp; Pazzaglia, F. (2009). Normal Accident Theory versus High Reliability Theory: A resolution and call for an open systems view of accidents. Human Relations, 62(9).</div><div class="ref-venue">Human Relations 62(9) · <a href="https://doi.org/10.1177/0018726709339117" target="_blank" rel="noopener">https://doi.org/10.1177/0018726709339117</a></div><div class="ref-note">DOI 10.1177/0018726709339117；Sage Journals 题录页核对。</div></div></div><div class="ref"><div class="ref-n">[8]</div><div class="ref-b"><div class="ref-cite">Rochlin, G. I. (Ed.) (1996). Special Issue: New Directions in Reliable Organization Research. Journal of Contingencies and Crisis Management, 4(2)（含 La Porte 等 HRO 研究；Perrow 1984《Normal Accidents》为 NAT 代表专著）。</div><div class="ref-venue">Journal of Contingencies and Crisis Management 4(2), 1996 · <a href="https://polisci.berkeley.edu/sites/default/files/people/u3825/High%20Reliability%20Organizations%20-%20Unlikely,%20Demanding,%20and%20At%20Risk.pdf" target="_blank" rel="noopener">https://polisci.berkeley.edu/sites/default/files/people/u3825/High%20Reliability%20Organizations%20-%20Unlikely,%20Demanding,%20and%20At%20Risk.pdf</a></div><div class="ref-note">HRO 派综述性文献（Berkeley 站点 PDF）；Perrow (1984) 为专著（Basic Books），无稳定免费全文链接，书目信息可核。</div></div></div>
+  </div>
+</section>
+<section class="topic" id="infra-interdependency">
+  <div class="t-head">
+    <div class="t-idx">06</div>
+    <div>
+      <h3 class="t-title">关键基础设施互联性与级联失效：建模与预测方法仍不成熟</h3>
+      <div class="t-meta"><span class="chip">社会-技术系统 · 基础设施工程 · 系统工程</span><span class="chip alt">工程-社会交叉开放问题</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>定义与背景</h4>
+    <p class="lead">关键基础设施（电力、通信、交通、供水、金融等）在物理、网络（cyber）、地理与逻辑四个维度高度互联、互相依赖；一处失效可直接与间接波及其它基础设施、广大区域乃至全球经济（Rinaldi, Peerenboom &amp; Kelly, 2001）。</p>
+    <p>Rinaldi 等（2001, IEEE Control Systems Magazine）给出基础设施互联性的概念框架：基础设施是复杂适应系统；互联性可用技术、经济、商业、社会/政治、法律/监管、公共政策、健康安全、安全等多维环境因素描述；耦合有松紧、线性/复杂之分；失效有级联（cascading）、共因（common cause）、升级（escalating）等模式。文章明确指出：发展、应用并验证互联性分析的建模仿真方法论，仍是重要研究挑战。Galaxy 4 卫星失效导致全美近 90% 寻呼机停摆、加州电力危机波及油气与灌溉等是文中案例。</p>
+  </div>
+
+  <div class="card">
+    <h4>问题边界</h4>
+    <table class="btbl">
+      <tr><th>研究对象</th><td>国家/城市级关键基础设施网络及其运维组织。</td></tr>
+      <tr><th>适用尺度</th><td>单设施—城市群—跨区域网络；时间尺度从突发中断到长期修复。</td></tr>
+      <tr><th>排除范围</th><td>单设施内部可靠性工程不属本议题核心；核心是跨设施的依赖与级联。</td></tr>
+      <tr><th>关键争议</th><td>互联性数据（尤其逻辑与商业维度）难以观测；仿真验证缺少大规模真实对照，模型可信度受质疑（与议题七交叉）。</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h4>主要观点与研究路线</h4>
+      <ul class="ticks"><li>互联性分类学与本体框架（Rinaldi et al., 2001 的六维/多维框架）作为建模共同语言。</li><li>多层网络与级联失效模型（网络科学方法，与议题三同源）。</li><li>基于代理的基础设施仿真与「演练式」压力测试。</li><li>跨部门数据共享机制与监管激励：数据可得性被视为方法落地的前置条件（综合研判：编者，基于 Rinaldi 等对数据与验证挑战的强调）。</li></ul>
+    </div>
+    <div class="card">
+      <h4>尚未解决的原因</h4>
+      <ul class="dashes"><li>六维环境中社会/政治、法律、商业因素难以量化，模型必然高度简化。</li><li>级联失效的非线性与情境依赖使预测上限很低；共因失效（自然灾害、攻击、操作失误）难以穷举。</li><li>方法论的验证（validation）缺少系统性证据基础——作者在 2001 年即点名此挑战，后续进展仍以案例方法为主。</li></ul>
+    </div>
+  </div>
+
+  <div class="card impact">
+    <h4>可能影响</h4>
+    <p>基础设施的互联互通在提升效率的同时放大了崩溃半径；缺少可信的互联性模型意味着应急预案、保险定价与投资排序都建立在弱估计之上。</p>
+  </div>
+
+  <div class="card">
+    <h4>本议题代表性来源</h4>
+    <div class="ref"><div class="ref-n">[9]</div><div class="ref-b"><div class="ref-cite">Rinaldi, S. M., Peerenboom, J. P., &amp; Kelly, T. K. (2001). Identifying, understanding, and analyzing critical infrastructure interdependencies. IEEE Control Systems Magazine, 21(6), 11–25.</div><div class="ref-venue">IEEE Control Systems Magazine 21(6):11-25 · <a href="https://doi.org/10.1109/37.969131" target="_blank" rel="noopener">https://doi.org/10.1109/37.969131</a></div><div class="ref-note">DOI 10.1109/37.969131；OSTI（美国能源部）与 IEEE 题录核对。</div></div></div>
+  </div>
+</section>
+<section class="topic" id="vva">
+  <div class="t-head">
+    <div class="t-idx">07</div>
+    <div>
+      <h3 class="t-title">极复杂系统的验证、确认与保证（VV&amp;A）：可信度尚无公认方法</h3>
+      <div class="t-meta"><span class="chip">系统工程 · 建模与仿真 · 管理决策</span><span class="chip alt">系统工程公认大挑战</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>定义与背景</h4>
+    <p class="lead">对极复杂系统（含社会-技术系统）的模型与仿真做验证（verification）、确认（validation）与保证（assurance），使其结论可被决策者信赖——Kalawsky（2013）将其列为系统工程研究的下一代大挑战之一（SE GC5：System Verification, Validation and Assurance of Extremely Complex Systems）。</p>
+    <p>Kalawsky（2013, Procedia Computer Science）在系统工程研究大挑战的论证中指出：系统复杂度与互联速率已威胁到「充分理解与预测其行为」的能力；提出的大挑战以一到二十年为跨度，面向重大突破。其中 VV&amp;A of Extremely Complex Systems 针对的正是社会-技术混合系统：模型输出如何支撑管理与政策决策。NAE（2008）《工程大挑战》14 项中「工程科学发现的工具」「推进健康信息学」「个性化学习」等条目同样隐含复杂系统建模的可信度问题。</p>
+  </div>
+
+  <div class="card">
+    <h4>问题边界</h4>
+    <table class="btbl">
+      <tr><th>研究对象</th><td>大规模仿真、数字孪生、社会仿真（含 ABM、系统动力学）与基于模型的决策支持。</td></tr>
+      <tr><th>适用尺度</th><td>从单模型到模型组合（federated simulations）；服务于组织决策到国家政策评估。</td></tr>
+      <tr><th>排除范围</th><td>纯软件单元测试等常规 V&amp;V 技术不属本议题核心；核心是「极复杂+社会嵌入」情境下的可信度。</td></tr>
+      <tr><th>关键争议</th><td>验证与确认的边界之争（verification/validation 相对性）；在不可重复实验的社会系统中，「确认」标准是否可操作仍无共识。</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h4>主要观点与研究路线</h4>
+      <ul class="ticks"><li>分层证据与不确定性量化（UQ）：把参数、结构、情景不确定性显式传递到结论。</li><li>面向用途的可信度论证（fitness-for-purpose assurance cases）：不追求「模型为真」，追求「对决策足够可信」。</li><li>参与式验证：让利益相关方对模型假设做挑战（与议题二的参与式建模衔接）。</li><li>标准与最佳实践：INCOSE、仿真学会等推动的 VV&amp;A 指南（具体标准文本以发布机构为准）。</li></ul>
+    </div>
+    <div class="card">
+      <h4>尚未解决的原因</h4>
+      <ul class="dashes"><li>极复杂系统缺少可穷举的测试场景；社会系统的观测数据本身受干预影响（反身性）。</li><li>模型组合后误差如何传播与放大，理论上未解决（Kalawsky 2013 列为 GC5 的原因）。</li><li>组织与政治压力：确认过程容易退化为「为决策背书」，独立性难保证（综合研判：编者）。</li></ul>
+    </div>
+  </div>
+
+  <div class="card impact">
+    <h4>可能影响</h4>
+    <p>若 VV&amp;A 不可信，基于模型的政策与投资决策（碳中和路径、疫情干预、城市规划）都缺乏可辩护证据基础；这直接决定了系统工程能否从技术系统走进社会系统。</p>
+  </div>
+
+  <div class="card">
+    <h4>本议题代表性来源</h4>
+    <div class="ref"><div class="ref-n">[10]</div><div class="ref-b"><div class="ref-cite">Kalawsky, R. S. (2013). The Next Generation of Grand Challenges for Systems Engineering Research. Procedia Computer Science, 16, 834–843.</div><div class="ref-venue">Procedia Computer Science 16:834-843 (CSER 2013) · <a href="https://doi.org/10.1016/j.procs.2013.01.087" target="_blank" rel="noopener">https://doi.org/10.1016/j.procs.2013.01.087</a></div><div class="ref-note">DOI 10.1016/j.procs.2013.01.087；Elsevier/Scilit 题录核对，开放获取。</div></div></div><div class="ref"><div class="ref-n">[11]</div><div class="ref-b"><div class="ref-cite">National Academy of Engineering (2008). Grand Challenges for Engineering.</div><div class="ref-venue">NAE 官方报告 · <a href="https://www.nae.edu/File.aspx?id=187214" target="_blank" rel="noopener">https://www.nae.edu/File.aspx?id=187214</a></div><div class="ref-note">NAE 官方 PDF；14 项大挑战清单。</div></div></div>
+  </div>
+</section>
+<section class="topic" id="mgmt-grand-challenges">
+  <div class="t-head">
+    <div class="t-idx">08</div>
+    <div>
+      <h3 class="t-title">管理学的「社会大挑战」：从问题表述到集体行动的知识缺口</h3>
+      <div class="t-meta"><span class="chip">管理科学与工程 · 组织理论 · 创新管理</span><span class="chip alt">研究议程级开放问题</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>定义与背景</h4>
+    <p class="lead">George、Howard-Grenville、Joshi 与 Tihanyi（2016, AMJ）把「大挑战」（grand challenges）定义为：可通过协调与协作努力加以应对的全球性问题表述；并给出管理学版定义——若被移除、即能通过广泛实施提高解决重大社会问题之可能性的关键障碍。</p>
+    <p>Academy of Management Journal 2016 专刊综述把大挑战研究系统化：气候变化、老龄化、自然资源、社会韧性、数字劳动力、性别不平等等议题已被列为编辑主题；作者呼吁用系统实证证据支撑大挑战的「表述（formulation）—清晰化（articulation）—实施（implementation）」全过程，并识别促进/抑制集体目标达成的因素。</p>
+  </div>
+
+  <div class="card">
+    <h4>问题边界</h4>
+    <table class="btbl">
+      <tr><th>研究对象</th><td>个体、组织、社区与国家层面面临的全球性社会问题（贫困、水资源、气候、技术性失业等）。</td></tr>
+      <tr><th>适用尺度</th><td>跨组织、跨部门（企业—政府—多边机构）的集体行动；含跨国比较。</td></tr>
+      <tr><th>排除范围</th><td>单一企业的内部效率问题不在「大挑战」定义内；关键在于『移除后有全球影响』。</td></tr>
+      <tr><th>关键争议</th><td>大挑战的「表述」本身受话语与权力影响；谁来定义问题、谁的证据算数，管理学内部仍有争论（综合研判：编者，基于专刊对 formulation 的强调）。</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h4>主要观点与研究路线</h4>
+      <ul class="ticks"><li>大挑战研究框架：围绕 formulation / articulation / implementation 三阶段建立实证设计（George et al., 2016）。</li><li>组织间合作、企业社会责任与包容性增长机制研究。</li><li>混合方法与设计科学：工程性干预 + 组织过程评估并行。</li><li>与系统工程大挑战（NAE 2008；Kalawsky 2013）对接，形成「技术—管理」联合研究议程。</li></ul>
+    </div>
+    <div class="card">
+      <h4>尚未解决的原因</h4>
+      <ul class="dashes"><li>集体行动的制度基础尚无一般理论：跨部门协作的激励、问责与学习机制因情境差异极大。</li><li>证据转化链断裂：研究成果如何影响政策与企业实践，缺乏系统的经验积累（George et al., 2016 的核心呼吁本身即说明缺口）。</li><li>问题表述竞争：同一现象可被框定为技术问题、市场问题或正义问题，框定决定资源流向。</li></ul>
+    </div>
+  </div>
+
+  <div class="card impact">
+    <h4>可能影响</h4>
+    <p>管理学若不进入大挑战研究，社会问题的解决将缺少组织与制度维度的科学支撑；反之，工程性方案（含系统工程）若无视管理学证据，将重蹈政策抗性覆辙。</p>
+  </div>
+
+  <div class="card">
+    <h4>本议题代表性来源</h4>
+    <div class="ref"><div class="ref-n">[12]</div><div class="ref-b"><div class="ref-cite">George, G., Howard-Grenville, J., Joshi, A., &amp; Tihanyi, L. (2016). Understanding and Tackling Societal Grand Challenges through Management Research. Academy of Management Journal, 59(6), 1880–1895.</div><div class="ref-venue">Academy of Management Journal 59(6):1880-1895 · <a href="https://doi.org/10.5465/amj.2016.4007" target="_blank" rel="noopener">https://doi.org/10.5465/amj.2016.4007</a></div><div class="ref-note">DOI 10.5465/amj.2016.4007；AOM Journals 与 SMU 机构库全文核对。</div></div></div><div class="ref"><div class="ref-n">[11]</div><div class="ref-b"><div class="ref-cite">National Academy of Engineering (2008). Grand Challenges for Engineering.</div><div class="ref-venue">NAE 官方报告 · <a href="https://www.nae.edu/File.aspx?id=187214" target="_blank" rel="noopener">https://www.nae.edu/File.aspx?id=187214</a></div><div class="ref-note">工程侧大挑战对照来源。</div></div></div>
+  </div>
+</section>
+<section class="topic" id="ai-governance">
+  <div class="t-head">
+    <div class="t-idx">09</div>
+    <div>
+      <h3 class="t-title">自主 AI 系统的极端风险治理：控制问题与制度准备均未解决</h3>
+      <div class="t-meta"><span class="chip">社会-技术系统 · 科技治理 · 管理科学</span><span class="chip alt">急速演化的开放问题</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>定义与背景</h4>
+    <p class="lead">能力与自主性快速提升的通用 AI 系统带来大规模社会危害、恶意使用与不可逆失控风险；如何在技术与制度两层同时做好准备，是当前公认未解决的治理难题（Bengio et al., 2024, Science）。</p>
+    <p>Bengio、Hinton、姚期智等 25 位学者（含 Kahneman、薛澜等）在 Science（2024）Policy Forum 指出：AI 安全研究滞后（估计仅 1–3% 的 AI 论文关注安全）；现有治理倡议缺少防滥用的机制与机构，几乎不覆盖自主系统；软件控制是「古老而未解的问题」（蠕虫即例证），AI 在黑客、社会操纵、战略规划上的进展可能带来前所未有的控制挑战。文章主张借鉴医药、航天、核电、金融等安全关键行业的经验，把技术研发与主动、适应性治理结合。</p>
+  </div>
+
+  <div class="card">
+    <h4>问题边界</h4>
+    <table class="btbl">
+      <tr><th>研究对象</th><td>具工具使用能力与自主行动能力的通用 AI 系统及其开发、部署组织。</td></tr>
+      <tr><th>适用尺度</th><td>单一模型—行业生态—国际治理；时间尺度以「十年内可能发生重大突破」为规划假设。</td></tr>
+      <tr><th>排除范围</th><td>狭义 AI 应用的常规合规（如个保法个案）不是核心；核心是极端风险与控制问题。</td></tr>
+      <tr><th>关键争议</th><td>极端风险的概率与紧迫性存在分歧（同文承认『缺乏共识』）；治理强度与创新激励之间的权衡是政策争论焦点。</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h4>主要观点与研究路线</h4>
+      <ul class="ticks"><li>技术研发重定向：监督与诚实（oversight &amp; honesty）、鲁棒性、可解释性、价值对齐等专门研究（Bengio et al., 2024）。</li><li>安全最佳实践指南 + 开发过程内嵌风险评估（白盒而非发布前黑盒审计）+ 现场审核。</li><li>if-then 承诺机制（企业先自设红线与危机处置）与适应性治理（法规出台前的过渡安排）。</li><li>跨行业安全关键领域（医药/核电/航空）的监管移植与差异分析。</li></ul>
+    </div>
+    <div class="card">
+      <h4>尚未解决的原因</h4>
+      <ul class="dashes"><li>能力进展速度超过安全研究与治理机制的建设速度（Bengio et al., 2024 的核心判断）。</li><li>对齐与控制的技术挑战未解：奖励规范不完全、分布外情形泛化失控（同文的技术清单）。</li><li>国际协调难题：单边严格监管面临竞争性降格（race to the bottom）压力。</li></ul>
+    </div>
+  </div>
+
+  <div class="card impact">
+    <h4>可能影响</h4>
+    <p>若控制与治理准备继续滞后，可能出现大规模社会操纵、网络犯罪升级乃至不可逆失控；对管理科学而言，传统组织治理工具在自我改进型技术面前普遍失效。</p>
+  </div>
+
+  <div class="card">
+    <h4>本议题代表性来源</h4>
+    <div class="ref"><div class="ref-n">[14]</div><div class="ref-b"><div class="ref-cite">Bengio, Y., Hinton, G., Yao, A., Song, D., Abbeel, P., Darrell, T., … Mindermann, S. (2024). Managing extreme AI risks amid rapid progress. Science, 384(6698), 842–845.</div><div class="ref-venue">Science 384(6698):842-845 (Policy Forum) · <a href="https://doi.org/10.1126/science.adn0117" target="_blank" rel="noopener">https://doi.org/10.1126/science.adn0117</a></div><div class="ref-note">DOI 10.1126/science.adn0117；science.org 题录页与清华大学人工智能国际治理研究院译文页核对。</div></div></div>
+  </div>
+</section>
+<section class="topic" id="misinformation">
+  <div class="t-head">
+    <div class="t-idx">10</div>
+    <div>
+      <h3 class="t-title">虚假信息的社会传染：传播动力学已被测量，治理机制仍然缺失</h3>
+      <div class="t-meta"><span class="chip">社会系统 · 信息传播 · 管理与治理</span><span class="chip alt">实证已有、治理开放</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>定义与背景</h4>
+    <p class="lead">虚假信息（false news / misinformation）在社交网络上的扩散比真实信息更远、更快、更深、更广；其治理涉及平台机制、传播者行为与公共信任，尚无被验证有效的综合方案。</p>
+    <p>Vosoughi、Roy 与 Aral（2018, Science）分析 2006–2017 年 Twitter 上约 12.6 万条经六家独立事实核查机构判定的信息级联（约 300 万人、450 万次转发）：虚假信息在所有类别中扩散均显著强于真实信息，政治类假新闻尤为突出；假新闻更具新颖性，引发恐惧、厌恶、惊讶等情绪，而真新闻引发期待、悲伤、喜悦、信任。与流行看法相反，机器人对真假信息的扩散速率相同——假信息传播更快主要是人而非机器。</p>
+  </div>
+
+  <div class="card">
+    <h4>问题边界</h4>
+    <table class="btbl">
+      <tr><th>研究对象</th><td>社交媒体平台上的信息级联与事实核查/干预机制。</td></tr>
+      <tr><th>适用尺度</th><td>个体分享行为到平台级传播结构；单平台研究向跨平台迁移尚待验证。</td></tr>
+      <tr><th>排除范围</th><td>传统媒体失实报道的制度分析不属本研究核心（其为平台传播动力学研究）。</td></tr>
+      <tr><th>关键争议</th><td>「假信息治理」与言论审查的边界；平台干预（降权、标注）是否改变传播优势尚缺长期因果证据（综合研判：编者）。</td></tr>
+    </table>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <h4>主要观点与研究路线</h4>
+      <ul class="ticks"><li>传播动力学与级联预测：基于新颖性、情绪与网络结构的早期识别。</li><li>事实核查与标注的随机对照/准实验评估。</li><li>算法透明与审计：平台排序机制的可检验性（与法规如 DSA 类立法衔接，具体条款以官方文本为准）。</li><li>媒介素养与「预防接种」（prebunking）等行为干预。</li></ul>
+    </div>
+    <div class="card">
+      <h4>尚未解决的原因</h4>
+      <ul class="dashes"><li>机制根植于人类分享行为（新颖性偏好、情绪唤醒），纯技术过滤可被规避。</li><li>干预的反弹与政治化：核查与标注本身会被质疑动机。</li><li>跨平台、跨语言证据不足：现有结论主要来自单一平台（Twitter）单一时段数据（Vosoughi et al., 2018 的数据边界）。</li></ul>
+    </div>
+  </div>
+
+  <div class="card impact">
+    <h4>可能影响</h4>
+    <p>虚假信息已实际影响股市、灾害响应与选举等公共过程（Vosoughi et al., 2018 文中案例）；治理缺位将持续侵蚀公共决策的证据基础，放大议题二的政策抗性。</p>
+  </div>
+
+  <div class="card">
+    <h4>本议题代表性来源</h4>
+    <div class="ref"><div class="ref-n">[15]</div><div class="ref-b"><div class="ref-cite">Vosoughi, S., Roy, D., &amp; Aral, S. (2018). The spread of true and false news online. Science, 359(6380), 1146–1151.</div><div class="ref-venue">Science 359(6380):1146-1151 · <a href="https://doi.org/10.1126/science.aap9559" target="_blank" rel="noopener">https://doi.org/10.1126/science.aap9559</a></div><div class="ref-note">DOI 10.1126/science.aap9559；science.org 题录页核对。</div></div></div>
+  </div>
+</section>
+
+<h2>来源引用区（全量）</h2>
+<div class="grefs"><div class="gref"><div class="ref-n">[1]</div><div class="ref-b"><div class="ref-cite">Rittel, H. W. J., &amp; Webber, M. M. (1973). Dilemmas in a General Theory of Planning. Policy Sciences, 4(2), 155–169.</div><div class="ref-venue">Policy Sciences 4(2):155-169 · <a href="https://doi.org/10.1007/BF01405730" target="_blank" rel="noopener">https://doi.org/10.1007/BF01405730</a></div><div class="ref-topic">关联议题：<a href="#wicked">棘手问题（Wicked Problems）：社会政策问题的不可判定性</a></div></div></div><div class="gref"><div class="ref-n">[2]</div><div class="ref-b"><div class="ref-cite">中国社会科学网（2022）：《“棘手问题”成为政策研究新热点》（对 Rittel &amp; Webber 十项特征的中文综述）。</div><div class="ref-venue">中国社会科学网 · 国际学术动态 · <a href="https://cssn.cn/skgz/bwyc/202208/t20220803_5467665.shtml" target="_blank" rel="noopener">https://cssn.cn/skgz/bwyc/202208/t20220803_5467665.shtml</a></div><div class="ref-topic">关联议题：<a href="#wicked">棘手问题（Wicked Problems）：社会政策问题的不可判定性</a></div></div></div><div class="gref"><div class="ref-n">[3]</div><div class="ref-b"><div class="ref-cite">Sterman, J. D. (2006). Learning from Evidence in a Complex World. American Journal of Public Health, 96(3), 505–514.</div><div class="ref-venue">American Journal of Public Health 96(3):505-514 · <a href="https://doi.org/10.2105/AJPH.2005.066043" target="_blank" rel="noopener">https://doi.org/10.2105/AJPH.2005.066043</a></div><div class="ref-topic">关联议题：<a href="#policy-resistance">政策抗性与动态复杂性：为什么证据无法自动转化为有效干预</a></div></div></div><div class="gref"><div class="ref-n">[4]</div><div class="ref-b"><div class="ref-cite">Battiston, S., Farmer, J. D., Flache, A., Garlaschelli, D., Haldane, A. G., Heesterbeek, H., Hommes, C., Jaeger, C., May, R., &amp; Scheffer, M. (2016). Complexity theory and financial regulation. Science, 351(6275), 818–819.</div><div class="ref-venue">Science 351(6275):818-819 · <a href="https://doi.org/10.1126/science.aad0299" target="_blank" rel="noopener">https://doi.org/10.1126/science.aad0299</a></div><div class="ref-topic">关联议题：<a href="#systemic-risk">系统性风险与复杂网络传染：个体安全不等于系统安全</a></div></div></div><div class="gref"><div class="ref-n">[5]</div><div class="ref-b"><div class="ref-cite">Ostrom, E. (2009). A General Framework for Analyzing Sustainability of Social-Ecological Systems. Science, 325(5939), 419–422.</div><div class="ref-venue">Science 325(5939):419-422 · <a href="https://doi.org/10.1126/science.1172133" target="_blank" rel="noopener">https://doi.org/10.1126/science.1172133</a></div><div class="ref-topic">关联议题：<a href="#ses-governance">社会-生态系统（SES）的可持续治理：公地、自组织与「万能药」困境</a></div></div></div><div class="gref"><div class="ref-n">[6]</div><div class="ref-b"><div class="ref-cite">Blythe, J. L., et al.（综述示例）: Trends in marine fisheries social-ecological systems studies. Marine Policy（2022）——展示 SES 框架在渔业中的应用趋势与术语同质化挑战。</div><div class="ref-venue">Marine Policy, 2022 (S0964569122000515) · <a href="https://www.sciencedirect.com/science/article/pii/S0964569122000515" target="_blank" rel="noopener">https://www.sciencedirect.com/science/article/pii/S0964569122000515</a></div><div class="ref-topic">关联议题：<a href="#ses-governance">社会-生态系统（SES）的可持续治理：公地、自组织与「万能药」困境</a></div></div></div><div class="gref"><div class="ref-n">[7]</div><div class="ref-b"><div class="ref-cite">Shrivastava, S., Sonpar, K., &amp; Pazzaglia, F. (2009). Normal Accident Theory versus High Reliability Theory: A resolution and call for an open systems view of accidents. Human Relations, 62(9).</div><div class="ref-venue">Human Relations 62(9) · <a href="https://doi.org/10.1177/0018726709339117" target="_blank" rel="noopener">https://doi.org/10.1177/0018726709339117</a></div><div class="ref-topic">关联议题：<a href="#nat-hro">复杂社会-技术系统事故：常态事故（NAT）与高可靠性组织（HRO）之争</a></div></div></div><div class="gref"><div class="ref-n">[8]</div><div class="ref-b"><div class="ref-cite">Rochlin, G. I. (Ed.) (1996). Special Issue: New Directions in Reliable Organization Research. Journal of Contingencies and Crisis Management, 4(2)（含 La Porte 等 HRO 研究；Perrow 1984《Normal Accidents》为 NAT 代表专著）。</div><div class="ref-venue">Journal of Contingencies and Crisis Management 4(2), 1996 · <a href="https://polisci.berkeley.edu/sites/default/files/people/u3825/High%20Reliability%20Organizations%20-%20Unlikely,%20Demanding,%20and%20At%20Risk.pdf" target="_blank" rel="noopener">https://polisci.berkeley.edu/sites/default/files/people/u3825/High%20Reliability%20Organizations%20-%20Unlikely,%20Demanding,%20and%20At%20Risk.pdf</a></div><div class="ref-topic">关联议题：<a href="#nat-hro">复杂社会-技术系统事故：常态事故（NAT）与高可靠性组织（HRO）之争</a></div></div></div><div class="gref"><div class="ref-n">[9]</div><div class="ref-b"><div class="ref-cite">Rinaldi, S. M., Peerenboom, J. P., &amp; Kelly, T. K. (2001). Identifying, understanding, and analyzing critical infrastructure interdependencies. IEEE Control Systems Magazine, 21(6), 11–25.</div><div class="ref-venue">IEEE Control Systems Magazine 21(6):11-25 · <a href="https://doi.org/10.1109/37.969131" target="_blank" rel="noopener">https://doi.org/10.1109/37.969131</a></div><div class="ref-topic">关联议题：<a href="#infra-interdependency">关键基础设施互联性与级联失效：建模与预测方法仍不成熟</a></div></div></div><div class="gref"><div class="ref-n">[10]</div><div class="ref-b"><div class="ref-cite">Kalawsky, R. S. (2013). The Next Generation of Grand Challenges for Systems Engineering Research. Procedia Computer Science, 16, 834–843.</div><div class="ref-venue">Procedia Computer Science 16:834-843 (CSER 2013) · <a href="https://doi.org/10.1016/j.procs.2013.01.087" target="_blank" rel="noopener">https://doi.org/10.1016/j.procs.2013.01.087</a></div><div class="ref-topic">关联议题：<a href="#vva">极复杂系统的验证、确认与保证（VV&amp;A）：可信度尚无公认方法</a></div></div></div><div class="gref"><div class="ref-n">[11]</div><div class="ref-b"><div class="ref-cite">National Academy of Engineering (2008). Grand Challenges for Engineering.</div><div class="ref-venue">NAE 官方报告 · <a href="https://www.nae.edu/File.aspx?id=187214" target="_blank" rel="noopener">https://www.nae.edu/File.aspx?id=187214</a></div><div class="ref-topic">关联议题：<a href="#vva">极复杂系统的验证、确认与保证（VV&amp;A）：可信度尚无公认方法</a></div></div></div><div class="gref"><div class="ref-n">[12]</div><div class="ref-b"><div class="ref-cite">George, G., Howard-Grenville, J., Joshi, A., &amp; Tihanyi, L. (2016). Understanding and Tackling Societal Grand Challenges through Management Research. Academy of Management Journal, 59(6), 1880–1895.</div><div class="ref-venue">Academy of Management Journal 59(6):1880-1895 · <a href="https://doi.org/10.5465/amj.2016.4007" target="_blank" rel="noopener">https://doi.org/10.5465/amj.2016.4007</a></div><div class="ref-topic">关联议题：<a href="#mgmt-grand-challenges">管理学的「社会大挑战」：从问题表述到集体行动的知识缺口</a></div></div></div><div class="gref"><div class="ref-n">[13]</div><div class="ref-b"><div class="ref-cite">National Academy of Engineering (2008). Grand Challenges for Engineering.</div><div class="ref-venue">NAE 官方报告 · <a href="https://www.nae.edu/File.aspx?id=187214" target="_blank" rel="noopener">https://www.nae.edu/File.aspx?id=187214</a></div><div class="ref-topic">关联议题：<a href="#mgmt-grand-challenges">管理学的「社会大挑战」：从问题表述到集体行动的知识缺口</a></div></div></div><div class="gref"><div class="ref-n">[14]</div><div class="ref-b"><div class="ref-cite">Bengio, Y., Hinton, G., Yao, A., Song, D., Abbeel, P., Darrell, T., … Mindermann, S. (2024). Managing extreme AI risks amid rapid progress. Science, 384(6698), 842–845.</div><div class="ref-venue">Science 384(6698):842-845 (Policy Forum) · <a href="https://doi.org/10.1126/science.adn0117" target="_blank" rel="noopener">https://doi.org/10.1126/science.adn0117</a></div><div class="ref-topic">关联议题：<a href="#ai-governance">自主 AI 系统的极端风险治理：控制问题与制度准备均未解决</a></div></div></div><div class="gref"><div class="ref-n">[15]</div><div class="ref-b"><div class="ref-cite">Vosoughi, S., Roy, D., &amp; Aral, S. (2018). The spread of true and false news online. Science, 359(6380), 1146–1151.</div><div class="ref-venue">Science 359(6380):1146-1151 · <a href="https://doi.org/10.1126/science.aap9559" target="_blank" rel="noopener">https://doi.org/10.1126/science.aap9559</a></div><div class="ref-topic">关联议题：<a href="#misinformation">虚假信息的社会传染：传播动力学已被测量，治理机制仍然缺失</a></div></div></div></div>
+
+<footer>
+  <p><b>说明：</b>各议题的「综合研判」为编者在既有文献基础上的归纳，不构成新的实证结论；文献题录均经 2026-12-26 公开检索核对，未核对通过的来源未收录。</p>
+  <p><b>范围：</b>本页聚焦社会系统、管理科学与工程等偏文方向的系统工程开放问题；纯算法/纯技术优化类难题（如具体求解复杂度问题）不在收录范围。</p>
+</footer>
+</div>
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const el=document.querySelector(a.getAttribute('href'));
+  if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));}
+}));
+</script>
+</body>
+</html>

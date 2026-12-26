@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>专题 03 · 系统性风险与复杂网络传染：个体安全不等于系统安全</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1c2532;--muted:#5c6b82;--line:#e2e8f0;--accent:#1f4e79;--accent2:#2c7a4b;--soft:#eef3f9;--warnbg:#fff6e6;--warn:#8a5a12;--deep1:#0f2440;--deep2:#1f4e79}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:28px 22px 64px}
+header.hero{position:relative;background:linear-gradient(135deg,#122c4a,#1f4e79 55%,#2b6cb0);color:#fff;border-radius:16px;padding:30px 34px 28px;overflow:hidden}
+.hero .no{position:absolute;right:26px;top:14px;font:800 74px/1 Consolas,monospace;color:rgba(255,255,255,.10);letter-spacing:-2px}
+.hero .series{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:2px 10px;font-size:12px;letter-spacing:.5px;margin-bottom:10px}
+.hero h1{margin:0 0 8px;font-size:27px;line-height:1.4;max-width:900px}
+.hero p.sub{margin:0 0 12px;opacity:.93;font-size:14.5px;max-width:900px}
+.hero .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dchip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 12px;font-size:12.5px}
+.hero .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;opacity:.85;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.sv{font-size:24px;font-weight:700;color:var(--accent);line-height:1.3}
+.sv small{font-size:13px;color:var(--muted);font-weight:500;margin-left:3px}
+.sk{font-size:12.5px;color:var(--muted)}
+.toc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 8px}
+.toc a.big{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;text-decoration:none;color:var(--ink);font-size:13.2px;line-height:1.5}
+.toc a.big b{display:block;font:700 12px Consolas,monospace;color:var(--accent);margin-bottom:2px}
+.toc a.big:hover{border-color:var(--accent);box-shadow:0 3px 10px rgba(31,78,121,.12)}
+.toc a.big.hot{background:var(--deep1);color:#fff;border-color:var(--deep1)}
+.toc a.big.hot b{color:#9ec5f0}
+.tpbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 22px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;align-items:center}
+.tpbar span{font-size:12.5px;color:var(--muted)}
+.tpbar a.tp{display:inline-block;text-decoration:none;font:700 12.5px Consolas,monospace;color:var(--accent);background:var(--soft);border:1px solid #cddcf0;border-radius:6px;padding:3px 9px}
+h2{font-size:20px;margin:30px 0 12px;padding-left:11px;border-left:4px solid var(--accent);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .hn{font:800 13px Consolas,monospace;color:var(--accent);background:var(--soft);border-radius:6px;padding:2px 8px}
+h2 small{font-size:12.5px;color:var(--muted);font-weight:400}
+h3.sub{font-size:15.5px;margin:18px 0 8px;color:#22364e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.card p{margin:7px 0;font-size:14px}
+/* highlight band */
+.hlband{background:linear-gradient(135deg,#0f2440,#17395c 55%,#1f4e79);color:#fff;border-radius:16px;padding:26px 30px 22px;margin:12px 0 8px;position:relative;overflow:hidden}
+.hlband:before{content:"";position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(120,170,230,.25),transparent 70%)}
+.hl-label{font:800 11.5px/1.6 Consolas,monospace;letter-spacing:1px;color:#9ec5f0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);display:inline-block;padding:3px 10px;border-radius:6px;margin-bottom:12px}
+.hl-q{font-size:21px;line-height:1.6;font-weight:700;margin:0 0 14px;max-width:960px}
+.hl-why{margin:0;padding-left:18px;font-size:13.4px;opacity:.93}
+.hl-why li{margin:5px 0}
+.opgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.opc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:13px 15px}
+.opc:last-child:nth-child(odd){grid-column:1/-1}
+.opq{font-size:14px;font-weight:700;margin-bottom:5px}
+.opd{font-size:13.3px;color:#33435a}
+.opr,.mr{margin-top:5px}
+.rt{display:inline-block;font:700 10.5px/1.6 Consolas,monospace;background:var(--soft);color:var(--accent);border:1px solid #cfdcef;border-radius:4px;padding:0 5px;text-decoration:none;margin-left:3px;vertical-align:1px}
+.rt:hover{background:#dfe9f7}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:13.4px}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-top:1px solid var(--line)}
+thead th{background:#eef3fa;border-top:0;font-weight:700;color:#29405c;white-space:nowrap}
+.nowrap{white-space:nowrap}
+.tablewrap table.wide{min-width:920px}
+.tablewrap table.mid{min-width:700px}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.mk{font-weight:700;font-size:13px;color:var(--accent);margin-bottom:3px}
+.mb{font-size:12.6px;color:#33435a;line-height:1.65}
+.contra{background:var(--warnbg);border:1px solid #f0dcb8;border-left:4px solid var(--warn);border-radius:10px;padding:13px 16px;margin:10px 0;font-size:14px;color:#5f4212}
+.contra b{color:#8a5a12}
+.tocfilter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 12px;font-size:13px;color:var(--muted)}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0;scroll-margin-top:14px}
+.thead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.tno{font:800 13px/1.6 Consolas,monospace;background:var(--soft);color:var(--accent);border:1px solid #cddcf0;border-radius:7px;padding:3px 9px;flex:none}
+.ttitle{margin:0;font-size:17px;line-height:1.55}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tcol{background:#fbfcfe;border:1px solid var(--line);border-radius:9px;padding:11px 13px}
+.tcol p{margin:4px 0 0;font-size:13.6px}
+.tcol.full{margin-top:10px}
+.rq{font-weight:600;color:#223046}
+.lb{font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--accent2)}
+.lr{color:var(--accent)}
+.li{color:var(--accent2)}
+.lc{color:#7a4b12}
+.tmeta{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.4px;color:var(--muted)}
+.tmeta b{color:#33435a;margin-right:5px}
+.ochip{display:inline-block;background:var(--soft);color:var(--accent);border:1px solid #cfdcef;border-radius:6px;padding:0 7px;margin-right:4px;font-size:12px}
+ol.strat{margin:6px 0 0;padding-left:20px;font-size:13.6px}
+ol.strat li{margin:6px 0}
+.refs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 18px}
+.ref{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.ref:first-child{border-top:0}
+.rid{font:700 12.5px/1.6 Consolas,monospace;color:var(--accent2);flex:none;min-width:32px}
+.rcite{font-size:13.2px}
+.rvenue{font-size:12px;color:var(--muted);word-break:break-all}
+.rvenue a{color:var(--accent)}
+.rnote{font-size:12.2px;color:var(--muted)}
+.insight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.ic .n{font:800 12px Consolas,monospace;color:var(--accent)}
+.ic .t{font-weight:700;font-size:13.3px;margin:2px 0 2px}
+.ic .d{font-size:12.6px;color:#33435a}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}
+footer b{color:var(--ink)}
+@media(max-width:900px){
+ .toc{grid-template-columns:repeat(2,minmax(0,1fr))} .minis{grid-template-columns:1fr 1fr} .insight{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+ .wrap{padding:16px 12px 48px} .hero{padding:20px} .hero h1{font-size:21px} .hero .no{font-size:52px}
+ .toc{grid-template-columns:1fr}
+ .opgrid,.tgrid{grid-template-columns:1fr}
+ .minis{grid-template-columns:1fr}
+ .hlband{padding:18px} .hl-q{font-size:17px}
+ .topic{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="no">03</div>
+  <span class="series">专题 03 · 研究议题与投稿地图</span>
+  <h1>系统性风险与复杂网络传染：个体安全不等于系统安全</h1>
+  <p class="sub">局部稳健如何转化为整体脆弱——机制、标志性开放问题、可写选题与投稿出口</p>
+  <div class="chips"><span class="dchip">社会-技术系统</span><span class="dchip">金融工程</span><span class="dchip">网络科学</span></div>
+  <div class="meta"><span>核验日期 2026-12-26</span><span>经典奠基 + 2024–2026 新证据</span><span>全部来源可回溯</span></div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="sv">5<small>大机制</small></div><div class="sk">分散化 · 稳健却脆弱 · 多层级联 · 中心性 · 集中同质</div></div>
+  <div class="stat"><div class="sv">5<small>个</small></div><div class="sk">标志性开放子问题 S1–S5</div></div>
+  <div class="stat"><div class="sv">7<small>个</small></div><div class="sk">可深入展开的选题 T01–T07</div></div>
+  <div class="stat"><div class="sv">16<small>条</small></div><div class="sk">期刊论文与机构报告来源</div></div>
+</div>
+
+<nav class="toc">
+  <a class="big" href="#s1"><b>01</b>研究背景与核心矛盾</a>
+  <a class="big hot" href="#s2"><b>02 ★</b>标志性开放问题</a>
+  <a class="big" href="#s3"><b>03</b>可深入展开的选题清单</a>
+  <a class="big" href="#s4"><b>04</b>投稿方向：期刊·会议·栏目</a>
+  <a class="big" href="#s5"><b>05</b>参考文献（R1–R16）</a>
+</nav>
+<div class="tpbar"><span>直达选题</span><a class="tp" href="#T01">T01</a><a class="tp" href="#T02">T02</a><a class="tp" href="#T03">T03</a><a class="tp" href="#T04">T04</a><a class="tp" href="#T05">T05</a><a class="tp" href="#T06">T06</a><a class="tp" href="#T07">T07</a><span>· 每个选题含核心研究问题、潜在创新点、学术贡献与适配出口</span></div>
+
+<!-- ============ 01 背景 ============ -->
+<h2 id="s1"><span class="hn">01</span>研究背景与核心矛盾<small>局部稳健如何转为整体脆弱</small></h2>
+
+<div class="card">
+  <p>系统性风险指单一冲击经由网络、资产负债表与行为相互作用而扩散为整个系统功能受损的风险；它不是个体风险的简单加总。2008 年危机后，“网络、传染、反馈、韧性”进入金融监管词汇，但复杂性模型的实际监管应用仍处于早期（Battiston et al., 2016）。</p><p>二十余年的核心发现可以浓缩为一个悖论：为提升个体稳健性而做出的分散化、冗余与效率优化，恰恰可能成为系统脆弱性的来源（Carlson &amp; Doyle, 2002；Haldane &amp; May, 2011；Acemoglu et al., 2015）。</p><p>2024–2026 年，这一议题被两类新变化重新激活：其一，多层网络研究显示单层模型会系统性低估脆弱性（Scattergood &amp; Oléron-Evans, 2026；Thurner et al., 2024）；其二，AI 采用把关键依赖集中到少数技术供应商，DORA 自 2025-01-17 适用并把运营韧性与关键 ICT 第三方纳入监管（FSB, 2024/2025；ESMA, 2025）。</p>
+  <div class="contra"><b>核心矛盾：</b>个体安全之所以不等于系统安全，是因为风险管理的三大常见动作——分散、冗余、采用最优技术——都会改变网络的连接方式：分散制造重叠与共同敞口，冗余制造跨层依赖，最优技术制造同质化。于是“每个人都做对了”，系统却可能同时变得对小幅扰动更强、对特定冲击更脆。</div>
+</div>
+
+<h3 class="sub">五类放大机制：从“个体理性”到“系统脆弱”</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th style="width:13%">机制</th><th style="width:27%">微观逻辑（个体层面）</th><th style="width:46%">宏观后果（系统层面）</th><th>证据</th></tr></thead>
+<tbody><tr><td><b>分散化悖论</b></td><td>机构为降低自身方差而分散资产、互相持有敞口，形成重叠组合与共同对手方。</td><td>个体越分散，资产抛售越同步；共同敞口使冲击从节点之间“横向”扩散。</td><td class="nowrap"><a class="rt" href="#ref-R2">R2</a><a class="rt" href="#ref-R5">R5</a></td></tr><tr><td><b>稳健却脆弱</b></td><td>系统为高频小扰动进行高度优化与冗余互备（HOT）。</td><td>面对未预见的大冲击或定向攻击时，优化结构反而放大失效；随机故障稳健≠定向故障稳健。</td><td class="nowrap"><a class="rt" href="#ref-R1">R1</a><a class="rt" href="#ref-R4">R4</a><a class="rt" href="#ref-R15">R15</a></td></tr><tr><td><b>多层耦合级联</b></td><td>每一层网络自身有冗余（融资层、资产层、供应链层）。</td><td>跨层依赖形成反馈环，失效在一阶级联/相变中跳跃式扩散；单层代理会低估损失。</td><td class="nowrap"><a class="rt" href="#ref-R3">R3</a><a class="rt" href="#ref-R13">R13</a><a class="rt" href="#ref-R14">R14</a></td></tr><tr><td><b>中心性与超级传播</b></td><td>规模与连接度分布不均，少数核心节点承担跨机构桥梁。</td><td>“太大不能倒”演变为“太连接不能倒”；系统重要性取决于状态与层间位置，而非静态规模。</td><td class="nowrap"><a class="rt" href="#ref-R4">R4</a><a class="rt" href="#ref-R6">R6</a><a class="rt" href="#ref-R15">R15</a></td></tr><tr><td><b>集中化与同质化</b></td><td>机构理性选择同一批云、芯片、预训练模型与数据。</td><td>共同冲击、同步失败与单点故障；关键技术供应链成为新的系统性风险通道。</td><td class="nowrap"><a class="rt" href="#ref-R10">R10</a><a class="rt" href="#ref-R11">R11</a><a class="rt" href="#ref-R12">R12</a></td></tr></tbody>
+</table>
+</div>
+
+<h3 class="sub">四重不对称：为什么“看见”比“度量”更难</h3>
+<div class="minis"><div class="mini"><div class="mk">数据不对称</div><div class="mb">机构间双边敞口因保密不可见，公开信息不足以可靠估计系统性风险（Battiston et al., 2016）；AI 采用数据同样存在缺口且缺乏统一分类（FSB, 2025）。</div><div class="mr"><a class="rt" href="#ref-R8">R8</a><a class="rt" href="#ref-R11">R11</a></div></div><div class="mini"><div class="mk">模型不对称</div><div class="mb">单一层级的网络模型常被当作整体代理；综述显示层间耦合会放大损失并收紧稳定边界（Scattergood &amp; Oléron-Evans, 2026）。</div><div class="mr"><a class="rt" href="#ref-R14">R14</a></div></div><div class="mini"><div class="mk">时间不对称</div><div class="mb">预警信号存在但行动存在时滞；预警发布本身会改变行为（反身性），使信号—响应关系复杂化（Scheffer et al., 2009；Battiston et al., 2016）。</div><div class="mr"><a class="rt" href="#ref-R7">R7</a><a class="rt" href="#ref-R8">R8</a></div></div><div class="mini"><div class="mk">尺度不对称</div><div class="mb">微观审慎的最优并不等于系统最优：网络外部性使均衡网络在社会意义上可能无效率（Acemoglu et al., 2015）。</div><div class="mr"><a class="rt" href="#ref-R5">R5</a></div></div></div>
+
+<!-- ============ 02 标志性开放问题 ============ -->
+<h2 id="s2"><span class="hn">02 ★</span>标志性开放问题<small>本专题的锚点：一个尚未闭合的总问题</small></h2>
+
+<div class="hlband" id="flagship">
+  <span class="hl-label">FLAGSHIP OPEN PROBLEM · 标志性开放问题</span>
+  <div class="hl-q">为什么个体越稳健，系统反而可能越脆弱？在什么条件下，微观层面的风险分散与效率优化会转化为宏观层面的级联失效——以及这一转化能否被提前识别、度量和阻断？</div>
+  <ul class="hl-why"><li>跨范式：它同时属于金融稳定、网络科学、系统工程与公共治理，任何单学科都无法单独闭合。</li><li>政策相关：宏观审慎、关键第三方监管与运营韧性规则都以它为隐含前提，但缺少统一的理论判据。</li><li>尚未闭环：二十余年积累了大量机制模型与案例，仍无法回答“给定网络结构与制度条件，何时发生、如何弯曲、向何处干预”这一组核心问题。</li></ul>
+</div>
+
+<div class="tocfilter"><span>五个子问题（S1–S5）分别对应可测性、可预测性、可阻断性、可问责性与新耦合：</span></div>
+<div class="opgrid"><div class="opc"><div class="opq">S1 可测性：个体指标为何不能加总为系统风险？</div><div class="opd">资本充足率、流动性覆盖率与个体分散度都是“节点属性”；系统性风险取决于“边”（敞口结构）与跨层耦合，而双边敞口常因保密而不可见。应当用哪些网络/多层/动态指标补位？</div><div class="opr"><a class="rt" href="#ref-R8">R8</a><a class="rt" href="#ref-R14">R14</a></div></div><div class="opc"><div class="opq">S2 可预测性：早期预警在多层与反身性系统中何时失效？</div><div class="opd">临界慢化、方差和偏度上升等信号提供了一般性诊断，但在多层耦合、非平稳冲击与市场参与者会做出反应（反身性/卢卡斯批判）的环境中，漏报与误报如何权衡？</div><div class="opr"><a class="rt" href="#ref-R7">R7</a><a class="rt" href="#ref-R8">R8</a></div></div><div class="opc"><div class="opq">S3 可阻断性：监管与干预能否切断级联？</div><div class="opd">宏观审慎工具、关键第三方监督、流动性支持与靶向纾困的边界条件是什么？在多层网络中，干预一个层会不会通过跨层反馈在另一个层产生反弹？</div><div class="opr"><a class="rt" href="#ref-R13">R13</a><a class="rt" href="#ref-R12">R12</a></div></div><div class="opc"><div class="opq">S4 可问责性：当风险来自网络外部性，责任归谁？</div><div class="opd">个体机构做了看似最优的风险管理，却共同制造了共同敞口与同质化（Acemoglu et al., 2015 的网络外部性）。责任应在机构、关键供应商还是监管者之间如何分配？</div><div class="opr"><a class="rt" href="#ref-R5">R5</a><a class="rt" href="#ref-R10">R10</a></div></div><div class="opc"><div class="opq">S5 新耦合：AI 与数字基础设施如何重写“共同冲击”？</div><div class="opd">生成式 AI 对少数硬件、云与预训练模型的依赖，以及机构采用同一模型与数据带来的行为同质化，可能把“共同敞口”从金融网络延伸到技术供应链（FSB, 2024/2025）。</div><div class="opr"><a class="rt" href="#ref-R10">R10</a><a class="rt" href="#ref-R11">R11</a></div></div></div>
+
+<div class="insight">
+  <div class="ic"><div class="n">WHY NOW · 1</div><div class="t">多层证据已经到位</div><div class="d">112 项研究（2015–2025）的系统综述指出：单层代理常低估系统性脆弱，跨层耦合会放大损失（Scattergood & Oléron-Evans, 2026）；供应链—银行耦合可将风险指标放大 4–7 倍（Thurner et al., 2024）。</div></div>
+  <div class="ic"><div class="n">WHY NOW · 2</div><div class="t">新耦合正在形成</div><div class="d">AI 采用把共同依赖集中到少数硬件、云与预训练模型供应商；FSB 将其列为第三方依赖与集中、市场相关性、网络风险、模型风险四类脆弱性（FSB, 2024/2025）。</div></div>
+  <div class="ic"><div class="n">WHY NOW · 3</div><div class="t">制度实验已经开始</div><div class="d">DORA 自 2025-01-17 适用，把 ICT 风险管理、重大事件报告、韧性测试与关键第三方监督写入法律（ESMA, 2025），为因果评估提供了难得的制度冲击。</div></div>
+</div>
+
+<!-- ============ 03 选题 ============ -->
+<h2 id="s3"><span class="hn">03</span>可深入展开的选题清单<small>7 个方向 × 核心研究问题 · 潜在创新点 · 学术贡献</small></h2>
+
+<article class="topic" id="T01">
+  <div class="thead">
+    <div class="tno">T01</div>
+    <h3 class="ttitle">多层网络下的“局部稳健—整体脆弱”相变：单层代理的偏差边界与跨层耦合临界条件</h3>
+  </div>
+  <div class="tgrid">
+    <div class="tcol"><div class="lb lr">核心研究问题</div><p class="rq">当中介网络、资产组合与供应链等层级相互耦合时，仅用单层网络代理系统风险，会在何种冲击规模、拓扑结构与耦合强度下系统性低估或高估传染损失？系统从“吸收冲击”跃迁到“级联失效”的临界条件是什么？</p></div>
+    <div class="tcol"><div class="lb li">潜在创新点</div><p>建立“层间耦合强度 × 冲击规模 × 网络拓扑”的统一相图；给出单层代理相对多层真实模型的偏差解析/仿真界；将供应链—银行传播（Thurner et al., 2024）与网络密度相变（Acemoglu et al., 2015）纳入同一多层框架。</p></div>
+  </div>
+  <div class="tcol full"><div class="lb lc">学术贡献</div><p>澄清单层简化何时“无害”、何时误导；为监管压力测试的模型选择与校准提供可检验边界条件。</p></div>
+  <div class="tmeta">
+    <span class="mm"><b>方法提示</b>多层传播动力学建模 + 核心—外围/随机块网络 + 微观校准仿真 + 相变临界点数值分析。</span>
+    <span class="mm"><b>适配出口</b><span class="ochip">Journal of Financial Stability</span><span class="ochip">RESS</span><span class="ochip">Physical Review E / Chaos</span><span class="ochip">Applied Network Science</span></span>
+    <span class="mm"><b>依据</b><a class="rt" href="#ref-R3">R3</a><a class="rt" href="#ref-R5">R5</a><a class="rt" href="#ref-R13">R13</a><a class="rt" href="#ref-R14">R14</a><a class="rt" href="#ref-R16">R16</a></span>
+  </div>
+</article>
+<article class="topic" id="T02">
+  <div class="thead">
+    <div class="tno">T02</div>
+    <h3 class="ttitle">从“太大不能倒”到“太连接不能倒”：跨层系统重要性（SIFI）识别与监管名单的稳健性</h3>
+  </div>
+  <div class="tgrid">
+    <div class="tcol"><div class="lb lr">核心研究问题</div><p class="rq">当系统重要性由跨层桥接、可替代性与集中度共同决定时，以规模或单层中心性为基础的 SIFI 名单会出现何种系统性错配？不同网络构建方法（DebtRank、尾部网络、风险溢出网络等）对机构排序的一致性有多高？</p></div>
+    <div class="tcol"><div class="lb li">潜在创新点</div><p>提出“跨层系统重要性指数”：桥接性 × 可替代性 × 层间中心性；对多种网络构建方法做排序稳健性检验；把 FSB（2025）提出的关键性—集中度—可替代性指标操作化。</p></div>
+  </div>
+  <div class="tcol full"><div class="lb lc">学术贡献</div><p>为系统重要性机构识别与压力测试提供可复现、可稳健性检验的指标框架，连接方法论文献与监管名单实践。</p></div>
+  <div class="tmeta">
+    <span class="mm"><b>方法提示</b>银行与非银机构面板数据 + 多层网络重建 + 排序稳健性/敏感性分析 + 与官方名单对比。</span>
+    <span class="mm"><b>适配出口</b><span class="ochip">Journal of Banking &amp; Finance</span><span class="ochip">Journal of Financial Stability</span><span class="ochip">Management Science</span><span class="ochip">INFORMS Annual Meeting</span></span>
+    <span class="mm"><b>依据</b><a class="rt" href="#ref-R4">R4</a><a class="rt" href="#ref-R6">R6</a><a class="rt" href="#ref-R11">R11</a><a class="rt" href="#ref-R15">R15</a></span>
+  </div>
+</article>
+<article class="topic" id="T03">
+  <div class="thead">
+    <div class="tno">T03</div>
+    <h3 class="ttitle">AI 集中化与新型系统性风险：关键第三方依赖、模型同质化与“同步失败”</h3>
+  </div>
+  <div class="tgrid">
+    <div class="tcol"><div class="lb lr">核心研究问题</div><p class="rq">生成式 AI 对少数硬件、云基础设施与预训练模型供应商的依赖，以及金融机构使用相同模型与数据导致的行为同质化，如何生成共同冲击与级联通道？如何测度这些通道的相对重要性？</p></div>
+    <div class="tcol"><div class="lb li">潜在创新点</div><p>将 FSB（2025）的“关键性—集中度—可替代性—系统相关性”转化为可计算的“AI 依赖网络”与他人依赖度指标；区分“技术性单点故障”与“行为性同步”（同向减仓、同向拒贷、同向误判）；构建含 AI 同质化的多机构压力测试框架。</p></div>
+  </div>
+  <div class="tcol full"><div class="lb lc">学术贡献</div><p>把 AI 治理与审慎监管连接起来；为“监测难、分类乱、数据缺”的 AI 采用问题提供一套可操作度量与情景测试方法。</p></div>
+  <div class="tmeta">
+    <span class="mm"><b>方法提示</b>供应商依赖与采用数据 + 网络集中度指标 + 代理仿真/情景压力测试。</span>
+    <span class="mm"><b>适配出口</b><span class="ochip">Journal of Financial Stability</span><span class="ochip">ACM ICAIF</span><span class="ochip">Risk Analysis</span><span class="ochip">Journal of Banking &amp; Finance</span></span>
+    <span class="mm"><b>依据</b><a class="rt" href="#ref-R10">R10</a><a class="rt" href="#ref-R11">R11</a><a class="rt" href="#ref-R12">R12</a></span>
+  </div>
+</article>
+<article class="topic" id="T04">
+  <div class="thead">
+    <div class="tno">T04</div>
+    <h3 class="ttitle">早期预警的“信号—噪声”悖论：复杂网络临界转变的可预测性边界</h3>
+  </div>
+  <div class="tgrid">
+    <div class="tcol"><div class="lb lr">核心研究问题</div><p class="rq">临界慢化、方差/偏度上升等早期预警信号，在多层耦合、行为反馈与非平稳外生冲击下何时有效、何时高误报？预警发布的反身性（改变市场行为）如何改变其净价值？</p></div>
+    <div class="tcol"><div class="lb li">潜在创新点</div><p>区分“内生临界型”与“外生冲击型”两类系统失效路径，界定不同预警指标的适用域；将漏报/误报成本与干预成本写入决策模型，给出“何时值得预警”的判据。</p></div>
+  </div>
+  <div class="tcol full"><div class="lb lc">学术贡献</div><p>为“政策仪表盘”（Battiston et al., 2016）划定方法论边界与设计原则，避免把通用预警信号当作“危机预测器”。</p></div>
+  <div class="tmeta">
+    <span class="mm"><b>方法提示</b>随机动力学模型与仿真 + 历史银行间网络/危机回测 + 决策代价模型。</span>
+    <span class="mm"><b>适配出口</b><span class="ochip">Physical Review E / Chaos</span><span class="ochip">PNAS / Nature Communications</span><span class="ochip">Journal of Complex Networks</span><span class="ochip">Journal of Financial Stability</span></span>
+    <span class="mm"><b>依据</b><a class="rt" href="#ref-R2">R2</a><a class="rt" href="#ref-R7">R7</a><a class="rt" href="#ref-R8">R8</a></span>
+  </div>
+</article>
+<article class="topic" id="T05">
+  <div class="thead">
+    <div class="tno">T05</div>
+    <h3 class="ttitle">运营韧性监管的因果效应：DORA 与关键第三方监督能否降低系统性运营风险？</h3>
+  </div>
+  <div class="tgrid">
+    <div class="tcol"><div class="lb lr">核心研究问题</div><p class="rq">DORA 自 2025-01-17 适用后，其 ICT 风险管理、重大事件报告、韧性测试与关键 ICT 第三方监督安排，是否改变了机构的事件分布、第三方依赖结构与集中度？合规成本与系统韧性收益如何权衡？</p></div>
+    <div class="tcol"><div class="lb li">潜在创新点</div><p>利用 DORA 适用时点构造准实验（双重差分/事件研究）；以重大 ICT 事件、第三方登记信息与关键供应商集中度为基础构建“运营韧性指标”；比较不同机构类型与辖区的差异响应。</p></div>
+  </div>
+  <div class="tcol full"><div class="lb lc">学术贡献</div><p>提供首个对 DORA 系统性效果进行因果评估的研究设计，推动运营韧性监管从“合规检查”走向“实效证据”。</p></div>
+  <div class="tmeta">
+    <span class="mm"><b>方法提示</b>监管申报/公开事件数据 + 银行—非银面板 + 准实验设计 + 集中度指标。</span>
+    <span class="mm"><b>适配出口</b><span class="ochip">Journal of Financial Stability</span><span class="ochip">Risk Analysis</span><span class="ochip">Journal of Banking &amp; Finance</span><span class="ochip">RESS</span></span>
+    <span class="mm"><b>依据</b><a class="rt" href="#ref-R8">R8</a><a class="rt" href="#ref-R10">R10</a><a class="rt" href="#ref-R11">R11</a><a class="rt" href="#ref-R12">R12</a></span>
+  </div>
+</article>
+<article class="topic" id="T06">
+  <div class="thead">
+    <div class="tno">T06</div>
+    <h3 class="ttitle">供应链—金融多网络耦合：损失放大与靶向干预的边界</h3>
+  </div>
+  <div class="tgrid">
+    <div class="tcol"><div class="lb lr">核心研究问题</div><p class="rq">实体供应链冲击经由企业违约向银行权益传导的放大倍数有多大？流动性支持、资本缓冲与靶向纾困的边际效果与最优触发条件是什么？全面注入与定向支持的效果差在何处？</p></div>
+    <div class="tcol"><div class="lb li">潜在创新点</div><p>复现并扩展 Thurner et al.（2024）的多层传播框架至跨国/跨部门比较；把政策干预内生化，给出“靶向纾困 vs 全面注入”的边界条件与财政成本比较。</p></div>
+  </div>
+  <div class="tcol full"><div class="lb lc">学术贡献</div><p>量化“供应链—银行”耦合乘数；为危机工具的选择与时点提供规则性证据。</p></div>
+  <div class="tmeta">
+    <span class="mm"><b>方法提示</b>企业—银行微观匹配数据 + 多层网络传播仿真 + 反事实政策模拟。</span>
+    <span class="mm"><b>适配出口</b><span class="ochip">Journal of Financial Stability</span><span class="ochip">Management Science</span><span class="ochip">RESS</span><span class="ochip">INFORMS Annual Meeting</span></span>
+    <span class="mm"><b>依据</b><a class="rt" href="#ref-R5">R5</a><a class="rt" href="#ref-R9">R9</a><a class="rt" href="#ref-R13">R13</a></span>
+  </div>
+</article>
+<article class="topic" id="T07">
+  <div class="thead">
+    <div class="tno">T07</div>
+    <h3 class="ttitle">系统级安全案例：微观审慎、运营韧性与系统工程安全框架的接口</h3>
+  </div>
+  <div class="tgrid">
+    <div class="tcol"><div class="lb lr">核心研究问题</div><p class="rq">如何把“个体合规”升级为“系统级安全论证”？系统工程中的安全案例、冗余/多样性、验证与确认（VV&amp;A）等原则，能否移植为金融—数字基础设施的“系统级韧性论证”？</p></div>
+    <div class="tcol"><div class="lb li">潜在创新点</div><p>提出“系统级安全案例（systemic safety case）”框架：以跨机构级联情景、关键第三方依赖与恢复时间为证据对象；比较 DORA、宏观审慎工具与工程安全监管在冗余、独立性与责任分配上的差异。</p></div>
+  </div>
+  <div class="tcol full"><div class="lb lc">学术贡献</div><p>把“个体安全≠系统安全”从诊断转成可操作制度；为金融监管与系统工程安全科学的跨学科对话提供框架。</p></div>
+  <div class="tmeta">
+    <span class="mm"><b>方法提示</b>规范分析 + 跨部门案例比较（金融/电力/云基础设施）+ 制度框架设计。</span>
+    <span class="mm"><b>适配出口</b><span class="ochip">Risk Analysis</span><span class="ochip">RESS</span><span class="ochip">Journal of Financial Stability</span><span class="ochip">Perspective/Comment 栏目</span></span>
+    <span class="mm"><b>依据</b><a class="rt" href="#ref-R1">R1</a><a class="rt" href="#ref-R9">R9</a><a class="rt" href="#ref-R10">R10</a><a class="rt" href="#ref-R12">R12</a></span>
+  </div>
+</article>
+
+<!-- ============ 04 投稿方向 ============ -->
+<h2 id="s4"><span class="hn">04</span>投稿方向：期刊 · 会议 · 专题栏目<small>按类型整理并说明适配理由</small></h2>
+
+<h3 class="sub">4.1 期刊矩阵</h3>
+<div class="tablewrap">
+<table class="wide">
+<thead><tr><th style="width:19%">期刊</th><th style="width:13%">收录/定位</th><th style="width:17%">学科范围</th><th style="width:12%">适配选题</th><th>适配理由</th></tr></thead>
+<tbody><tr><td><b>Journal of Financial Stability</b></td><td class="nowrap">SSCI Q1（金融稳定主刊）</td><td>系统性风险、宏观审慎、压力测试、金融网络</td><td>T02 / T03 / T05 / T06</td><td>选题几乎一一对应：network、contagion、stress testing 与宏观审慎是长期主线；政策含义清晰、数据扎实的实证最受欢迎。</td></tr><tr><td><b>Journal of Banking &amp; Finance</b></td><td class="nowrap">SSCI Q1</td><td>银行与金融中介、系统性风险、监管效应</td><td>T02 / T03 / T05 / T06</td><td>偏实证与微观数据；适合 SIFI 名单、DORA 准实验或供应链—银行传导这类“数据 + 识别”的稿子。</td></tr><tr><td><b>Reliability Engineering &amp; System Safety</b></td><td class="nowrap">SCI Q1</td><td>可靠性、级联失效、基础设施韧性、系统安全论证</td><td>T01 / T05 / T06 / T07</td><td>工程系统安全与多层网络级联的天然出口；safety case 与韧性建模的方法传统深厚，适合 T07 类框架文章。</td></tr><tr><td><b>Risk Analysis</b></td><td class="nowrap">SSCI Q1</td><td>风险分析、风险治理、决策与不确定性</td><td>T05 / T07</td><td>适合制度评估、治理框架与风险—成本权衡类研究；对政策设计与规范分析接受度高于纯金融刊。</td></tr><tr><td><b>Management Science</b></td><td class="nowrap">SSCI / UTD / FT50</td><td>管理科学、运营、金融、信息系统</td><td>T01 / T06</td><td>网络外部性与机制设计的理论贡献可获回应，但要求强理论或强因果识别，投稿风险高。</td></tr><tr><td><b>PNAS / Nature Communications</b></td><td class="nowrap">SCI 综合类高影响</td><td>跨学科、机制性发现与广泛意义</td><td>T01 / T03 / T04</td><td>适合“新机制 + 跨域证据”的短而强的论文（如单层代理被系统性低估的量化证据）；需要清晰的一般性意义与扎实数据。</td></tr><tr><td><b>Physical Review E / Chaos</b></td><td class="nowrap">SCI（统计物理/非线性）</td><td>复杂网络、相变、临界现象、预警信号</td><td>T01 / T04</td><td>相变、临界慢化与多层网络动力学的主场；理论/仿真深度要求高，但方法适配度最高。</td></tr><tr><td><b>Journal of Complex Networks</b></td><td class="nowrap">SCI（Oxford）</td><td>网络结构与动力学、网络韧性</td><td>T01 / T04</td><td>方法导向、篇幅适中，适合多层相变与预警指标的比较研究。</td></tr><tr><td><b>Applied Network Science</b></td><td class="nowrap">ESCI / Scopus（SpringerOpen）</td><td>网络科学应用、金融网络、系统综述</td><td>T01 / T03</td><td>开放获取、对数据/框架/综述友好；Scattergood &amp; Oléron-Evans（2026）综述即发表于此，可视为该方向的方法学阵地。</td></tr></tbody>
+</table>
+</div>
+
+<h3 class="sub">4.2 会议与学术社群</h3>
+<div class="tablewrap">
+<table class="mid">
+<thead><tr><th style="width:26%">会议/社群</th><th style="width:13%">适配选题</th><th>适配理由</th></tr></thead>
+<tbody><tr><td><b>NetSci（Network Science Society 年会）</b></td><td>T01 / T04</td><td>网络科学旗舰年会，多层网络、级联与预警方法的直接受众；适合阶段性方法成果获取反馈与建立合作。</td></tr><tr><td><b>International Conference on Complex Networks and Their Applications（COMPLEX NETWORKS）</b></td><td>T01 / T04</td><td>复杂网络理论与应用并重，设有相互依赖网络、级联等主题；对工程/金融交叉的仿真研究友好。</td></tr><tr><td><b>Conference on Complex Systems（CCS）</b></td><td>T01 / T04 / T07</td><td>复杂系统跨学科年会，适合把金融系统嵌入一般复杂系统框架进行理论对话。</td></tr><tr><td><b>ACM International Conference on AI in Finance（ICAIF）</b></td><td>T03 / T06</td><td>AI×金融的专门会议，适合 AI 依赖网络、同质化行为与算法压力测试的交叉研究。</td></tr><tr><td><b>INFORMS Annual Meeting</b></td><td>T02 / T05 / T06</td><td>运筹与管理科学年会（金融、风险、网络相关分会）；适合实证、优化与政策模拟的中期成果，可同时接触期刊编辑。</td></tr><tr><td><b>央行 / 监管研究与压力测试研讨会（按年度 CFP 定向）</b></td><td>T05 / T07</td><td>政策受众直接、反馈务实；但需以机构官网与 CFP 核实具体会议与截止日，本页不列未核实的会议名。</td></tr></tbody>
+</table>
+</div>
+
+<h3 class="sub">4.3 专题栏目与文章类型</h3>
+<div class="tablewrap">
+<table class="mid">
+<thead><tr><th style="width:28%">栏目类型</th><th style="width:13%">适配选题</th><th>适配理由</th></tr></thead>
+<tbody><tr><td><b>期刊 Special Issue / Article Collection（系统性风险、金融网络、韧性主题）</b></td><td>T01 / T02 / T03 / T05 / T06</td><td>客座编辑偏好“专题内互补”：实证 + 方法 + 政策各一篇；投稿前须到期刊官网核实 CFP、截止日与是否仍开放，警惕第三方“付费邀稿”。</td></tr><tr><td><b>Review / Survey 栏目（如 Annual Review of Financial Economics、Physics Reports 综述）</b></td><td>T01</td><td>多层网络与系统风险的十年综述可成为高引用基础文献；需系统检索协议（PRISMA 式）、清晰分类学与未决问题清单。</td></tr><tr><td><b>Perspective / Comment / Policy Forum（Science Perspectives、Nature Comment、PNAS Perspective 类）</b></td><td>T03 / T07</td><td>适合把“AI 集中化”“系统级安全案例”推向跨学科与政策议程；篇幅短，需要一个强命题 + 三项关键证据。</td></tr><tr><td><b>数据 / 方法栏目（Data descriptor、methods paper）</b></td><td>T03 / T05</td><td>FSB（2025）明确点出 AI 采用数据缺口与分类不统一，本身即构成可发表对象；开放数据与可复现流程是关键。</td></tr></tbody>
+</table>
+</div>
+
+<div class="card">
+  <div class="lb lr" style="font-size:12.5px">写作与投稿策略（编者研判）</div>
+  <ol class="strat"><li>先做可复现的度量与数据，再做因果识别：数据缺口与分类不统一（FSB, 2025；Battiston et al., 2016）是当下最确定的贡献点，也最容易先在 JFS / RESS / Applied Network Science 立足。</li><li>把“结构内生”和“制度外生”分成两篇：T01/T04（相变与预警，面向网络/物理社区）与 T03/T05（AI 集中化、DORA 效果，面向金融/风险社区）可共享同一数据资产但写作语言不同。</li><li>克制承诺：早期预警有适用边界，反身性会改变信号价值（Scheffer et al., 2009；Battiston et al., 2016）；论文应写“条件性预测”而非“预测下一次危机”。</li><li>先会议后期刊：T01/T04 适合先在 NetSci/CCS 获取方法反馈；T05/T07 适合在监管研讨会确认政策相关性后再投 Risk Analysis / JFS。</li><li>注意文献时效：Thurner et al.（2024）与 Scattergood &amp; Oléron-Evans（2026）已把“多层放大”做成显学，新稿必须明确相对其增量（如政策内生化、跨辖区比较或偏差界）。</li></ol>
+</div>
+
+<!-- ============ 05 参考文献 ============ -->
+<h2 id="s5"><span class="hn">05</span>参考文献与来源<small>全部为可核验的期刊论文、机构报告或官方页面</small></h2>
+<div class="refs"><div class="ref" id="ref-R1"><span class="rid">R1</span><div><div class="rcite">Carlson, J. M., &amp; Doyle, J. (2002). Complexity and robustness. PNAS, 99(suppl_1), 2538–2545.</div><div class="rvenue">PNAS 99(suppl 1) · <a href="https://doi.org/10.1073/pnas.012582499" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.012582499</a></div><div class="rnote">提出高度优化容忍（HOT）与“robust yet fragile”刻画。</div></div></div><div class="ref" id="ref-R2"><span class="rid">R2</span><div><div class="rcite">Gai, P., &amp; Kapadia, S. (2010). Contagion in financial networks. Proceedings of the Royal Society A, 466(2120), 2401–2423.</div><div class="rvenue">Proc. R. Soc. A 466(2120) · <a href="https://doi.org/10.1098/rspa.2009.0410" target="_blank" rel="noopener">https://doi.org/10.1098/rspa.2009.0410</a></div><div class="rnote">网络传染模型；危机频率下降但严重性上升的权衡。</div></div></div><div class="ref" id="ref-R3"><span class="rid">R3</span><div><div class="rcite">Buldyrev, S. V., Parshani, R., Paul, G., Stanley, H. E., &amp; Havlin, S. (2010). Catastrophic cascade of failures in interdependent networks. Nature, 464(7291), 1025–1028.</div><div class="rvenue">Nature 464 · <a href="https://doi.org/10.1038/nature08932" target="_blank" rel="noopener">https://doi.org/10.1038/nature08932</a></div><div class="rnote">相互依赖网络的一阶级联/相变。</div></div></div><div class="ref" id="ref-R4"><span class="rid">R4</span><div><div class="rcite">Haldane, A. G., &amp; May, R. M. (2011). Systemic risk in banking ecosystems. Nature, 469(7330), 351–355.</div><div class="rvenue">Nature 469 · <a href="https://doi.org/10.1038/nature09659" target="_blank" rel="noopener">https://doi.org/10.1038/nature09659</a></div><div class="rnote">生态—传染病类比；复杂性—稳定性权衡与超级传播者。</div></div></div><div class="ref" id="ref-R5"><span class="rid">R5</span><div><div class="rcite">Acemoglu, D., Ozdaglar, A., &amp; Tahbaz-Salehi, A. (2015). Systemic risk and stability in financial networks. American Economic Review, 105(2), 564–608.</div><div class="rvenue">AER 105(2) · <a href="https://doi.org/10.1257/aer.20130456" target="_blank" rel="noopener">https://doi.org/10.1257/aer.20130456</a></div><div class="rnote">网络密度与冲击规模的门槛/相变；网络外部性导致均衡无效率。</div></div></div><div class="ref" id="ref-R6"><span class="rid">R6</span><div><div class="rcite">Battiston, S., Puliga, M., Kaushik, R., Tasca, P., &amp; Caldarelli, G. (2012). DebtRank: Too central to fail? Financial networks, the FED and systemic risk. Scientific Reports, 2, 541.</div><div class="rvenue">Sci. Rep. 2:541 · <a href="https://doi.org/10.1038/srep00541" target="_blank" rel="noopener">https://doi.org/10.1038/srep00541</a></div><div class="rnote">基于网络中心性的系统重要性度量。</div></div></div><div class="ref" id="ref-R7"><span class="rid">R7</span><div><div class="rcite">Scheffer, M., Bascompte, J., Brock, W. A., et al. (2009). Early-warning signals for critical transitions. Nature, 461(7260), 53–59.</div><div class="rvenue">Nature 461 · <a href="https://doi.org/10.1038/nature08227" target="_blank" rel="noopener">https://doi.org/10.1038/nature08227</a></div><div class="rnote">临界慢化等通用早期预警信号及其适用边界。</div></div></div><div class="ref" id="ref-R8"><span class="rid">R8</span><div><div class="rcite">Battiston, S., Farmer, J. D., Flache, A., et al. (2016). Complexity theory and financial regulation. Science, 351(6275), 818–819.</div><div class="rvenue">Science 351(6275) · <a href="https://doi.org/10.1126/science.aad0299" target="_blank" rel="noopener">https://doi.org/10.1126/science.aad0299</a></div><div class="rnote">网络预警、数据缺口、反身性与“政策仪表盘”路线。</div></div></div><div class="ref" id="ref-R9"><span class="rid">R9</span><div><div class="rcite">Rinaldi, S. M., Peerenboom, J. P., &amp; Kelly, T. K. (2001). Identifying, understanding, and analyzing critical infrastructure interdependencies. IEEE Control Systems Magazine, 21(6), 11–25.</div><div class="rvenue">IEEE CSM 21(6) · <a href="https://doi.org/10.1109/37.969131" target="_blank" rel="noopener">https://doi.org/10.1109/37.969131</a></div><div class="rnote">基础设施互联的六维框架与级联/共因失效。</div></div></div><div class="ref" id="ref-R10"><span class="rid">R10</span><div><div class="rcite">Financial Stability Board (2024-11-14). The Financial Stability Implications of Artificial Intelligence.</div><div class="rvenue">FSB 报告 · <a href="https://www.fsb.org/uploads/R14112024.pdf" target="_blank" rel="noopener">https://www.fsb.org/uploads/R14112024.pdf</a></div><div class="rnote">四类 AI 相关脆弱性：第三方依赖与集中、市场相关性、网络风险、模型/数据/治理。</div></div></div><div class="ref" id="ref-R11"><span class="rid">R11</span><div><div class="rcite">Financial Stability Board (2025-10-10). Monitoring Adoption of Artificial Intelligence and Related Vulnerabilities in the Financial Sector.</div><div class="rvenue">FSB 报告 · <a href="https://www.fsb.org/2025/10/fsb-outlines-next-steps-for-authorities-on-ai-monitoring" target="_blank" rel="noopener">https://www.fsb.org/2025/10/fsb-outlines-next-steps-for-authorities-on-ai-monitoring</a></div><div class="rnote">监测指标；关键性、集中度、可替代性；数据缺口与 taxonomy 不统一。</div></div></div><div class="ref" id="ref-R12"><span class="rid">R12</span><div><div class="rcite">ESMA (2025). Digital Operational Resilience Act (DORA), Regulation (EU) 2022/2554 — applicable from 17 January 2025.</div><div class="rvenue">ESMA 官方页 · <a href="https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora" target="_blank" rel="noopener">https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora</a></div><div class="rnote">ICT 风险管理、事件报告、韧性测试、关键 ICT 第三方监督。</div></div></div><div class="ref" id="ref-R13"><span class="rid">R13</span><div><div class="rcite">Thurner, S., Tabachová, Z., Diem, C., Borsos, A., &amp; Burger, C. (2024). Estimating the impact of supply chain network contagion on financial stability. Journal of Financial Stability, 75, 101336.</div><div class="rvenue">JFS 75:101336 · <a href="https://doi.org/10.1016/j.jfs.2024.101336" target="_blank" rel="noopener">https://doi.org/10.1016/j.jfs.2024.101336</a></div><div class="rnote">供应链—银行多层传播；SCN 传染使 EL/VaR/ES 放大 5.2/6.7/4.4 倍；个别情形下涉银行权益最高约 22%。</div></div></div><div class="ref" id="ref-R14"><span class="rid">R14</span><div><div class="rcite">Scattergood, J., &amp; Oléron-Evans, T. (2026). Multilayer networks in finance: a systematic review. Applied Network Science.</div><div class="rvenue">Applied Network Science · <a href="https://doi.org/10.1007/s41109-026-00816-0" target="_blank" rel="noopener">https://doi.org/10.1007/s41109-026-00816-0</a></div><div class="rnote">112 项研究（2015–2025）；单层代理常低估系统性脆弱，跨层耦合放大损失。</div></div></div><div class="ref" id="ref-R15"><span class="rid">R15</span><div><div class="rcite">Chen, B., Jiang, Y., &amp; Zhou, D. (2025). Risk contagion network and characteristic measurement among international financial markets. Pacific-Basin Finance Journal.</div><div class="rvenue">PBFJ · <a href="https://www.sciencedirect.com/science/article/abs/pii/S0927538X25001039" target="_blank" rel="noopener">https://www.sciencedirect.com/science/article/abs/pii/S0927538X25001039</a></div><div class="rnote">跨国跨资产（股/债/汇）传染网络；“too connected to fail”；随机移除稳健、定向攻击脆弱。</div></div></div><div class="ref" id="ref-R16"><span class="rid">R16</span><div><div class="rcite">Alexandre, M., &amp; Rodrigues, F. A. (2025). Complex Financial Networks. Brazilian Journal of Physics, 55(1), 49.</div><div class="rvenue">Braz. J. Phys. 55(1) · <a href="https://doi.org/10.1007/s13538-024-01682-w" target="_blank" rel="noopener">https://doi.org/10.1007/s13538-024-01682-w</a></div><div class="rnote">综述；未来方向：损失分布机制、内生复杂网络、多层网络。</div></div></div></div>
+
+<footer>
+  <p><b>口径说明：</b>本页事实与文献均标注来源编号（R1–R16），期刊与栏目信息以官方口径为准；凡属编者研判处均明确标注。</p>
+  <p><b>使用建议：</b>选题卡片中的“适配出口”为匹配建议而非录用判断；投稿前请核对期刊最新分区、审稿周期、开放获取费用与专题征稿（CFP）状态。</p>
+</footer>
+</div>
+</body>
+</html>
