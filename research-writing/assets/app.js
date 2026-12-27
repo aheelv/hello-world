@@ -310,3 +310,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* 统一返回按钮加载器（back-home） */
+(function(){try{if(window.__hwBackHomeLoader)return;window.__hwBackHomeLoader=1;if(document.querySelector('script[data-hw-back-home]'))return;var cs=document.currentScript||document.querySelector('script[src*="assets/app.js"]');if(!cs||!cs.src)return;var s=document.createElement('script');s.src=new URL('../../assets/back-home.js',cs.src).href;s.setAttribute('data-hw-back-home','1');s.defer=true;(document.head||document.documentElement).appendChild(s);}catch(e){}})();
