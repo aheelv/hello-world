@@ -1,14 +1,15 @@
 /* ==========================================================================
    portal.js — 站点合集首页的渐进增强（零依赖）
    首页卡片是纯静态 HTML：禁用 JS / 离线打开时内容依旧完整可见。
-   本脚本只提供：即时搜索、分组计数、空分组折叠、无结果提示。
-   新增挂载页不需要改本文件。
+   本脚本只提供：即时搜索、主题域/分组/页面计数、空分组与空主题域折叠、无结果提示。
+   结构：.pcard（页面）⊂ .pgroup（分组）⊂ .cluster（主题域），新增页面无需改本文件。
    ========================================================================== */
 (function () {
   "use strict";
 
   var cards = Array.prototype.slice.call(document.querySelectorAll(".pcard"));
   var groups = Array.prototype.slice.call(document.querySelectorAll(".pgroup"));
+  var clusters = Array.prototype.slice.call(document.querySelectorAll(".cluster"));
   var input = document.getElementById("portal-search");
   var hint = document.getElementById("search-hint");
   var empty = document.getElementById("noresult");
@@ -23,10 +24,12 @@
   });
 
   var total = cards.length;
-  var statTotal = document.getElementById("stat-pages");
+  var statPages = document.getElementById("stat-pages");
   var statGroups = document.getElementById("stat-groups");
-  if (statTotal) statTotal.textContent = String(total);
+  var statClusters = document.getElementById("stat-clusters");
+  if (statPages) statPages.textContent = String(total);
   if (statGroups) statGroups.textContent = String(groups.length);
+  if (statClusters) statClusters.textContent = String(clusters.length);
 
   function apply(q) {
     var words = q.toLowerCase().replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
@@ -40,6 +43,10 @@
     groups.forEach(function (g) {
       var visible = g.querySelectorAll(".pcard:not([hidden])").length;
       g.hidden = visible === 0;
+    });
+    clusters.forEach(function (cl) {
+      var visible = cl.querySelectorAll(".pcard:not([hidden])").length;
+      cl.hidden = visible === 0;
     });
     if (countEl) countEl.textContent = String(shown);
     if (hint) {
@@ -63,6 +70,7 @@
   window.PORTAL = {
     total: total,
     groups: groups.length,
+    clusters: clusters.length,
     search: function (q) { if (input) { input.value = q; } apply(q); },
     visible: function () { return cards.filter(function (c) { return !c.hidden; }).length; }
   };
