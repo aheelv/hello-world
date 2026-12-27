@@ -35,11 +35,11 @@ portal-site/                     ← 静态站点根目录（整个目录发布�
 ## 如何新增一个挂载页（只需在首页追加一条）
 
 1. 把新页面文件（及其依赖）放进站点内合适的目录，例如 `research/my-new-page.html`。
-2. 打开 `index.html`，找到对应分类的 `<section class="pgroup" id="g-…">`，在其 `<div class="pgrid">` 末尾追加下面这段（复制相邻卡片改 4 处文字与链接即可）：
+2. 打开 `index.html`，先找到页面所属的主题域 `<section class="cluster" id="c-…">`，再找到其中对应分组的 `<section class="pgroup" id="g-…">`，在其 `<div class="pgrid">` 末尾追加下面这段（复制相邻卡片改 4 处文字与链接即可）：
 
 ```html
 <article class="pcard" data-search="页面名称 简述关键词 标签 路径">
-  <h3>页面名称</h3>
+  <h4>页面名称</h4>
   <p class="desc">一句话内容简述，说明这个页面讲什么、能做什么。</p>
   <div class="tags"><span class="tag">标签一</span><span class="tag">标签二</span></div>
   <a class="pbtn" href="research/my-new-page.html">打开页面 <span class="arrow">→</span></a>
@@ -48,9 +48,10 @@ portal-site/                     ← 静态站点根目录（整个目录发布�
 ```
 
 3. 完成。卡片网格使用 `repeat(auto-fill, minmax(...))` 自动排布，**不需要改 CSS、JS 或其他任何页面**，既有子页与整体布局不受影响。
-   - 若该页属于原首页入口，可加 `class="pcard has-badge"` 并在卡片内加 `<span class="badge">首页入口</span>`。
+   - 若该页是所在分组的总入口，可加 `class="pcard has-badge"` 并在卡片内加 `<span class="badge">总入口</span>`；模板页、归档页同理使用 `模板` / `归档` 徽标。
    - `data-search` 填上名称、简述、标签与路径，即可被首页搜索命中。
-   - 新分类：复制一个 `<section class="pgroup">` 整块，改 `id`、编号与标题，并在顶部 `.groupnav` 增加一个锚点链接。
+   - 新分组：复制一个 `<section class="pgroup">` 整块，改 `id`、编号、标题与简介，并在所属主题域的 `.subnav` 与分组计数上同步。
+   - 新主题域：复制一个 `<section class="cluster">` 整块（含 `<div class="cluster-head">`），并在顶部 `.groupnav` 增加一个锚点链接。
 
 `assets/sites.json` 是与首页条目一一对应的机器可读清单，可用于核对或批量维护；
 日常新增**只需追加上面的 HTML 片段**，无需运行任何脚本或构建命令。
@@ -58,9 +59,9 @@ portal-site/                     ← 静态站点根目录（整个目录发布�
 ## 条目规则
 
 - 每个挂载页都有：页面名称、内容简述、标签、醒目的「打开页面 →」按钮与相对路径。
-- 按 12 个主题分组，顶部导航可直接跳转；搜索框按名称 / 简述 / 标签 / 路径即时过滤。
+- 按 5 大主题域、15 个主题分组归档（主题域 → 分组 → 页面三级结构），顶部导航直达主题域，分组卡片内可达各分组；搜索框按名称 / 简述 / 标签 / 路径即时过滤。
 - 首页卡片为静态 HTML，不依赖 JS 渲染；`assets/portal.js` 仅提供搜索与计数。
-- 顶部「挂载页 / 分组」数字由 `assets/portal.js` 在页面加载时按实际卡片数自动校正，
+- 顶部「挂载页 / 分组 / 主题域」数字由 `assets/portal.js` 在页面加载时按实际卡片数自动校正，
   **追加条目后无需修改任何数字**（禁用 JS 时显示的是生成时的初始值，不影响浏览与跳转）。
 
 ## 许可

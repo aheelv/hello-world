@@ -1,91 +1,174 @@
 {
   "template": "Simple.css / MIT",
+  "updated": "2026-12-27",
+  "structure": "5 个主题域（clusters）→ 15 个主题分组（groups）→ 95 个页面（items）",
+  "clusters": [
+    {
+      "id": "c-teaching",
+      "no": "一",
+      "name": "教学与课程",
+      "desc": "课堂先用得上的一组：课程群与知识图谱、可交互的运筹学课件，以及发布在个人站的课程与培训站点。",
+      "pages": 17
+    },
+    {
+      "id": "c-research",
+      "no": "二",
+      "name": "科研与研究",
+      "desc": "从选题地图到课题申报与论文数据：面向社会系统、管理科学与 AI 交叉方向的研究支持材料。",
+      "pages": 19
+    },
+    {
+      "id": "c-writing",
+      "no": "三",
+      "name": "论文写作与发表",
+      "desc": "从写作教程到投稿专题：循证教程、动态演示、期刊定位与费用方案，覆盖选刊、写作、投稿与修回全过程。",
+      "pages": 22
+    },
+    {
+      "id": "c-reading",
+      "no": "四",
+      "name": "阅读与学习",
+      "desc": "书库、读书笔记与学习路径：把书读成可执行的知识，把学习安排成可持续的计划。",
+      "pages": 22
+    },
+    {
+      "id": "c-reference",
+      "no": "五",
+      "name": "资料与工具",
+      "desc": "职称评审、资源导航、网盘资料与独立站点：办事、查资料、找工具时先从这里进。",
+      "pages": 15
+    }
+  ],
   "groups": [
     {
       "id": "teaching",
       "no": "01",
+      "cluster": "c-teaching",
       "name": "教学建设",
-      "desc": "课程群与基层教学组织建设资料：课程体系、师资结构与教研活动记录。"
+      "desc": "课程群、教师工作台与运筹学知识图谱：课程体系、师资结构、教研活动与教学创新大赛资料。",
+      "pages": 5
     },
     {
       "id": "agents",
       "no": "02",
+      "cluster": "c-teaching",
       "name": "交互课件",
-      "desc": "运筹学与多智能体交互式教学演示，全部可在浏览器直接操作。"
+      "desc": "运筹学与多智能体交互式教学演示，全部可在浏览器直接操作，并附演示文稿提示词工具。",
+      "pages": 8
+    },
+    {
+      "id": "campus",
+      "no": "03",
+      "cluster": "c-teaching",
+      "name": "课程站点",
+      "desc": "发布在 aheelv.github.io 的独立课程与培训站点：WPS 二级培训、AI 工具实践课、AI 微专业与统计学习体系。",
+      "pages": 4
     },
     {
       "id": "research",
-      "no": "03",
-      "name": "科研支持",
-      "desc": "研究选题、期刊匹配、投稿材料，以及系统工程 × AI 智能体研究门户。"
-    },
-    {
-      "id": "nav",
       "no": "04",
-      "name": "资源导航",
-      "desc": "按用途分类整理的高频站点清单，支持关键词即时过滤。"
+      "cluster": "c-research",
+      "name": "科研支持",
+      "desc": "研究选题、期刊匹配与系统工程 × AI 智能体研究门户：选题地图、期刊清单、投稿大纲与开放问题报告。",
+      "pages": 12
     },
     {
-      "id": "title-review",
+      "id": "projects",
       "no": "05",
-      "name": "职称评审",
-      "desc": "2026 年职称评审申报资料、时间节点与转评条件核查。"
-    },
-    {
-      "id": "library",
-      "no": "06",
-      "name": "个人资料库",
-      "desc": "学生培养、暑假学习、学术投稿与评审分析等专题资料入口与内容页。"
-    },
-    {
-      "id": "books",
-      "no": "07",
-      "name": "书库藏书",
-      "desc": "12 本著作的结构化精读页：全书地图、核心观点、中英金句与行动清单。"
-    },
-    {
-      "id": "ai-paper",
-      "no": "08",
-      "name": "论文投稿专题",
-      "desc": "AI 智能体论文投稿的综述、规划与费用资料，HTML 阅读版与 Markdown 原文成对收录。"
-    },
-    {
-      "id": "notes",
-      "no": "09",
-      "name": "AI 读书笔记",
-      "desc": "《毛泽东选集》思维导图层级笔记、五卷 229 篇索引与全文逐段阅读。"
-    },
-    {
-      "id": "site",
-      "no": "10",
-      "name": "站点与归档",
-      "desc": "站点入口与改造前的原版首页归档。"
+      "cluster": "c-research",
+      "name": "课题与论文研究",
+      "desc": "围绕「数据驱动的学生培养模式」的完整研究链路：课题评估、题目重构、论文规划、数据口径、投稿合规与匹配度核验。",
+      "pages": 7
     },
     {
       "id": "writing",
+      "no": "06",
+      "cluster": "c-writing",
+      "name": "写作与发表教程",
+      "desc": "SCI / SSCI 论文写作的两套教程：85 页动态演示，以及 12 页循证教程（六阶段路线、53 项核验资源、诚信红线与术语表）。",
+      "pages": 13
+    },
+    {
+      "id": "submission",
+      "no": "07",
+      "cluster": "c-writing",
+      "name": "投稿专题与指南",
+      "desc": "AI × 管理科学方向的投稿资料：投稿指南与选题库，以及研究综述、投稿规划、费用方案三组「阅读版 HTML + Markdown 原文」。",
+      "pages": 9
+    },
+    {
+      "id": "library",
+      "no": "08",
+      "cluster": "c-reading",
+      "name": "书库总览",
+      "desc": "书库总入口与《纳瓦尔宝典》实践页：12 本书的结构化精读按五个模块统一管理，支持检索与切换。",
+      "pages": 2
+    },
+    {
+      "id": "books",
+      "no": "09",
+      "cluster": "c-reading",
+      "name": "书库藏书",
+      "desc": "12 本著作的结构化精读页与 1 个新书模板：全书地图、核心观点、中英金句与行动清单。",
+      "pages": 13
+    },
+    {
+      "id": "notes",
+      "no": "10",
+      "cluster": "c-reading",
+      "name": "读书笔记",
+      "desc": "《毛泽东选集》思维导图层级笔记（229 篇索引 + 全文逐段阅读），以及 177 本多书精读笔记站。",
+      "pages": 4
+    },
+    {
+      "id": "learning",
       "no": "11",
-      "name": "科研写作与发表教程",
-      "desc": "SCI 及高水平期刊论文的循证中文教程：六阶段路线图、53 项核验资源、英文原文摘译与学术诚信红线，12 页完整静态站点。"
+      "cluster": "c-reading",
+      "name": "学习路径",
+      "desc": "AI 学习路书与路线图：从大模型基础到智能体应用开发的分层路径与 36 个月学习计划。",
+      "pages": 3
+    },
+    {
+      "id": "title-review",
+      "no": "12",
+      "cluster": "c-reference",
+      "name": "职称评审与转评",
+      "desc": "2026 年职称评审申报资料、时间节点与转评条件核查，以及高级工程师转评副教授的资格与赋分分析。",
+      "pages": 6
+    },
+    {
+      "id": "resources",
+      "no": "13",
+      "cluster": "c-reference",
+      "name": "资源导航与网盘资料",
+      "desc": "网址大全与百度网盘资源目录：2101 个视频系列、5631 个文档合集、1202 条立项资料与八个专题的资料汇总。",
+      "pages": 5
     },
     {
       "id": "gongfa",
-      "no": "12",
+      "no": "14",
+      "cluster": "c-reference",
       "name": "功法资料库",
-      "desc": "中国养生功法公开资料库：公开文献线索索引、传承脉络与可核对来源清单，VitePress 多页静态站。"
+      "desc": "中国养生功法公开资料库：十个流派的功法总览、传承脉络、资料索引与来源核验清单。",
+      "pages": 1
     },
     {
-      "id": "bdpan",
-      "no": "13",
-      "name": "网盘资源库",
-      "desc": "基于百度网盘全量检索整理的资源目录：视频按系列合并、文档按内容分类，均支持搜索与筛选。"
+      "id": "archive",
+      "no": "15",
+      "cluster": "c-reference",
+      "name": "其他站点与归档",
+      "desc": "星集游戏舱、孙氏族谱两个独立站点，以及改造前的原版首页归档。",
+      "pages": 3
     }
   ],
   "items": [
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "teaching",
       "groupName": "教学建设",
       "name": "数据治理与技术应用课程群",
-      "desc": "14 门专业选修课程、14 位课程组教师、两套培养方案对照与 4 次教研活动记录；桌面为表格，手机自动切卡片。",
+      "desc": "14 门专业选修课程、14 位课程组教师、两套培养方案对照与 4 次教研活动记录。",
       "url": "course-group/",
       "rawUrl": "course-group/",
       "tags": [
@@ -93,22 +176,49 @@
         "14 位教师",
         "4 次教研"
       ],
-      "featured": true
+      "badge": "",
+      "external": false,
+      "featured": false
     },
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "teaching",
       "groupName": "教学建设",
       "name": "教学知识库 · 教师工作台",
-      "desc": "面向教师的专业知识库与教学备份中心：专业—课程群—课程三级体系、知识图谱、题库卷库、教学文档、教学班级成绩，以及与超星（学习通）双向导入导出；19 个数据模板可直接下载。",
+      "desc": "面向教师的专业知识库与教学备份中心：专业—课程群—课程三级体系、知识图谱、题库卷库、教学文档与班级成绩，支持超星（学习通）双向导入导出，附 19 个数据模板。",
       "url": "teach/",
       "rawUrl": "teach/",
       "tags": [
         "19 个数据模板",
         "5 种格式",
         "超星兼容"
-      ]
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
     },
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
+      "group": "teaching",
+      "groupName": "教学建设",
+      "name": "运筹智仿（OR-SimLab）· 虚拟仿真实验教学平台",
+      "desc": "AI 增强的运筹学虚拟仿真实验：单纯形法、对偶理论、运输问题可交互操作，配知识图谱、自动判题与四种教学角色的 AI 助教，打开即用。",
+      "url": "xuni/",
+      "rawUrl": "xuni/",
+      "tags": [
+        "虚拟仿真",
+        "AI 助教",
+        "运筹实验"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "teaching",
       "groupName": "教学建设",
       "name": "运筹学 · 课程知识图谱",
@@ -119,9 +229,14 @@
         "186 节点",
         "320 关系",
         "超星兼容"
-      ]
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
     },
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "teaching",
       "groupName": "教学建设",
       "name": "教创赛资料库 · 教学创新大赛作品检索",
@@ -133,21 +248,31 @@
         "5 维筛选",
         "来源可核对"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "agents",
       "groupName": "交互课件",
       "name": "运筹学 · 交互式课件中心",
-      "desc": "课件总入口，按知识点聚合全部演示，含使用说明与教学建议。",
+      "desc": "按知识点聚合全部交互演示的总入口，含使用说明与教学建议。",
       "url": "agents/",
       "rawUrl": "agents/",
       "tags": [
-        "总入口"
+        "按知识点聚合",
+        "使用说明",
+        "教学建议"
       ],
+      "badge": "总入口",
+      "external": false,
       "featured": true
     },
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "agents",
       "groupName": "交互课件",
       "name": "单纯形法 · 交互式教学课件",
@@ -158,9 +283,13 @@
         "线性规划",
         "逐步演算"
       ],
-      "featured": true
+      "badge": "",
+      "external": false,
+      "featured": false
     },
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "agents",
       "groupName": "交互课件",
       "name": "对偶理论 · 交互式教学课件",
@@ -171,9 +300,13 @@
         "对偶",
         "影子价格"
       ],
-      "featured": true
+      "badge": "",
+      "external": false,
+      "featured": false
     },
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "agents",
       "groupName": "交互课件",
       "name": "运输问题 · 表上作业法",
@@ -184,9 +317,13 @@
         "运输问题",
         "位势法"
       ],
-      "featured": true
+      "badge": "",
+      "external": false,
+      "featured": false
     },
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "agents",
       "groupName": "交互课件",
       "name": "单纯形法教学演示",
@@ -196,9 +333,13 @@
       "tags": [
         "几何直观"
       ],
-      "featured": true
+      "badge": "",
+      "external": false,
+      "featured": false
     },
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "agents",
       "groupName": "交互课件",
       "name": "多智能体协作原理演示",
@@ -209,9 +350,13 @@
         "多智能体",
         "流水线"
       ],
-      "featured": true
+      "badge": "",
+      "external": false,
+      "featured": false
     },
     {
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
       "group": "agents",
       "groupName": "交互课件",
       "name": "DevOps 全生命周期演示",
@@ -222,680 +367,90 @@
         "DevOps",
         "工程实践"
       ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "研究选题与投稿导航",
-      "desc": "全流程总览：从选题定位、文献缺口、期刊匹配到投稿材料准备。",
-      "url": "research/",
-      "rawUrl": "research/",
-      "tags": [
-        "总入口",
-        "全流程"
-      ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "交叉融合研究全景",
-      "desc": "系统工程 × AI 智能体 Harness 的六大研究方向与代表性文献缺口。",
-      "url": "research/research_landscape_se_ai_harness.html",
-      "rawUrl": "research/research_landscape_se_ai_harness.html",
-      "tags": [
-        "研究全景",
-        "选题地图"
-      ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "SCI 期刊投稿指南",
-      "desc": "面向大数据管理与应用专业的期刊分层清单、审稿周期与命中率参考。",
-      "url": "research/sci-journal-guide.html",
-      "rawUrl": "research/sci-journal-guide.html",
-      "tags": [
-        "期刊清单",
-        "分层"
-      ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "一区 + 投稿指南",
-      "desc": "SCI/SSCI 一区及以上期刊的范围匹配、写作侧重与常见退稿原因。",
-      "url": "research/submission_guides.html",
-      "rawUrl": "research/submission_guides.html",
-      "tags": [
-        "一区",
-        "写作侧重"
-      ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "一区 + 投稿大纲",
-      "desc": "按目标期刊结构拆解的论文提纲，可直接填充为初稿骨架。",
-      "url": "research/submission_outlines.html",
-      "rawUrl": "research/submission_outlines.html",
-      "tags": [
-        "论文提纲"
-      ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "研究资料包 · 归档汇总",
-      "desc": "企业 AI 采纳与架构能力方向：咨询报告与研究方案的结构化归档、关键结论与待确认事项。",
-      "url": "research/ai-adoption-archive.html",
-      "rawUrl": "research/ai-adoption-archive.html",
-      "tags": [
-        "2 份文档",
-        "归档总览"
-      ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "系统工程 × AI 智能体 · 研究门户",
-      "desc": "AI 研究助手三步上手入口，含研究路线图与资源清单／执行手册，三页静态站点可直接在浏览器打开。",
-      "url": "se-ai-agent/",
-      "rawUrl": "se-ai-agent/",
-      "tags": [
-        "3 页静态网页",
-        "研究路线图"
-      ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "系统工程 × AI 智能体 · 研究路线图",
-      "desc": "研究门户内页：阶段划分、里程碑与各阶段预期产出。",
-      "url": "se-ai-agent/roadmap.html",
-      "rawUrl": "se-ai-agent/roadmap.html",
-      "tags": [
-        "路线图",
-        "门户内页"
-      ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "资源清单与执行手册",
-      "desc": "研究门户内页：可用资源、操作清单与落地实施步骤说明。",
-      "url": "se-ai-agent/handbook.html",
-      "rawUrl": "se-ai-agent/handbook.html",
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
+      "group": "agents",
+      "groupName": "交互课件",
+      "name": "演示文稿提示词生成器",
+      "desc": "网页版 / PPT / PDF 多类型输出，六段式提示词模板；填写主题、场景、页数与受众即可生成，结果在线可编辑，离线单文件双击即用。",
+      "url": "https://aheelv.github.io/maxhub/ask/",
+      "rawUrl": "https://aheelv.github.io/maxhub/ask/",
       "tags": [
-        "执行手册",
-        "门户内页"
+        "提示词",
+        "PPT",
+        "四种预设"
       ],
+      "badge": "",
+      "external": true,
       "featured": false
     },
     {
-      "group": "nav",
-      "groupName": "资源导航",
-      "name": "网址大全 · 热门网站导航",
-      "desc": "按用途分类整理的高频站点清单，输入关键词即可过滤，全部在新标签页打开。",
-      "url": "nav/",
-      "rawUrl": "nav/",
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
+      "group": "campus",
+      "groupName": "课程站点",
+      "name": "计算机二级 WPS 培训站",
+      "desc": "大连财经学院校内教学资料：11 次课 44 课时、72 道实操题、781 道理论题、122 节点知识图谱与模拟考试系统。",
+      "url": "https://aheelv.github.io/wps_2_test_learn/",
+      "rawUrl": "https://aheelv.github.io/wps_2_test_learn/",
       "tags": [
-        "16 分类",
-        "128 站点",
-        "即时搜索"
+        "教学",
+        "考试",
+        "WPS",
+        "题库"
       ],
-      "featured": true
-    },
-    {
-      "group": "title-review",
-      "groupName": "职称评审",
-      "name": "2026 年职称评审申报资料汇编",
-      "desc": "三份可直接打开的单文件页面、11 个评审环节时间节点、关键口径变化、同级转评要点与申报群操作要求。",
-      "url": "title-review/",
-      "rawUrl": "title-review/",
-      "tags": [
-        "3 份页面",
-        "11 个环节"
-      ],
-      "featured": true
-    },
-    {
-      "group": "title-review",
-      "groupName": "职称评审",
-      "name": "职称评审全景路线图",
-      "desc": "大连财经学院 2026 年职称评审分阶段全景路线图，按时间轴展开各环节。",
-      "url": "title-review/%E8%81%8C%E7%A7%B0%E8%AF%84%E5%AE%A1%E5%85%A8%E6%99%AF%E8%B7%AF%E7%BA%BF%E5%9B%BE.html",
-      "rawUrl": "title-review/职称评审全景路线图.html",
-      "tags": [
-        "时间轴",
-        "路线图"
-      ],
+      "badge": "",
+      "external": true,
       "featured": false
     },
     {
-      "group": "title-review",
-      "groupName": "职称评审",
-      "name": "副高级职称转评条件核查表",
-      "desc": "副高级职称转评的逐项条件核查表，用于申报前自查。",
-      "url": "title-review/%E5%89%AF%E9%AB%98%E7%BA%A7%E8%81%8C%E7%A7%B0%E8%BD%AC%E8%AF%84%E6%9D%A1%E4%BB%B6%E6%A0%B8%E6%9F%A5%E8%A1%A8.html",
-      "rawUrl": "title-review/副高级职称转评条件核查表.html",
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
+      "group": "campus",
+      "groupName": "课程站点",
+      "name": "AI 工具应用实践课程",
+      "desc": "32 课时 16 次课完整课程门户：课件、教学大纲、逐课练习资源、AI 应用实践案例与教材，零外部依赖。",
+      "url": "https://aheelv.github.io/maxhub/",
+      "rawUrl": "https://aheelv.github.io/maxhub/",
       "tags": [
-        "条件核查",
-        "自查"
+        "课程",
+        "AI",
+        "实践",
+        "16 课"
       ],
+      "badge": "",
+      "external": true,
       "featured": false
     },
     {
-      "group": "title-review",
-      "groupName": "职称评审",
-      "name": "2026 年申报群通知",
-      "desc": "申报群通知汇编，含申报口径、材料要求与系统操作提醒。",
-      "url": "title-review/2026%E5%B9%B4%E7%94%B3%E6%8A%A5%E7%BE%A4%E9%80%9A%E7%9F%A5.html",
-      "rawUrl": "title-review/2026年申报群通知.html",
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
+      "group": "campus",
+      "groupName": "课程站点",
+      "name": "AI 技术应用微专业",
+      "desc": "微专业建设成果发布：课程管理站、6 门课程教学大纲汇编、6 份建设专题报告（179 页截图）三个子站。",
+      "url": "https://aheelv.github.io/ai/",
+      "rawUrl": "https://aheelv.github.io/ai/",
       "tags": [
-        "通知汇编"
+        "教学",
+        "AI",
+        "微专业",
+        "成果"
       ],
+      "badge": "",
+      "external": true,
       "featured": false
     },
     {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "数据驱动的学生培养模式",
-      "desc": "课题评估、题目重构、论文规划、数据口径、投稿合规与匹配度核验，6 份报告串成一条完整研究链路。",
-      "url": "student-development/",
-      "rawUrl": "student-development/",
-      "tags": [
-        "6 份报告",
-        "课题研究"
-      ],
-      "featured": true
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "课题系统性评估报告",
-      "desc": "《数据驱动的学生培养模式创新探索》课题的系统性评估报告，含问题诊断与改进建议。",
-      "url": "student-development/%E8%AF%BE%E9%A2%98%E8%AF%84%E4%BC%B0%E6%8A%A5%E5%91%8A_%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8%E7%9A%84%E5%AD%A6%E7%94%9F%E5%9F%B9%E5%85%BB%E6%A8%A1%E5%BC%8F%E5%88%9B%E6%96%B0%E6%8E%A2%E7%B4%A2.html",
-      "rawUrl": "student-development/课题评估报告_数据驱动的学生培养模式创新探索.html",
-      "tags": [
-        "课题评估"
-      ],
-      "featured": false
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "课题题目优化方案",
-      "desc": "纳入 AI 因子与 Harness 视角的题目重构方案与备选表述。",
-      "url": "student-development/%E8%AF%BE%E9%A2%98%E9%A2%98%E7%9B%AE%E4%BC%98%E5%8C%96%E6%96%B9%E6%A1%88_%E7%BA%B3%E5%85%A5AI%E5%9B%A0%E5%AD%90%E4%B8%8EHarness%E8%A7%86%E8%A7%92.html",
-      "rawUrl": "student-development/课题题目优化方案_纳入AI因子与Harness视角.html",
-      "tags": [
-        "题目重构"
-      ],
-      "featured": false
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "论文写作规划与期刊投稿选型方案",
-      "desc": "智能体编排能力导向的论文写作规划与期刊选型对照。",
-      "url": "student-development/%E8%AE%BA%E6%96%87%E5%86%99%E4%BD%9C%E8%A7%84%E5%88%92%E4%B8%8E%E6%9C%9F%E5%88%8A%E6%8A%95%E7%A8%BF%E9%80%89%E5%9E%8B%E6%96%B9%E6%A1%88.html",
-      "rawUrl": "student-development/论文写作规划与期刊投稿选型方案.html",
-      "tags": [
-        "写作规划",
-        "期刊选型"
-      ],
-      "featured": false
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "论文数据获取说明与核对清单",
-      "desc": "一手／二手数据获取路径、字段口径与逐项核对清单。",
-      "url": "student-development/%E8%AE%BA%E6%96%87%E6%95%B0%E6%8D%AE%E8%8E%B7%E5%8F%96%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%A0%B8%E5%AF%B9%E6%B8%85%E5%8D%95.html",
-      "rawUrl": "student-development/论文数据获取说明与核对清单.html",
-      "tags": [
-        "数据口径",
-        "核对清单"
-      ],
-      "featured": false
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "数据与论文匹配度核验报告",
-      "desc": "运筹学课程数据与论文论证结构的匹配度核验结果。",
-      "url": "student-development/%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AE%BA%E6%96%87%E5%8C%B9%E9%85%8D%E5%BA%A6%E6%A0%B8%E9%AA%8C%E6%8A%A5%E5%91%8A.html",
-      "rawUrl": "student-development/数据与论文匹配度核验报告.html",
-      "tags": [
-        "匹配度核验"
-      ],
-      "featured": false
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "EAIT 投稿合规检查与操作指南",
-      "desc": "EAIT 投稿前的合规检查项与系统操作步骤。",
-      "url": "student-development/EAIT%E6%8A%95%E7%A8%BF%E5%90%88%E8%A7%84%E6%A3%80%E6%9F%A5%E4%B8%8E%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.html",
-      "rawUrl": "student-development/EAIT投稿合规检查与操作指南.html",
-      "tags": [
-        "投稿合规"
-      ],
-      "featured": false
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "暑假学习 · AI 路径",
-      "desc": "AI Agent 学习路书与 AI 技术应用路线图，含七层能力框架与 36 个月分阶段学习计划。",
-      "url": "summer-learning/",
-      "rawUrl": "summer-learning/",
-      "tags": [
-        "2 份路书",
-        "学习规划"
-      ],
-      "featured": true
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "AI Agent 学习路书",
-      "desc": "从大模型基础到智能体应用开发的分层学习路径与阶段目标。",
-      "url": "summer-learning/agent-learning-guide.html",
-      "rawUrl": "summer-learning/agent-learning-guide.html",
-      "tags": [
-        "学习路书"
-      ],
-      "featured": false
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "AI 技术应用方向学习路线图",
-      "desc": "副教授级知识层次的七层能力框架与 36 个月分阶段学习计划。",
-      "url": "summer-learning/ai-learning-roadmap.html",
-      "rawUrl": "summer-learning/ai-learning-roadmap.html",
-      "tags": [
-        "36 个月",
-        "能力框架"
-      ],
-      "featured": false
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "学术投稿指南",
-      "desc": "AI × 管理科学 2026 下半年投稿指南，按零费用优先筛刊，附 6 大方向选题库。",
-      "url": "book-to-skill/",
-      "rawUrl": "book-to-skill/",
-      "tags": [
-        "投稿指南",
-        "期刊清单"
-      ],
-      "featured": true
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "AI × 管理科学 2026 下半年投稿指南",
-      "desc": "面向学术新手的投稿指南（学术小白版），含期刊筛选与选题建议。",
-      "url": "book-to-skill/AI%E4%B8%8E%E7%AE%A1%E7%90%86%E7%A7%91%E5%AD%A6_2026%E4%B8%8B%E5%8D%8A%E5%B9%B4%E6%8A%95%E7%A8%BF%E6%8C%87%E5%8D%97.html",
-      "rawUrl": "book-to-skill/AI与管理科学_2026下半年投稿指南.html",
-      "tags": [
-        "学术小白版"
-      ],
-      "featured": false
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "副教授评审分析",
-      "desc": "高级工程师转评副教授的两版规则逐条对照、资格判定与量化赋分测算。",
-      "url": "associate-professor/",
-      "rawUrl": "associate-professor/",
-      "tags": [
-        "资格判定",
-        "赋分对照"
-      ],
-      "featured": true
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "转评资格与量化赋分分析",
-      "desc": "两版规则对照、资格判定与量化赋分测算明细（两版对照版）。",
-      "url": "associate-professor/%E9%AB%98%E7%BA%A7%E5%B7%A5%E7%A8%8B%E5%B8%88%E8%BD%AC%E8%AF%84%E5%89%AF%E6%95%99%E6%8E%88-%E8%B5%84%E6%A0%BC%E4%B8%8E%E8%B5%8B%E5%88%86%E5%88%86%E6%9E%90.html",
-      "rawUrl": "associate-professor/高级工程师转评副教授-资格与赋分分析.html",
-      "tags": [
-        "两版对照"
-      ],
-      "featured": false
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "我的书库 · 读书整理",
-      "desc": "12 本书的结构化精读：结构导图、核心观点、中英金句与实践清单，按五个模块分组，支持检索与切换。",
-      "url": "library/",
-      "rawUrl": "library/",
-      "tags": [
-        "12 本书",
-        "5 个模块"
-      ],
-      "featured": true
-    },
-    {
-      "group": "library",
-      "groupName": "个人资料库",
-      "name": "纳瓦尔宝典 · 实践页",
-      "desc": "《纳瓦尔宝典》结构化精读页（含配套实践 Skill），原目录已迁入书库统一管理，此入口直达。",
-      "url": "library/naval/",
-      "rawUrl": "library/naval/",
-      "tags": [
-        "精读页",
-        "实践清单"
-      ],
-      "featured": true
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "反脆弱 · 结构化精读",
-      "desc": "《反脆弱》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/antifragile/index.html",
-      "rawUrl": "library/books/antifragile/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "学会提问 · 结构化精读",
-      "desc": "《学会提问》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/asking-the-right-questions/index.html",
-      "rawUrl": "library/books/asking-the-right-questions/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "巴菲特致股东的信 · 结构化精读",
-      "desc": "《巴菲特致股东的信》全书地图、核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/buffett-letters/index.html",
-      "rawUrl": "library/books/buffett-letters/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "影响力 · 结构化精读",
-      "desc": "《影响力》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/influence/index.html",
-      "rawUrl": "library/books/influence/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "终身成长 · 结构化精读",
-      "desc": "《终身成长》（Mindset）全书地图、核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/mindset/index.html",
-      "rawUrl": "library/books/mindset/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "纳瓦尔宝典 · 结构化精读",
-      "desc": "《纳瓦尔宝典》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/naval-almanack/index.html",
-      "rawUrl": "library/books/naval-almanack/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "噪声 · 结构化精读",
-      "desc": "《噪声》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/noise/index.html",
-      "rawUrl": "library/books/noise/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "穷查理宝典 · 结构化精读",
-      "desc": "《穷查理宝典》全书地图、核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/poor-charlies-almanack/index.html",
-      "rawUrl": "library/books/poor-charlies-almanack/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "原则 · 结构化精读",
-      "desc": "《原则》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/principles/index.html",
-      "rawUrl": "library/books/principles/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "超预测 · 结构化精读",
-      "desc": "《超预测》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/superforecasting/index.html",
-      "rawUrl": "library/books/superforecasting/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "思考致富 · 结构化精读",
-      "desc": "《思考致富》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/think-and-grow-rich/index.html",
-      "rawUrl": "library/books/think-and-grow-rich/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "对赌 · 结构化精读",
-      "desc": "《对赌》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
-      "url": "library/books/thinking-in-bets/index.html",
-      "rawUrl": "library/books/thinking-in-bets/index.html",
-      "tags": [
-        "结构化精读"
-      ],
-      "featured": false
-    },
-    {
-      "group": "books",
-      "groupName": "书库藏书",
-      "name": "新书模板 · 页面骨架",
-      "desc": "新增书籍时复制此目录作为页面骨架，差异只在 data.js；本页为占位模板，非成书内容。",
-      "url": "library/books/_template/index.html",
-      "rawUrl": "library/books/_template/index.html",
-      "tags": [
-        "模板",
-        "占位页"
-      ],
-      "featured": false
-    },
-    {
-      "group": "ai-paper",
-      "groupName": "论文投稿专题",
-      "name": "专题总览 · 资料集合入口",
-      "desc": "3 个主题 / 6 份资料 / 收录说明，按主题分类的索引页。",
-      "url": "ai-paper-submission/index.html",
-      "rawUrl": "ai-paper-submission/index.html",
-      "tags": [
-        "专题总览",
-        "3 主题"
-      ],
-      "featured": true
-    },
-    {
-      "group": "ai-paper",
-      "groupName": "论文投稿专题",
-      "name": "研究综述与投稿评估 · 阅读版 HTML",
-      "desc": "自包含排版阅读版，含目录、16 张表与可点外链，可直接打印为 PDF。",
-      "url": "ai-paper-submission/review-guide.html",
-      "rawUrl": "ai-paper-submission/review-guide.html",
-      "tags": [
-        "HTML",
-        "16 张表"
-      ],
-      "featured": true
-    },
-    {
-      "group": "ai-paper",
-      "groupName": "论文投稿专题",
-      "name": "研究综述与投稿评估 · Markdown 原文",
-      "desc": "Markdown 原文，完整保留引用编号、表格与待核验标记，便于二次编辑。",
-      "url": "ai-paper-submission/review-guide.md",
-      "rawUrl": "ai-paper-submission/review-guide.md",
-      "tags": [
-        "Markdown",
-        "原文"
-      ],
-      "featured": true
-    },
-    {
-      "group": "ai-paper",
-      "groupName": "论文投稿专题",
-      "name": "论文投稿规划与初稿 · 阅读版 HTML",
-      "desc": "单页导航版：12 个页内锚点、21 张表与快速跳转，实证部分均为设计 + 占位。",
-      "url": "ai-paper-submission/submission-plan.html",
-      "rawUrl": "ai-paper-submission/submission-plan.html",
-      "tags": [
-        "HTML",
-        "21 张表"
-      ],
-      "featured": true
-    },
-    {
-      "group": "ai-paper",
-      "groupName": "论文投稿专题",
-      "name": "论文投稿规划与初稿 · Markdown 原文",
-      "desc": "Markdown 原文，含 20 项待补清单与合规控制表，便于继续撰写。",
-      "url": "ai-paper-submission/submission-plan.md",
-      "rawUrl": "ai-paper-submission/submission-plan.md",
-      "tags": [
-        "Markdown",
-        "原文"
-      ],
-      "featured": true
-    },
-    {
-      "group": "ai-paper",
-      "groupName": "论文投稿专题",
-      "name": "投稿费用与低成本方案 · 阅读版 HTML",
-      "desc": "自包含阅读版，含目录、4 张表、待核验高亮与 13 个可点外链。",
-      "url": "ai-paper-submission/cost-guide.html",
-      "rawUrl": "ai-paper-submission/cost-guide.html",
-      "tags": [
-        "HTML",
-        "4 张表"
-      ],
-      "featured": true
-    },
-    {
-      "group": "ai-paper",
-      "groupName": "论文投稿专题",
-      "name": "投稿费用与低成本方案 · Markdown 原文",
-      "desc": "Markdown 原文，按〔官方〕〔刊内信息〕〔第三方统计〕分级标注来源。",
-      "url": "ai-paper-submission/cost-guide.md",
-      "rawUrl": "ai-paper-submission/cost-guide.md",
-      "tags": [
-        "Markdown",
-        "原文"
-      ],
-      "featured": true
-    },
-    {
-      "group": "notes",
-      "groupName": "AI 读书笔记",
-      "name": "AI 读书笔记 · 《毛泽东选集》",
-      "desc": "总入口：交互式思维导图，四个分支、十个主题与十条方法工具；点击任一节点查看详细解释。",
-      "url": "ai-reading-notes/",
-      "rawUrl": "ai-reading-notes/",
-      "tags": [
-        "229 篇",
-        "思维导图"
-      ],
-      "featured": true
-    },
-    {
-      "group": "notes",
-      "groupName": "AI 读书笔记",
-      "name": "篇目索引 · 五卷 229 篇",
-      "desc": "按原书卷次保全全部篇目，支持筛选与检索；逐篇标注题解、年代、章节、篇幅与主题归属。",
-      "url": "ai-reading-notes/#index",
-      "rawUrl": "ai-reading-notes/#index",
-      "tags": [
-        "按卷索引",
-        "可筛选"
-      ],
-      "featured": true
-    },
-    {
-      "group": "notes",
-      "groupName": "AI 读书笔记",
-      "name": "全文阅读 · 逐段核对",
-      "desc": "按卷按需加载全文，正文逐段完整呈现、尾注独立成列，每篇附原文核对链接与全文检索。",
-      "url": "ai-reading-notes/#read",
-      "rawUrl": "ai-reading-notes/#read",
-      "tags": [
-        "逐段全文",
-        "原文核对"
-      ],
-      "featured": true
-    },
-    {
-      "group": "site",
-      "groupName": "站点与归档",
+      "cluster": "c-teaching",
+      "clusterName": "教学与课程",
+      "group": "campus",
+      "groupName": "课程站点",
       "name": "统计 · 智能学习体系",
       "desc": "从统计学到大模型的六阶段演进路线：15 章教材级正文、57 张图示、168 条可核验资源、127 条术语与里程碑时间线，全站离线可用。",
       "url": "stat/",
@@ -906,24 +461,351 @@
         "168 资源",
         "离线可用"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
-      "group": "site",
-      "groupName": "站点与归档",
-      "name": "原版首页 · 归档保留",
-      "desc": "改造前的原始首页，原有板块、卡片与链接全部保留，便于对照与回溯。",
-      "url": "legacy-index.html",
-      "rawUrl": "legacy-index.html",
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "研究选题与投稿导航",
+      "desc": "全流程总览：从选题定位、文献缺口、期刊匹配到投稿材料准备。",
+      "url": "research/",
+      "rawUrl": "research/",
       "tags": [
-        "原版首页",
-        "归档"
+        "总入口",
+        "全流程"
       ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "交叉融合研究全景",
+      "desc": "系统工程 × AI 智能体 Harness 的六大研究方向与代表性文献缺口。",
+      "url": "research/research_landscape_se_ai_harness.html",
+      "rawUrl": "research/research_landscape_se_ai_harness.html",
+      "tags": [
+        "研究全景",
+        "选题地图"
+      ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "SCI 期刊投稿指南",
+      "desc": "面向大数据管理与应用专业的期刊分层清单、审稿周期与命中率参考。",
+      "url": "research/sci-journal-guide.html",
+      "rawUrl": "research/sci-journal-guide.html",
+      "tags": [
+        "期刊清单",
+        "分层"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "一区及以上 · 投稿指南",
+      "desc": "SCI/SSCI 一区及以上期刊的范围匹配、写作侧重与常见退稿原因。",
+      "url": "research/submission_guides.html",
+      "rawUrl": "research/submission_guides.html",
+      "tags": [
+        "一区",
+        "写作侧重"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "一区及以上 · 投稿大纲",
+      "desc": "按目标期刊结构拆解的论文提纲，可直接填充为初稿骨架。",
+      "url": "research/submission_outlines.html",
+      "rawUrl": "research/submission_outlines.html",
+      "tags": [
+        "论文提纲"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "研究资料包 · 归档汇总",
+      "desc": "企业 AI 采纳与架构能力方向：咨询报告与研究方案的结构化归档、关键结论与待确认事项。",
+      "url": "research/ai-adoption-archive.html",
+      "rawUrl": "research/ai-adoption-archive.html",
+      "tags": [
+        "2 份文档",
+        "归档总览"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "系统工程 × AI 智能体 · 研究门户",
+      "desc": "AI 研究助手三步上手入口，含研究路线图与资源清单／执行手册，三页静态站点可直接在浏览器打开。",
+      "url": "se-ai-agent/",
+      "rawUrl": "se-ai-agent/",
+      "tags": [
+        "3 页静态网页",
+        "研究路线图"
+      ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "系统工程 × AI 智能体 · 研究路线图",
+      "desc": "研究门户内页：阶段划分、里程碑与各阶段预期产出。",
+      "url": "se-ai-agent/roadmap.html",
+      "rawUrl": "se-ai-agent/roadmap.html",
+      "tags": [
+        "路线图",
+        "门户内页"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "系统工程 × AI 智能体 · 资源与执行手册",
+      "desc": "研究门户内页：可用资源、操作清单与落地实施步骤说明。",
+      "url": "se-ai-agent/handbook.html",
+      "rawUrl": "se-ai-agent/handbook.html",
+      "tags": [
+        "执行手册",
+        "门户内页"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "系统工程未解难题",
+      "desc": "面向社会系统与管理科学的 10 个标志性开放问题：问题边界、研究路线、未决原因与 15 条可核验文献。",
+      "url": "research/se-open-problems.html",
+      "rawUrl": "research/se-open-problems.html",
+      "tags": [
+        "10 个议题",
+        "文献核验"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "AI 治理 SSCI 选题报告",
+      "desc": "自主 AI 极端风险治理：控制问题与制度准备缺口、2024–2026 进展、7 个可写方向、论文思路与 10 本期刊匹配排序。",
+      "url": "research/ai-governance-ssci-topics.html",
+      "rawUrl": "research/ai-governance-ssci-topics.html",
+      "tags": [
+        "7 个方向",
+        "期刊匹配"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "research",
+      "groupName": "科研支持",
+      "name": "专题 03 · 系统性风险与网络传染",
+      "desc": "个体安全不等于系统安全：5 大放大机制、标志性开放问题、7 个可写选题与期刊/会议/专题栏目投稿地图。",
+      "url": "research/systemic-risk-network-contagion.html",
+      "rawUrl": "research/systemic-risk-network-contagion.html",
+      "tags": [
+        "专题 03",
+        "7 个选题"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "projects",
+      "groupName": "课题与论文研究",
+      "name": "数据驱动的学生培养模式",
+      "desc": "课题评估、题目重构、论文规划、数据口径、投稿合规与匹配度核验，6 份报告串成一条完整研究链路。",
+      "url": "student-development/",
+      "rawUrl": "student-development/",
+      "tags": [
+        "6 份报告",
+        "课题研究"
+      ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "projects",
+      "groupName": "课题与论文研究",
+      "name": "课题系统性评估报告",
+      "desc": "《数据驱动的学生培养模式创新探索》课题的系统性评估报告，含问题诊断与改进建议。",
+      "url": "student-development/%E8%AF%BE%E9%A2%98%E8%AF%84%E4%BC%B0%E6%8A%A5%E5%91%8A_%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8%E7%9A%84%E5%AD%A6%E7%94%9F%E5%9F%B9%E5%85%BB%E6%A8%A1%E5%BC%8F%E5%88%9B%E6%96%B0%E6%8E%A2%E7%B4%A2.html",
+      "rawUrl": "student-development/%E8%AF%BE%E9%A2%98%E8%AF%84%E4%BC%B0%E6%8A%A5%E5%91%8A_%E6%95%B0%E6%8D%AE%E9%A9%B1%E5%8A%A8%E7%9A%84%E5%AD%A6%E7%94%9F%E5%9F%B9%E5%85%BB%E6%A8%A1%E5%BC%8F%E5%88%9B%E6%96%B0%E6%8E%A2%E7%B4%A2.html",
+      "tags": [
+        "课题评估"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "projects",
+      "groupName": "课题与论文研究",
+      "name": "课题题目优化方案",
+      "desc": "纳入 AI 因子与 Harness 视角的题目重构方案与备选表述。",
+      "url": "student-development/%E8%AF%BE%E9%A2%98%E9%A2%98%E7%9B%AE%E4%BC%98%E5%8C%96%E6%96%B9%E6%A1%88_%E7%BA%B3%E5%85%A5AI%E5%9B%A0%E5%AD%90%E4%B8%8EHarness%E8%A7%86%E8%A7%92.html",
+      "rawUrl": "student-development/%E8%AF%BE%E9%A2%98%E9%A2%98%E7%9B%AE%E4%BC%98%E5%8C%96%E6%96%B9%E6%A1%88_%E7%BA%B3%E5%85%A5AI%E5%9B%A0%E5%AD%90%E4%B8%8EHarness%E8%A7%86%E8%A7%92.html",
+      "tags": [
+        "题目重构"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "projects",
+      "groupName": "课题与论文研究",
+      "name": "论文写作规划与期刊投稿选型方案",
+      "desc": "智能体编排能力导向的论文写作规划与期刊选型对照。",
+      "url": "student-development/%E8%AE%BA%E6%96%87%E5%86%99%E4%BD%9C%E8%A7%84%E5%88%92%E4%B8%8E%E6%9C%9F%E5%88%8A%E6%8A%95%E7%A8%BF%E9%80%89%E5%9E%8B%E6%96%B9%E6%A1%88.html",
+      "rawUrl": "student-development/%E8%AE%BA%E6%96%87%E5%86%99%E4%BD%9C%E8%A7%84%E5%88%92%E4%B8%8E%E6%9C%9F%E5%88%8A%E6%8A%95%E7%A8%BF%E9%80%89%E5%9E%8B%E6%96%B9%E6%A1%88.html",
+      "tags": [
+        "写作规划",
+        "期刊选型"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "projects",
+      "groupName": "课题与论文研究",
+      "name": "论文数据获取说明与核对清单",
+      "desc": "一手／二手数据获取路径、字段口径与逐项核对清单。",
+      "url": "student-development/%E8%AE%BA%E6%96%87%E6%95%B0%E6%8D%AE%E8%8E%B7%E5%8F%96%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%A0%B8%E5%AF%B9%E6%B8%85%E5%8D%95.html",
+      "rawUrl": "student-development/%E8%AE%BA%E6%96%87%E6%95%B0%E6%8D%AE%E8%8E%B7%E5%8F%96%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%A0%B8%E5%AF%B9%E6%B8%85%E5%8D%95.html",
+      "tags": [
+        "数据口径",
+        "核对清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "projects",
+      "groupName": "课题与论文研究",
+      "name": "数据与论文匹配度核验报告",
+      "desc": "运筹学课程数据与论文论证结构的匹配度核验结果。",
+      "url": "student-development/%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AE%BA%E6%96%87%E5%8C%B9%E9%85%8D%E5%BA%A6%E6%A0%B8%E9%AA%8C%E6%8A%A5%E5%91%8A.html",
+      "rawUrl": "student-development/%E6%95%B0%E6%8D%AE%E4%B8%8E%E8%AE%BA%E6%96%87%E5%8C%B9%E9%85%8D%E5%BA%A6%E6%A0%B8%E9%AA%8C%E6%8A%A5%E5%91%8A.html",
+      "tags": [
+        "匹配度核验"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-research",
+      "clusterName": "科研与研究",
+      "group": "projects",
+      "groupName": "课题与论文研究",
+      "name": "EAIT 投稿合规检查与操作指南",
+      "desc": "EAIT 投稿前的合规检查项与系统操作步骤。",
+      "url": "student-development/EAIT%E6%8A%95%E7%A8%BF%E5%90%88%E8%A7%84%E6%A3%80%E6%9F%A5%E4%B8%8E%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.html",
+      "rawUrl": "student-development/EAIT%E6%8A%95%E7%A8%BF%E5%90%88%E8%A7%84%E6%A3%80%E6%9F%A5%E4%B8%8E%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.html",
+      "tags": [
+        "投稿合规"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
+      "name": "SCI / SSCI 论文写作 · 动态演示教程",
+      "desc": "85 页动态幻灯片，8 章覆盖选题定位、研究设计、逐章写作、投稿准备、同行评审与修回重投；含章节自查点、主张—证据对照、句式模板与审稿意见应答结构。",
+      "url": "sci-tutorial/",
+      "rawUrl": "sci-tutorial/",
+      "tags": [
+        "85 页",
+        "8 章",
+        "reveal.js"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
+      "group": "writing",
+      "groupName": "写作与发表教程",
       "name": "科研论文写作与发表 · 循证教程",
       "desc": "站点总入口：六阶段路线图、证据分级 A–D、站点概览与适用边界；12 个页面、53 项经核验资源全部可从顶部导航直达。",
       "url": "research-writing/",
@@ -933,11 +815,15 @@
         "12 页",
         "六阶段路线"
       ],
-      "featured": false
+      "badge": "总入口",
+      "external": false,
+      "featured": true
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "一、选题与定位",
       "desc": "四个判据判断问题是否站得住、可执行的选题流程、关于「SCI 及更高水平」的审慎表述与常见误区。",
       "url": "research-writing/01-topic.html",
@@ -946,11 +832,15 @@
         "选题",
         "四个判据"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "二、研究设计",
       "desc": "先分清三类规范、确认性 vs 探索性研究预设、设计阶段的数据可追溯性建链，并按研究类型选择报告规范。",
       "url": "research-writing/02-design.html",
@@ -959,11 +849,15 @@
         "研究设计",
         "报告规范"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "三、论文写作",
       "desc": "各章节功能与自查点、主张—证据对照表、引用与参考文献规范、生成式 AI 可为与不可为，附英文原文摘译入口。",
       "url": "research-writing/03-writing.html",
@@ -972,11 +866,15 @@
         "论文写作",
         "AI 披露"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "四、投稿准备",
       "desc": "可信度清单筛刊、投稿材料逐项核对、署名四条标准与国内红线、一稿一投／预印本／会议扩展版与第三方服务边界。",
       "url": "research-writing/04-submission.html",
@@ -985,11 +883,15 @@
         "投稿材料",
         "署名规范"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "五、同行评审",
       "desc": "常见流程与各类决定的含义、回复信四栏结构、审稿一侧的伦理要求，以及公开评审可参考但不可照搬的边界。",
       "url": "research-writing/05-review.html",
@@ -998,11 +900,15 @@
         "同行评审",
         "回复信"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "六、发表策略与发表后",
       "desc": "按阶段的策略总览、发表后的可验证性与更正机制，以及把评价语言转回研究本身的成果表述方式。",
       "url": "research-writing/06-strategy.html",
@@ -1011,11 +917,15 @@
         "12 条策略",
         "发表后"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "合规与学术诚信红线",
       "desc": "把做法三分类为合规提效／非正规高风险／学术不端，给出三级判断依据、后果链、本站不提供的内容与不确定时的处理。",
       "url": "research-writing/07-integrity.html",
@@ -1024,11 +934,15 @@
         "22 条判定",
         "科研诚信"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "经核验资源库",
       "desc": "53 项资源逐条标注来源机构、原始链接、适用对象、时效与证据等级，支持按等级筛选；Rnn 编号与各教程正文互相跳转。",
       "url": "research-writing/resources.html",
@@ -1037,11 +951,15 @@
         "53 项资源",
         "证据分级"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "英文原文对照摘译",
       "desc": "9 段关键英文规范的中文对照摘译，明确标注为本站编译、非官方中文版，并说明翻译与表述原则。",
       "url": "research-writing/translations.html",
@@ -1050,11 +968,15 @@
         "9 段摘译",
         "非官方译本"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "中英术语对照表",
       "desc": "32 条中英术语对照与统一译法使用说明，便于写作与回复信中的表述一致。",
       "url": "research-writing/glossary.html",
@@ -1062,11 +984,15 @@
       "tags": [
         "32 条术语"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
       "group": "writing",
-      "groupName": "科研写作与发表教程",
+      "groupName": "写作与发表教程",
       "name": "维护与持续更新",
       "desc": "站点架构、日常更新流程、资源新增规范、核验方法、证据等级分布、变更记录、未收录候选与已知限制。",
       "url": "research-writing/maintain.html",
@@ -1075,9 +1001,754 @@
         "核验方法",
         "变更记录"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
+      "group": "submission",
+      "groupName": "投稿专题与指南",
+      "name": "学术投稿指南",
+      "desc": "AI × 管理科学 2026 下半年投稿指南，按零费用优先筛刊，附 6 大方向选题库。",
+      "url": "book-to-skill/",
+      "rawUrl": "book-to-skill/",
+      "tags": [
+        "投稿指南",
+        "期刊清单"
+      ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
+      "group": "submission",
+      "groupName": "投稿专题与指南",
+      "name": "AI × 管理科学 2026 下半年投稿指南",
+      "desc": "面向学术新手的投稿指南（学术小白版），含期刊筛选与选题建议。",
+      "url": "book-to-skill/AI%E4%B8%8E%E7%AE%A1%E7%90%86%E7%A7%91%E5%AD%A6_2026%E4%B8%8B%E5%8D%8A%E5%B9%B4%E6%8A%95%E7%A8%BF%E6%8C%87%E5%8D%97.html",
+      "rawUrl": "book-to-skill/AI%E4%B8%8E%E7%AE%A1%E7%90%86%E7%A7%91%E5%AD%A6_2026%E4%B8%8B%E5%8D%8A%E5%B9%B4%E6%8A%95%E7%A8%BF%E6%8C%87%E5%8D%97.html",
+      "tags": [
+        "学术小白版"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
+      "group": "submission",
+      "groupName": "投稿专题与指南",
+      "name": "专题总览 · 资料集合入口",
+      "desc": "3 个主题 / 6 份资料 / 收录说明，按主题分类的索引页。",
+      "url": "ai-paper-submission/index.html",
+      "rawUrl": "ai-paper-submission/index.html",
+      "tags": [
+        "专题总览",
+        "3 主题"
+      ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
+      "group": "submission",
+      "groupName": "投稿专题与指南",
+      "name": "研究综述与投稿评估 · 阅读版 HTML",
+      "desc": "自包含排版阅读版，含目录、16 张表与可点外链，可直接打印为 PDF。",
+      "url": "ai-paper-submission/review-guide.html",
+      "rawUrl": "ai-paper-submission/review-guide.html",
+      "tags": [
+        "HTML",
+        "16 张表"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
+      "group": "submission",
+      "groupName": "投稿专题与指南",
+      "name": "研究综述与投稿评估 · Markdown 原文",
+      "desc": "Markdown 原文，完整保留引用编号、表格与待核验标记，便于二次编辑。",
+      "url": "ai-paper-submission/review-guide.md",
+      "rawUrl": "ai-paper-submission/review-guide.md",
+      "tags": [
+        "Markdown",
+        "原文"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
+      "group": "submission",
+      "groupName": "投稿专题与指南",
+      "name": "论文投稿规划与初稿 · 阅读版 HTML",
+      "desc": "单页导航版：12 个页内锚点、21 张表与快速跳转，实证部分均为设计 + 占位。",
+      "url": "ai-paper-submission/submission-plan.html",
+      "rawUrl": "ai-paper-submission/submission-plan.html",
+      "tags": [
+        "HTML",
+        "21 张表"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
+      "group": "submission",
+      "groupName": "投稿专题与指南",
+      "name": "论文投稿规划与初稿 · Markdown 原文",
+      "desc": "Markdown 原文，含 20 项待补清单与合规控制表，便于继续撰写。",
+      "url": "ai-paper-submission/submission-plan.md",
+      "rawUrl": "ai-paper-submission/submission-plan.md",
+      "tags": [
+        "Markdown",
+        "原文"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
+      "group": "submission",
+      "groupName": "投稿专题与指南",
+      "name": "投稿费用与低成本方案 · 阅读版 HTML",
+      "desc": "自包含阅读版，含目录、4 张表、待核验高亮与 13 个可点外链。",
+      "url": "ai-paper-submission/cost-guide.html",
+      "rawUrl": "ai-paper-submission/cost-guide.html",
+      "tags": [
+        "HTML",
+        "4 张表"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-writing",
+      "clusterName": "论文写作与发表",
+      "group": "submission",
+      "groupName": "投稿专题与指南",
+      "name": "投稿费用与低成本方案 · Markdown 原文",
+      "desc": "Markdown 原文，按〔官方〕〔刊内信息〕〔第三方统计〕分级标注来源。",
+      "url": "ai-paper-submission/cost-guide.md",
+      "rawUrl": "ai-paper-submission/cost-guide.md",
+      "tags": [
+        "Markdown",
+        "原文"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "library",
+      "groupName": "书库总览",
+      "name": "我的书库 · 读书整理",
+      "desc": "12 本书的结构化精读：结构导图、核心观点、中英金句与实践清单，按五个模块分组，支持检索与切换。",
+      "url": "library/",
+      "rawUrl": "library/",
+      "tags": [
+        "12 本书",
+        "5 个模块"
+      ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "library",
+      "groupName": "书库总览",
+      "name": "纳瓦尔宝典 · 实践页",
+      "desc": "《纳瓦尔宝典》结构化精读页（含配套实践 Skill），原目录已迁入书库统一管理，此入口直达。",
+      "url": "library/naval/",
+      "rawUrl": "library/naval/",
+      "tags": [
+        "精读页",
+        "实践清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "反脆弱 · 结构化精读",
+      "desc": "《反脆弱》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/antifragile/index.html",
+      "rawUrl": "library/books/antifragile/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "学会提问 · 结构化精读",
+      "desc": "《学会提问》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/asking-the-right-questions/index.html",
+      "rawUrl": "library/books/asking-the-right-questions/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "巴菲特致股东的信 · 结构化精读",
+      "desc": "《巴菲特致股东的信》全书地图、核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/buffett-letters/index.html",
+      "rawUrl": "library/books/buffett-letters/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "影响力 · 结构化精读",
+      "desc": "《影响力》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/influence/index.html",
+      "rawUrl": "library/books/influence/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "终身成长 · 结构化精读",
+      "desc": "《终身成长》（Mindset）全书地图、核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/mindset/index.html",
+      "rawUrl": "library/books/mindset/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "纳瓦尔宝典 · 结构化精读",
+      "desc": "《纳瓦尔宝典》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/naval-almanack/index.html",
+      "rawUrl": "library/books/naval-almanack/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "噪声 · 结构化精读",
+      "desc": "《噪声》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/noise/index.html",
+      "rawUrl": "library/books/noise/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "穷查理宝典 · 结构化精读",
+      "desc": "《穷查理宝典》全书地图、核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/poor-charlies-almanack/index.html",
+      "rawUrl": "library/books/poor-charlies-almanack/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "原则 · 结构化精读",
+      "desc": "《原则》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/principles/index.html",
+      "rawUrl": "library/books/principles/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "超预测 · 结构化精读",
+      "desc": "《超预测》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/superforecasting/index.html",
+      "rawUrl": "library/books/superforecasting/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "思考致富 · 结构化精读",
+      "desc": "《思考致富》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/think-and-grow-rich/index.html",
+      "rawUrl": "library/books/think-and-grow-rich/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "对赌 · 结构化精读",
+      "desc": "《对赌》全书地图、按主题整理的核心观点、中英金句与行动清单，支持主题筛选与本地勾选。",
+      "url": "library/books/thinking-in-bets/index.html",
+      "rawUrl": "library/books/thinking-in-bets/index.html",
+      "tags": [
+        "全书地图",
+        "核心观点",
+        "中英金句",
+        "行动清单"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "books",
+      "groupName": "书库藏书",
+      "name": "新书模板 · 页面骨架",
+      "desc": "新增书籍时复制此目录作为页面骨架，差异只在 data.js；本页为占位模板，非成书内容。",
+      "url": "library/books/_template/index.html",
+      "rawUrl": "library/books/_template/index.html",
+      "tags": [
+        "模板",
+        "占位页"
+      ],
+      "badge": "模板",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "notes",
+      "groupName": "读书笔记",
+      "name": "AI 读书笔记 · 《毛泽东选集》",
+      "desc": "总入口：交互式思维导图，四个分支、十个主题与十条方法工具；点击任一节点查看详细解释。",
+      "url": "ai-reading-notes/",
+      "rawUrl": "ai-reading-notes/",
+      "tags": [
+        "229 篇",
+        "思维导图"
+      ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "notes",
+      "groupName": "读书笔记",
+      "name": "篇目索引 · 五卷 229 篇",
+      "desc": "按原书卷次保全全部篇目，支持筛选与检索；逐篇标注题解、年代、章节、篇幅与主题归属。",
+      "url": "ai-reading-notes/#index",
+      "rawUrl": "ai-reading-notes/#index",
+      "tags": [
+        "按卷索引",
+        "可筛选"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "notes",
+      "groupName": "读书笔记",
+      "name": "全文阅读 · 逐段核对",
+      "desc": "按卷按需加载全文，正文逐段完整呈现、尾注独立成列，每篇附原文核对链接与全文检索。",
+      "url": "ai-reading-notes/#read",
+      "rawUrl": "ai-reading-notes/#read",
+      "tags": [
+        "逐段全文",
+        "原文核对"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "notes",
+      "groupName": "读书笔记",
+      "name": "多书精读笔记站 · 177 本",
+      "desc": "177 本独立笔记页：学习路径、思维导图、核心理念、经典分析、论断撮要与三平台榜单索引，零依赖静态站。",
+      "url": "book/",
+      "rawUrl": "book/",
+      "tags": [
+        "177 本",
+        "阅读笔记",
+        "静态站"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "learning",
+      "groupName": "学习路径",
+      "name": "暑假学习 · AI 路径",
+      "desc": "AI Agent 学习路书与 AI 技术应用路线图，含七层能力框架与 36 个月分阶段学习计划。",
+      "url": "summer-learning/",
+      "rawUrl": "summer-learning/",
+      "tags": [
+        "2 份路书",
+        "学习规划"
+      ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "learning",
+      "groupName": "学习路径",
+      "name": "AI Agent 学习路书",
+      "desc": "从大模型基础到智能体应用开发的分层学习路径与阶段目标。",
+      "url": "summer-learning/agent-learning-guide.html",
+      "rawUrl": "summer-learning/agent-learning-guide.html",
+      "tags": [
+        "学习路书"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "learning",
+      "groupName": "学习路径",
+      "name": "AI 技术应用方向学习路线图",
+      "desc": "副教授级知识层次的七层能力框架与 36 个月分阶段学习计划。",
+      "url": "summer-learning/ai-learning-roadmap.html",
+      "rawUrl": "summer-learning/ai-learning-roadmap.html",
+      "tags": [
+        "36 个月",
+        "能力框架"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "title-review",
+      "groupName": "职称评审与转评",
+      "name": "2026 年职称评审专题",
+      "desc": "评审要求与流程、16 类材料逐项解析、7 张赋分表拆解、按优先级排列的行动计划与报送前核对清单。",
+      "url": "title-review/",
+      "rawUrl": "title-review/",
+      "tags": [
+        "4 个板块",
+        "16 类材料",
+        "7 张赋分表"
+      ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "title-review",
+      "groupName": "职称评审与转评",
+      "name": "职称评审全景路线图",
+      "desc": "大连财经学院 2026 年职称评审分阶段全景路线图，按时间轴展开各环节。",
+      "url": "title-review/%E8%81%8C%E7%A7%B0%E8%AF%84%E5%AE%A1%E5%85%A8%E6%99%AF%E8%B7%AF%E7%BA%BF%E5%9B%BE.html",
+      "rawUrl": "title-review/%E8%81%8C%E7%A7%B0%E8%AF%84%E5%AE%A1%E5%85%A8%E6%99%AF%E8%B7%AF%E7%BA%BF%E5%9B%BE.html",
+      "tags": [
+        "时间轴",
+        "路线图"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "title-review",
+      "groupName": "职称评审与转评",
+      "name": "副高级职称转评条件核查表",
+      "desc": "副高级职称转评的逐项条件核查表，用于申报前自查。",
+      "url": "title-review/%E5%89%AF%E9%AB%98%E7%BA%A7%E8%81%8C%E7%A7%B0%E8%BD%AC%E8%AF%84%E6%9D%A1%E4%BB%B6%E6%A0%B8%E6%9F%A5%E8%A1%A8.html",
+      "rawUrl": "title-review/%E5%89%AF%E9%AB%98%E7%BA%A7%E8%81%8C%E7%A7%B0%E8%BD%AC%E8%AF%84%E6%9D%A1%E4%BB%B6%E6%A0%B8%E6%9F%A5%E8%A1%A8.html",
+      "tags": [
+        "条件核查",
+        "自查"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "title-review",
+      "groupName": "职称评审与转评",
+      "name": "2026 年申报群通知",
+      "desc": "申报群通知汇编，含申报口径、材料要求与系统操作提醒。",
+      "url": "title-review/2026%E5%B9%B4%E7%94%B3%E6%8A%A5%E7%BE%A4%E9%80%9A%E7%9F%A5.html",
+      "rawUrl": "title-review/2026%E5%B9%B4%E7%94%B3%E6%8A%A5%E7%BE%A4%E9%80%9A%E7%9F%A5.html",
+      "tags": [
+        "通知汇编"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "title-review",
+      "groupName": "职称评审与转评",
+      "name": "副教授评审分析",
+      "desc": "高级工程师转评副教授的两版规则逐条对照、资格判定与量化赋分测算。",
+      "url": "associate-professor/",
+      "rawUrl": "associate-professor/",
+      "tags": [
+        "资格判定",
+        "赋分对照"
+      ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "title-review",
+      "groupName": "职称评审与转评",
+      "name": "转评资格与量化赋分分析",
+      "desc": "两版规则对照、资格判定与量化赋分测算明细（两版对照版）。",
+      "url": "associate-professor/%E9%AB%98%E7%BA%A7%E5%B7%A5%E7%A8%8B%E5%B8%88%E8%BD%AC%E8%AF%84%E5%89%AF%E6%95%99%E6%8E%88-%E8%B5%84%E6%A0%BC%E4%B8%8E%E8%B5%8B%E5%88%86%E5%88%86%E6%9E%90.html",
+      "rawUrl": "associate-professor/%E9%AB%98%E7%BA%A7%E5%B7%A5%E7%A8%8B%E5%B8%88%E8%BD%AC%E8%AF%84%E5%89%AF%E6%95%99%E6%8E%88-%E8%B5%84%E6%A0%BC%E4%B8%8E%E8%B5%8B%E5%88%86%E5%88%86%E6%9E%90.html",
+      "tags": [
+        "两版对照"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "resources",
+      "groupName": "资源导航与网盘资料",
+      "name": "网址大全 · 热门网站导航",
+      "desc": "按用途分类整理的高频站点清单，输入关键词即可过滤，全部在新标签页打开。",
+      "url": "nav/",
+      "rawUrl": "nav/",
+      "tags": [
+        "16 分类",
+        "128 站点",
+        "即时搜索"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "resources",
+      "groupName": "资源导航与网盘资料",
+      "name": "百度网盘视频资源库",
+      "desc": "2101 个视频系列、15025 个视频文件的全量目录：同一内容的不同分集与部分合并为系列条目，支持 10 类筛选、关键词搜索与渐进加载；单文件离线可开。",
+      "url": "pan-video/",
+      "rawUrl": "pan-video/",
+      "tags": [
+        "2101 系列",
+        "15025 视频",
+        "10 分类"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "resources",
+      "groupName": "资源导航与网盘资料",
+      "name": "百度网盘文档资料库",
+      "desc": "5631 个资料合集、29037 个文档按 9 类整理（教材课件 3960、编程 563、金融 337、小说 294、综合书籍 269 等），已剔除程序中间文件；支持搜索、分类筛选与合集展开。",
+      "url": "pan-docs/",
+      "rawUrl": "pan-docs/",
+      "tags": [
+        "5631 合集",
+        "29037 文档",
+        "9 分类"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "resources",
+      "groupName": "资源导航与网盘资料",
+      "name": "项目立项资料总览",
+      "desc": "网盘中 1202 条与项目立项相关的资料索引：本校真实材料 178 条（申报通知、申报书、评审结果、任务书、结项材料）＋模板与范本 1024 条，按内容分类后按名称排序，支持搜索与分层筛选。",
+      "url": "project-initiation/",
+      "rawUrl": "project-initiation/",
+      "tags": [
+        "1202 条",
+        "178 本校",
+        "9 分类"
+      ],
+      "badge": "",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "resources",
+      "groupName": "资源导航与网盘资料",
+      "name": "网盘专题资料汇总 · 八专题",
+      "desc": "八个专题共用统一版式与导航：人工智能、数据分析、量化投资、PPT模板、教学资料、健康养生、国学资料、修行资料；6833 个资料合集 + 1489 条修行资料，网盘链接待补充。",
+      "url": "pan-topics/",
+      "rawUrl": "pan-topics/",
+      "tags": [
+        "8 专题",
+        "6833 合集",
+        "1489 修行"
+      ],
+      "badge": "总入口",
+      "external": false,
+      "featured": true
+    },
+    {
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
       "group": "gongfa",
       "groupName": "功法资料库",
       "name": "中国养生功法公开资料库",
@@ -1089,110 +1760,83 @@
         "10 个流派",
         "VitePress"
       ],
+      "badge": "",
+      "external": false,
       "featured": false
     },
     {
-      "group": "bdpan",
-      "groupName": "网盘资源库",
-      "name": "百度网盘视频资源库",
-      "desc": "2101 个视频系列、15025 个视频文件的全量目录：同一内容的不同分集合并为系列条目，支持 10 类筛选、关键词搜索与渐进加载。",
-      "url": "pan-video/",
-      "rawUrl": "pan-video/",
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "archive",
+      "groupName": "其他站点与归档",
+      "name": "星集游戏舱",
+      "desc": "20 款零依赖单页小游戏，支持开始/暂停/重开/计分与难度选择，附参数化提示词生成器，便于二次创作。",
+      "url": "https://aheelv.github.io/game/",
+      "rawUrl": "https://aheelv.github.io/game/",
       "tags": [
-        "2101 系列",
-        "15025 视频",
-        "10 分类"
+        "游戏",
+        "前端",
+        "零依赖",
+        "20 款"
       ],
-      "featured": true
+      "badge": "",
+      "external": true,
+      "featured": false
     },
     {
-      "group": "bdpan",
-      "groupName": "网盘资源库",
-      "name": "百度网盘文档资料库",
-      "desc": "5631 个资料合集、29037 个文档按 9 类整理，已剔除程序中间文件；支持搜索、分类筛选与合集展开。",
-      "url": "pan-docs/",
-      "rawUrl": "pan-docs/",
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "archive",
+      "groupName": "其他站点与归档",
+      "name": "孙氏族谱",
+      "desc": "1,752 人族谱静态站：SVG 世系树与血缘图、三层校验体系、角色权限治理，原生 ES Modules，零构建。",
+      "url": "https://aheelv.github.io/sun-clan-genealogy/",
+      "rawUrl": "https://aheelv.github.io/sun-clan-genealogy/",
       "tags": [
-        "5631 合集",
-        "29037 文档",
-        "9 分类"
+        "族谱",
+        "可视化",
+        "数据",
+        "零构建"
       ],
-      "featured": true
+      "badge": "",
+      "external": true,
+      "featured": false
     },
     {
-      "group": "writing",
-      "groupName": "科研写作与发表教程",
-      "name": "SCI / SSCI 论文写作 · 动态演示教程",
-      "desc": "85 页 reveal.js 幻灯片，8 章覆盖选题、研究设计、逐章写作、投稿、同行评审与修回重投，含自查点与句式模板。",
-      "url": "sci-tutorial/",
-      "rawUrl": "sci-tutorial/",
+      "cluster": "c-reference",
+      "clusterName": "资料与工具",
+      "group": "archive",
+      "groupName": "其他站点与归档",
+      "name": "原版首页 · 归档保留",
+      "desc": "改造前的原始首页，原有板块、卡片与链接全部保留，便于对照与回溯。",
+      "url": "legacy-index.html",
+      "rawUrl": "legacy-index.html",
       "tags": [
-        "85 页",
-        "8 章",
-        "reveal.js"
+        "原版首页",
+        "归档"
       ],
-      "featured": true
-    },
-    {
-      "group": "bdpan",
-      "groupName": "网盘资源库",
-      "name": "网盘专题资料汇总 · 八专题",
-      "desc": "人工智能、数据分析、量化投资、PPT模板、教学资料、健康养生、国学资料、修行资料八个专题入口，统一分类浏览与页面间跳转。",
-      "url": "pan-topics/",
-      "rawUrl": "pan-topics/",
-      "tags": [
-        "8 专题",
-        "6833 合集",
-        "1489 修行"
-      ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "系统工程未解难题",
-      "desc": "面向社会系统与管理科学的 10 个标志性开放问题：问题边界、研究路线、未决原因与 15 条可核验文献。",
-      "url": "research/se-open-problems.html",
-      "rawUrl": "research/se-open-problems.html",
-      "tags": [
-        "10 个议题",
-        "文献核验"
-      ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "AI 治理 SSCI 选题报告",
-      "desc": "自主 AI 极端风险治理：控制问题与制度准备缺口、2024–2026 进展、7 个可写方向、论文思路与 10 本期刊匹配排序。",
-      "url": "research/ai-governance-ssci-topics.html",
-      "rawUrl": "research/ai-governance-ssci-topics.html",
-      "tags": [
-        "7 个方向",
-        "期刊匹配"
-      ],
-      "featured": true
-    },
-    {
-      "group": "research",
-      "groupName": "科研支持",
-      "name": "专题 03 · 系统性风险与网络传染",
-      "desc": "个体安全不等于系统安全：5 大放大机制、标志性开放问题、7 个可写选题与期刊/会议/专题栏目投稿地图。",
-      "url": "research/systemic-risk-network-contagion.html",
-      "rawUrl": "research/systemic-risk-network-contagion.html",
-      "tags": [
-        "专题 03",
-        "7 个选题"
-      ],
-      "featured": true
+      "badge": "归档",
+      "external": false,
+      "featured": false
     }
   ],
   "sites": [
     {
-      "title": "读书笔记网站 · 多书结构化精读",
+      "title": "我的书库 · 读书整理",
+      "href": "library/",
+      "path": "library/",
+      "group": "书库总览",
+      "desc": "12 本书的结构化精读，按五个模块分组管理",
+      "tags": [
+        "12 本书",
+        "5 个模块"
+      ]
+    },
+    {
+      "title": "多书精读笔记站 · 177 本",
       "href": "book/",
       "path": "book/",
-      "group": "AI 读书笔记",
+      "group": "读书笔记",
       "desc": "177 本独立笔记页与三平台榜单索引",
       "tags": [
         "177 本",
@@ -1201,10 +1845,10 @@
       ]
     },
     {
-      "title": "统计 · 智能学习体系 · 从统计学到生成式 AI",
+      "title": "统计 · 智能学习体系",
       "href": "stat/",
       "path": "stat/",
-      "group": "站点与归档",
+      "group": "课程站点",
       "desc": "六阶段演进路线、15 章教材级正文、57 张图示、168 条核验资源",
       "tags": [
         "六阶段",
