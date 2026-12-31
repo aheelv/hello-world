@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50天AI跃迁计划｜AI + 系统工程 + 管理</title>
+<meta name="description" content="面向有20年工程经验的高校教师的50天AI学习、研究与教学转化计划：7周+结业日，每周主题、每日任务、阶段产出与复盘关口。">
+<style>
+:root{
+  --paper:#f3eee3;
+  --paper-2:#eae2d1;
+  --surface:#fffdf7;
+  --surface-2:#f8f3e8;
+  --ink:#172126;
+  --ink-2:#33443e;
+  --muted:#65726b;
+  --line:#d8cfbd;
+  --line-2:#c2b69d;
+  --accent:#b3432a;
+  --accent-2:#8f3220;
+  --teal:#0c645b;
+  --gold:#936b1c;
+  --shadow:0 22px 48px -34px rgba(23,33,38,.55);
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular","Cascadia Mono","Consolas","Liberation Mono",monospace;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;
+  background:
+    radial-gradient(circle at 10% 2%,rgba(179,67,42,.10),transparent 28%),
+    radial-gradient(circle at 92% 4%,rgba(12,100,91,.11),transparent 30%),
+    linear-gradient(180deg,#f8f4eb 0%,var(--paper) 46%,#efe9db 100%);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:#e8b5a3;color:#2a150d}
+a{color:inherit}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1180px,calc(100% - 44px));margin:0 auto}
+.serif{font-family:var(--serif)}
+.num{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(247,243,235,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(194,182,157,.65)}
+.topbar-inner{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.02em}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--ink);color:#f8f4e9;display:grid;place-items:center;font-family:var(--serif);font-size:14px;letter-spacing:-.05em}
+.brand small{font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block;line-height:1.1}
+.brand strong{font-size:14px;line-height:1.15;display:block}
+.top-progress{display:flex;align-items:center;gap:10px;margin-left:auto;min-width:190px;flex:1;max-width:320px}
+.progress-track{height:7px;border-radius:999px;background:#e4dccb;flex:1;overflow:hidden;min-width:70px}
+.progress-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--teal),#2b8d7f);transition:width .35s ease}
+.progress-copy{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-copy b{color:var(--ink);font-size:13px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line-2);background:rgba(255,253,247,.72);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;text-decoration:none;line-height:1.2;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.btn:hover{background:var(--surface);border-color:var(--ink);transform:translateY(-1px)}
+.btn:focus-visible,.seg-btn:focus-visible,.week-tab:focus-visible,.day-check:focus-visible,.date-input:focus-visible,.week-notes:focus-visible{outline:3px solid rgba(12,100,91,.35);outline-offset:2px}
+.btn-primary{background:var(--ink);color:#faf6eb;border-color:var(--ink)}
+.btn-primary:hover{background:#24363b;color:#fff}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn-ghost:hover{background:rgba(23,33,38,.06);border-color:transparent;color:var(--ink)}
+.btn svg{width:15px;height:15px;flex:none}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 42px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(23,33,38,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(23,33,38,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 82%)}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.13em;color:var(--accent-2);font-weight:700;text-transform:uppercase;margin-bottom:20px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(48px,7.4vw,98px);line-height:1.02;letter-spacing:-.045em;margin:0;max-width:1050px;color:#122025}
+.hero h1 .hl{color:var(--accent);position:relative;display:inline-block;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:1%;right:-1%;bottom:.04em;height:.14em;background:rgba(215,124,92,.32);z-index:-1;border-radius:2px}
+.hero-lede{font-size:clamp(16px,1.65vw,19px);line-height:1.85;color:var(--ink-2);max-width:840px;margin:28px 0 0}
+.hero-lede b{color:var(--ink);font-weight:700}
+.hero-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px}
+.stat{background:rgba(255,253,247,.76);border:1px solid rgba(216,207,189,.9);border-radius:var(--radius);padding:20px 22px 18px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:3px;border-radius:0 4px 4px 0;background:var(--accent)}
+.stat:nth-child(2)::before{background:var(--teal)}.stat:nth-child(3)::before{background:var(--gold)}.stat:nth-child(4)::before{background:#4f4b87}
+.stat b{display:block;font-family:var(--serif);font-size:36px;line-height:1;letter-spacing:-.03em;margin-bottom:8px}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block}
+.stat b span{display:inline;font-family:var(--sans);font-size:16px;font-weight:700;color:var(--ink-2);margin-left:4px;letter-spacing:0}
+.stat b{white-space:nowrap}
+.stat em{font-style:normal;font-size:15px;color:var(--ink-2);font-weight:600}
+
+/* ---------- sections ---------- */
+.section{padding:64px 0 14px}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px;padding-top:12px;border-top:1px solid var(--line-2)}
+.sec-no{font-family:var(--serif);font-size:14px;letter-spacing:.12em;color:var(--accent);font-weight:700;flex:none}
+.section-head h2{font-family:var(--serif);font-size:clamp(28px,3.5vw,42px);line-height:1.15;letter-spacing:-.03em;margin:0;font-weight:700}
+.section-head .sub{color:var(--muted);font-size:13px;margin-left:auto;align-self:center;text-align:right;max-width:360px}
+.sec-intro{font-size:15.5px;color:var(--ink-2);max-width:860px;margin:-8px 0 26px}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.p-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:25px 24px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.p-card .k{font-family:var(--serif);font-size:42px;line-height:1;color:var(--accent);opacity:.92;margin-bottom:17px;letter-spacing:-.05em}
+.p-card:nth-child(2) .k{color:var(--teal)}.p-card:nth-child(3) .k{color:var(--gold)}
+.p-card h3{font-size:17px;line-height:1.4;margin:0 0 9px;font-weight:700}
+.p-card p{margin:0;color:var(--ink-2);font-size:13.7px;line-height:1.75}
+.shift-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:16px;border:1px dashed var(--line-2);border-radius:var(--radius);overflow:hidden;background:rgba(255,253,247,.48)}
+.shift{padding:16px 18px;position:relative;font-size:12.5px;color:var(--muted);line-height:1.6}
+.shift+.shift{border-left:1px solid var(--line)}
+.shift small{display:block;font-size:10.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;font-weight:700}
+.shift .from{display:block;color:var(--muted)}
+.shift .arrow{color:var(--accent);font-weight:700;margin:0 4px}
+.shift b{color:var(--ink);font-size:13.5px;font-family:var(--serif)}
+
+/* gap map */
+.gap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gap-card{background:rgba(255,253,247,.72);border:1px solid var(--line);border-radius:16px;padding:19px 20px}
+.gap-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.gap-top h3{font-size:14.5px;margin:0;font-weight:700}
+.wk-chip{font-size:10.5px;border:1px solid currentColor;border-radius:999px;padding:2px 8px;white-space:nowrap;color:var(--teal);font-weight:700;letter-spacing:.03em}
+.gap-line{font-size:12.8px;line-height:1.6;color:var(--muted);display:grid;grid-template-columns:34px 1fr;gap:6px;margin-top:4px}
+.gap-line b{color:var(--ink-2);font-weight:700}
+.gap-line.to{color:var(--ink-2)}
+.gap-line.to b{color:var(--accent-2)}
+
+/* roadmap controls */
+.roadmap-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,253,247,.72);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:16px}
+.tool-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tool-label{font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:700;white-space:nowrap}
+.segmented{display:inline-flex;background:#e9e1d1;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.seg-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(23,33,38,.12)}
+.date-field{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
+.date-input{border:1px solid var(--line-2);border-radius:999px;background:var(--surface);padding:5px 10px;font-size:12px;color:var(--ink);min-height:30px}
+.mini-hint{font-size:11.5px;color:var(--muted)}
+
+.week-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.week-tab{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,247,.62);padding:9px 14px 9px 10px;color:var(--ink-2);font-size:12.5px;transition:all .18s ease;white-space:nowrap}
+.week-tab:hover{border-color:var(--ink);background:var(--surface)}
+.week-tab .code{font-family:var(--serif);font-weight:700;font-size:12px;background:var(--tab,#33443e);color:#fff;border-radius:999px;padding:2px 8px;letter-spacing:.02em}
+.week-tab .tab-count{font-size:10.5px;color:var(--muted);margin-left:2px}
+.week-tab.active{background:var(--ink);color:#f8f4e9;border-color:var(--ink);box-shadow:0 10px 22px -14px rgba(23,33,38,.7)}
+.week-tab.active .tab-count{color:rgba(248,244,233,.72)}
+.week-tab.active .code{background:#f8f4e9;color:var(--ink)}
+
+.week-panel{margin-top:16px;animation:fadeUp .28s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.week-hero{border-left:4px solid var(--wk);padding:4px 0 4px 20px;margin-bottom:20px}
+.week-kicker{font-size:11.5px;letter-spacing:.14em;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:5px}
+.week-hero h3{font-family:var(--serif);font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0;letter-spacing:-.025em}
+.week-hero .tagline{display:block;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--muted);margin-top:6px;letter-spacing:0}
+.week-brief{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin-bottom:20px}
+.brief-card{background:rgba(255,253,247,.76);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.brief-card .lbl{font-size:10.5px;font-weight:700;letter-spacing:.11em;color:var(--wk);text-transform:uppercase;margin-bottom:6px}
+.brief-card p{margin:0;font-size:13px;line-height:1.68;color:var(--ink-2)}
+.brief-card.question{background:var(--ink);color:#f8f4e9;border-color:var(--ink)}
+.brief-card.question .lbl{color:#e8b299}
+.brief-card.question p{font-family:var(--serif);font-size:16px;line-height:1.55;color:#fbf7eb}
+
+.days{display:grid;gap:13px}
+.day-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px 18px;box-shadow:0 12px 28px -26px rgba(23,33,38,.5);transition:border-color .2s,background .2s,transform .2s;scroll-margin-top:82px}
+.day-card:hover{border-color:var(--line-2)}
+.day-card.done{border-color:color-mix(in srgb,var(--wk) 50%,var(--line));background:color-mix(in srgb,var(--wk) 4.5%,var(--surface))}
+.day-head{display:flex;align-items:flex-start;gap:13px}
+.day-num{width:46px;height:46px;flex:none;border-radius:13px;background:var(--wk);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-family:var(--serif);font-weight:700;letter-spacing:-.02em}
+.day-num small{font-family:var(--sans);font-size:7px;opacity:.72;letter-spacing:.1em;margin-bottom:2px;font-weight:700}
+.day-num b{font-size:19px}
+.day-title-wrap{flex:1;min-width:0}
+.day-title{font-size:16.5px;line-height:1.4;font-weight:700;margin:0;font-family:var(--serif);letter-spacing:-.01em}
+.day-sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;color:var(--muted)}
+.date-chip{color:var(--wk);font-weight:700}
+.date-chip:empty{display:none}
+.check-wrap{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);user-select:none;cursor:pointer;white-space:nowrap;padding:5px 2px 5px 6px}
+.check-wrap input{appearance:none;-webkit-appearance:none;width:19px;height:19px;border:1.5px solid var(--line-2);border-radius:6px;background:var(--surface);display:grid;place-content:center;margin:0;cursor:pointer;flex:none;transition:all .15s ease}
+.check-wrap input::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px) scale(.2);opacity:0;transition:all .15s ease}
+.check-wrap input:checked{background:var(--wk);border-color:var(--wk)}
+.check-wrap input:checked::after{opacity:1;transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.check-wrap .check-text{font-weight:600}
+.day-card.done .check-text{color:var(--wk)}
+.day-body{display:grid;grid-template-columns:1.42fr 1fr;gap:16px;margin-top:14px;padding-left:59px}
+.block-label{display:flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.12em;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+.block-label::before{content:"";width:13px;height:2px;background:var(--wk);border-radius:2px}
+.core-list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.core-list li{position:relative;padding-left:16px;font-size:13.2px;line-height:1.68;color:var(--ink-2)}
+.core-list li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--wk);opacity:.85}
+.stretch{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px 11px;align-self:start}
+.stretch .block-label{margin-bottom:6px}
+.stretch ul{margin:0;padding-left:15px;font-size:12.1px;line-height:1.65;color:var(--muted)}
+.stretch li+li{margin-top:4px}
+.stretch li::marker{color:var(--wk)}
+.lite-mode .stretch{display:none}
+.lite-mode .day-body{grid-template-columns:1fr}
+.deliver{display:flex;align-items:baseline;gap:9px;margin-top:13px;padding-left:59px;font-size:12.3px;line-height:1.6;color:var(--ink-2)}
+.deliver b{font-size:10.5px;letter-spacing:.1em;color:var(--wk);font-weight:700;white-space:nowrap}
+.deliver span{font-weight:600}
+
+.week-notes{margin-top:18px;background:rgba(255,253,247,.66);border:1px dashed var(--line-2);border-radius:14px;padding:14px 16px 13px}
+.week-notes label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.week-notes label span{font-size:10.5px;font-weight:500;color:var(--muted)}
+.week-notes textarea{width:100%;resize:vertical;min-height:58px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink);font-size:13px;line-height:1.65}
+.week-notes textarea::placeholder{color:#9a9588}
+
+/* gates */
+.gates-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.gate{background:rgba(255,253,247,.72);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.gate::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent)}
+.gate:nth-child(2n)::before{background:var(--teal)}.gate:nth-child(4n+1)::before{background:var(--accent)}.gate:nth-child(4n+3)::before{background:var(--gold)}
+.gate .gd{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1;letter-spacing:-.03em;margin-bottom:7px;display:flex;align-items:baseline;gap:7px}
+.gate .gd small{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.gate h3{font-size:13.8px;margin:0 0 6px;line-height:1.4}
+.gate p{margin:0;font-size:12.2px;line-height:1.62;color:var(--muted)}
+.gate p b{color:var(--ink-2);font-weight:600}
+
+/* outputs */
+.output-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.out-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 24px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.out-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal)}
+.out-card:nth-child(2)::before{background:var(--accent)}.out-card:nth-child(3)::before{background:var(--gold)}
+.out-kicker{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:var(--teal);margin-bottom:7px}
+.out-card:nth-child(2) .out-kicker{color:var(--accent)}.out-card:nth-child(3) .out-kicker{color:var(--gold)}
+.out-card h3{font-family:var(--serif);font-size:23px;line-height:1.25;letter-spacing:-.02em;margin:0 0 13px}
+.out-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.out-card li{font-size:12.9px;line-height:1.62;color:var(--ink-2);position:relative;padding-left:18px}
+.out-card li::before{content:"✓";position:absolute;left:0;top:0;font-size:11px;font-weight:800;color:var(--teal)}
+.out-card:nth-child(2) li::before{color:var(--accent)}.out-card:nth-child(3) li::before{color:var(--gold)}
+.out-link{margin-top:auto;padding-top:17px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.6;color:var(--muted)}
+.out-link b{color:var(--ink-2)}
+.bridge{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:18px;padding:14px 17px;background:var(--ink);color:#f3eee2;border-radius:14px;font-size:12.5px;line-height:1.6}
+.bridge b{color:#fff}
+.bridge i{font-style:normal;color:#e0a98e;font-family:var(--serif)}
+
+/* research */
+.topic-main{display:grid;grid-template-columns:1.3fr 1fr;gap:0;background:var(--ink);color:#f6f1e6;border-radius:20px;overflow:hidden;margin-bottom:15px}
+.topic-main .tl{padding:28px 30px}
+.topic-main .tr{padding:28px 28px;background:rgba(255,255,255,.055);border-left:1px solid rgba(255,255,255,.12)}
+.topic-tag{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.12em;font-weight:700;color:#e8b299;margin-bottom:11px}
+.topic-tag::before{content:"";width:16px;height:1px;background:#e8b299}
+.topic-main h3{font-family:var(--serif);font-size:clamp(22px,2.8vw,31px);line-height:1.35;letter-spacing:-.02em;margin:0 0 11px}
+.topic-main p{font-size:13px;line-height:1.75;color:rgba(246,241,230,.8);margin:0}
+.topic-facts{display:grid;gap:12px}
+.fact{display:grid;grid-template-columns:64px 1fr;gap:10px;font-size:12px;line-height:1.6}
+.fact span:first-child{color:#e8b299;font-weight:700;font-size:11px;letter-spacing:.05em}
+.fact span:last-child{color:rgba(246,241,230,.84)}
+.topic-alt{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.alt{background:rgba(255,253,247,.72);border:1px solid var(--line);border-radius:16px;padding:20px 21px}
+.alt .alt-k{font-size:10.5px;letter-spacing:.1em;color:var(--teal);font-weight:700;margin-bottom:6px}
+.alt h4{font-size:15.5px;line-height:1.45;margin:0 0 7px;font-family:var(--serif)}
+.alt p{font-size:12.4px;line-height:1.65;color:var(--muted);margin:0}
+.alt .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:10.5px;border:1px solid var(--line-2);border-radius:999px;padding:2px 8px;color:var(--ink-2);background:rgba(255,253,247,.6)}
+.research-note{margin-top:14px;font-size:12.3px;color:var(--muted);line-height:1.7}
+.research-note b{color:var(--ink-2)}
+
+/* toolkit */
+.kit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kit-card{background:rgba(255,253,247,.7);border:1px solid var(--line);border-radius:16px;padding:19px 19px 17px}
+.kit-card h3{font-size:13.5px;margin:0 0 9px;font-weight:700;display:flex;align-items:center;gap:8px}
+.kit-card h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--teal);flex:none}
+.kit-card:nth-child(2) h3::before{background:var(--accent)}.kit-card:nth-child(3) h3::before{background:var(--gold)}.kit-card:nth-child(4) h3::before{background:#55508a}
+.kit-card ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.kit-card li{font-size:11.9px;line-height:1.58;color:var(--muted)}
+.kit-card li b{color:var(--ink-2);font-weight:600}
+.tool-strip{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11.8px;color:var(--muted)}
+.tool-strip b{color:var(--ink-2);letter-spacing:.05em;font-size:11px}
+.tool-strip span{background:rgba(255,253,247,.72);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+
+/* routine & resilience */
+.routine-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.routine{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 25px;box-shadow:var(--shadow)}
+.routine h3{font-family:var(--serif);font-size:22px;letter-spacing:-.02em;margin:0 0 13px}
+.timebox{display:grid;gap:0;margin:0 0 12px}
+.tb-row{display:grid;grid-template-columns:68px 1fr;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.8px;line-height:1.6}
+.tb-row:last-child{border-bottom:0}
+.tb-row b{font-family:var(--serif);color:var(--accent);font-size:14px;white-space:nowrap}
+.tb-row span{color:var(--ink-2)}
+.routine p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.routine ol{margin:0;padding-left:19px;display:grid;gap:6px;font-size:12.8px;line-height:1.65;color:var(--ink-2)}
+.routine ol li::marker{color:var(--accent);font-weight:700}
+.anti{margin-top:13px;padding:11px 13px;background:var(--surface-2);border-radius:11px;border:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--muted)}
+.anti b{color:var(--ink-2)}
+
+.resilience{margin-top:16px;background:linear-gradient(135deg,#172126 0%,#20363b 60%,#2a3a39 100%);color:#f4efe3;border-radius:22px;padding:34px 36px 32px;position:relative;overflow:hidden}
+.resilience::after{content:"";position:absolute;right:-80px;top:-110px;width:340px;height:340px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 50px rgba(255,255,255,.03),0 0 0 100px rgba(255,255,255,.025);pointer-events:none}
+.resilience .eyebrow{color:#e8b299;margin-bottom:13px}
+.resilience .eyebrow::before{background:#e8b299}
+.resilience h3{font-family:var(--serif);font-size:clamp(25px,3.2vw,38px);letter-spacing:-.025em;line-height:1.25;margin:0 0 13px;color:#fbf7ee}
+.resilience>p{font-size:13.5px;line-height:1.85;color:rgba(244,239,227,.78);max-width:880px;margin:0}
+.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;position:relative;z-index:1}
+.risk{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:17px 18px}
+.risk .rk{font-size:10.5px;letter-spacing:.1em;color:#e8b299;font-weight:700;margin-bottom:7px}
+.risk h4{font-size:14px;line-height:1.5;margin:0 0 5px;font-family:var(--serif);color:#fbf7ee}
+.risk p{font-size:12px;line-height:1.62;color:rgba(244,239,227,.7);margin:0}
+
+/* checklist */
+.final-check{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+.checklist{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:23px 25px 20px;box-shadow:var(--shadow)}
+.checklist h3{font-family:var(--serif);font-size:22px;letter-spacing:-.02em;margin:0 0 12px}
+.checklist ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.checklist li{display:flex;gap:9px;align-items:flex-start;font-size:12.9px;line-height:1.65;color:var(--ink-2)}
+.checklist li::before{content:"□";flex:none;color:var(--accent);font-weight:700;font-size:14px;line-height:1.45}
+.quote{background:var(--accent);color:#fff7eb;border-radius:var(--radius);padding:27px 29px 25px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.quote::before{content:"“";font-family:var(--serif);font-size:130px;line-height:1;position:absolute;right:10px;bottom:-35px;color:rgba(255,255,255,.13);pointer-events:none}
+.quote .qk{font-size:10.5px;letter-spacing:.14em;font-weight:700;color:#ffe0d0;margin-bottom:10px}
+.quote blockquote{margin:0;font-family:var(--serif);font-size:clamp(20px,2.2vw,27px);line-height:1.55;letter-spacing:-.01em;position:relative;z-index:1}
+.quote p{margin:15px 0 0;font-size:12.2px;line-height:1.7;color:rgba(255,247,235,.8)}
+
+footer{margin-top:62px;padding:26px 0 36px;border-top:1px solid var(--line-2);color:var(--muted);font-size:11.8px;line-height:1.7}
+.foot-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+footer b{color:var(--ink-2)}
+
+/* responsive */
+@media(max-width:980px){
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .principles,.gap-grid,.output-grid{grid-template-columns:1fr 1fr}
+  .principles .p-card:last-child{grid-column:1/-1}
+  .shift-strip{grid-template-columns:1fr 1fr}.shift:nth-child(3){border-left:0;border-top:1px solid var(--line)}.shift:nth-child(4){border-top:1px solid var(--line)}
+  .week-brief{grid-template-columns:1fr 1fr}.week-brief .question{grid-column:1/-1}
+  .gates-grid{grid-template-columns:repeat(2,1fr)}
+  .kit-grid{grid-template-columns:1fr 1fr}
+  .topic-main{grid-template-columns:1fr}.topic-main .tr{border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .final-check,.routine-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .wrap{width:min(100% - 28px,1180px)}
+  .topbar-inner{gap:10px;padding:9px 0}
+  .brand small{display:none}
+  .top-progress{order:3;flex-basis:100%;max-width:none;min-width:0}
+  .top-actions .btn-ghost{display:none}
+  .hero{padding-top:40px}
+  .hero-stats{gap:10px}
+  .stat{padding:16px 16px 14px}
+  .stat b{font-size:29px}
+  .section{padding-top:48px}
+  .section-head{flex-wrap:wrap;gap:7px 13px}
+  .section-head .sub{margin-left:0;text-align:left;flex-basis:100%;max-width:none}
+  .principles,.gap-grid,.output-grid,.gates-grid,.kit-grid,.topic-alt,.risk-grid{grid-template-columns:1fr}
+  .principles .p-card:last-child{grid-column:auto}
+  .shift-strip{grid-template-columns:1fr}.shift+.shift{border-left:0;border-top:1px solid var(--line)}
+  .week-brief{grid-template-columns:1fr}.week-brief .question{grid-column:auto}
+  .day-card{padding:16px 15px 15px}
+  .day-head{gap:10px}
+  .day-num{width:40px;height:40px;border-radius:11px}
+  .day-num b{font-size:17px}
+  .day-title{font-size:15.5px}
+  .check-wrap{position:absolute;right:15px;top:17px}
+  .day-head{position:relative;padding-right:34px}
+  .day-body,.deliver{padding-left:0}
+  .day-body{grid-template-columns:1fr;gap:12px;margin-top:13px}
+  .topic-main .tl,.topic-main .tr{padding:22px 20px}
+  .resilience{padding:26px 21px 23px;border-radius:18px}
+  .quote{padding:23px 21px}
+  .week-hero{padding-left:15px}
+}
+@media(max-width:420px){
+  .hero h1{font-size:42px}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .stat b{font-size:26px}
+  .btn{padding:7px 11px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{background:#fff!important;color:#111;font-size:11pt}
+  .topbar,.hero-cta,.roadmap-tools,.week-tabs,.week-notes,.btn,footer .print-hide{display:none!important}
+  .hero{padding:0 0 16px}.hero h1{font-size:38pt;max-width:none}.hero-stats{margin-top:20px}
+  .hero::after{display:none}
+  .section{padding-top:24px}
+  .section-head{padding-top:8px;break-after:avoid}
+  .week-panel[hidden]{display:block!important}
+  .week-panel+.week-panel{break-before:page}
+  .week-hero{break-after:avoid}
+  .week-brief{grid-template-columns:1fr;gap:6px}
+  .brief-card,.day-card,.p-card,.gate,.out-card,.routine,.checklist,.resilience,.quote,.topic-main,.alt,.kit-card{box-shadow:none!important;break-inside:avoid}
+  .day-card{padding:11px 13px}
+  .day-body{grid-template-columns:1.42fr 1fr}
+  .stretch{display:block!important}
+  .lite-mode .day-body{grid-template-columns:1.42fr 1fr}
+  .lite-mode .stretch{display:block!important}
+  .resilience,.topic-main,.quote{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .week-notes,.check-wrap,.hero-cta,.roadmap-tools,.week-tabs{display:none!important}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner wrap">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand-mark">50</span>
+      <span><small>AI Field Plan · 2026</small><strong>50天AI跃迁计划</strong></span>
+    </a>
+    <div class="top-progress" aria-label="总进度">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span class="progress-copy"><b id="doneCount">0</b> / 50 天 <span id="progressPct">0%</span></span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="btn btn-ghost" id="resetBtn" title="清除本机保存的打卡与笔记">重置</button>
+      <button type="button" class="btn" id="exportBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+        导出记录
+      </button>
+      <button type="button" class="btn btn-primary" id="printBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>
+        打印 / PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">寒/暑假 · 个人学术发展规划 · 50 天</div>
+    <h1>50天，把工程优势<br>长成<span class="hl">教授级护城河</span></h1>
+    <p class="hero-lede">
+      给一位有 <b>20年 Java 全栈与架构经验</b>、在财经民办高校管理学院大数据管理系任教的你：
+      不把假期用来“再学一遍编程”，而是用 50 天把工程判断力迁移成
+      <b>AI + 系统工程 + 管理</b> 的研究能力、课堂生产力与职业底气。
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#roadmap">进入 50 天计划 ↓</a>
+      <a class="btn" href="#outputs">先看结业产出</a>
+      <span class="mini-hint">每天 60 分钟核心 ＋ 可选 60 分钟加练；自动保存打卡与复盘</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b class="num">20<span style="font-size:16px">年</span></b><em>工程与架构经验</em><span>你已有的抽象、接口、状态机、测试与性能直觉，是学习 AI 系统的现成杠杆。</span></div>
+      <div class="stat"><b class="num">2<span style="font-size:16px">年+</span></b><em>AI / 运筹教学现场</em><span>你已经不是在“门外学 AI”，而是带着真实课堂问题来找答案。</span></div>
+      <div class="stat"><b class="num">50<span style="font-size:16px">天</span></b><em>7 周 ＋ 结业日</em><span>每周一个主题、每天可打卡；完成一次从学习到研究提案的闭环。</span></div>
+      <div class="stat"><b class="num">60<span style="font-size:16px">–120</span></b><em>分钟 / 天</em><span>轻量版只做“核心60分钟”；有余力再加练60分钟，不靠意志力硬撑。</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section wrap" id="design">
+  <div class="section-head"><span class="sec-no">01</span><h2>先说清楚：这 50 天为什么这样设计</h2><span class="sub">不是回到本科课堂，也不是追新闻热点；是一场以交付物为终点的“能力迁移工程”。</span></div>
+  <div class="principles">
+    <article class="p-card">
+      <div class="k">01</div>
+      <h3>不以“补课”为目标，以“迁移”为杠杆</h3>
+      <p>20 年 Java 全栈与架构经验意味着抽象、接口、状态机、测试、性能工程都是现成资产。你真正要补的，是数理与优化的形式化、LLM/Agent 的机制、系统工程建模语言与管理研究方法。用工程直觉去挂靠理论，学得会比应届生更快、更深。</p>
+    </article>
+    <article class="p-card">
+      <div class="k">02</div>
+      <h3>每天有交付，每周有里程碑</h3>
+      <p>每天 60 分钟核心任务，另配可选的 60 分钟加练；每周设置复盘关口与硬交付。学完就写、写完就跑、跑完就测。50 天后你留下的不是“看过的书”，而是一个可演示的智能体、一份教学模块、一册研究计划与一套职业资产。</p>
+    </article>
+    <article class="p-card">
+      <div class="k">03</div>
+      <h3>教学、科研、职业三线同频</h3>
+      <p>同一次学习同时产出三种价值：课堂上的 AI 助教与《运筹学》建模案例，科研上的 AI4SE / 管理交叉研究问题与数据，职业上的作品集、课题申报与晋升证据。不是“忙完教学再搞科研”，而是让三者共用同一条研究主线。</p>
+    </article>
+  </div>
+  <div class="shift-strip" aria-label="50天后的角色升级">
+    <div class="shift"><small>START → TARGET</small><span class="from">工程专家</span><span class="arrow">→</span><b>AI系统与智能体设计者</b></div>
+    <div class="shift"><small>START → TARGET</small><span class="from">课程讲授者</span><span class="arrow">→</span><b>智慧课程与教学范式设计者</b></div>
+    <div class="shift"><small>START → TARGET</small><span class="from">论文读者</span><span class="arrow">→</span><b>研究问题定义者</b></div>
+    <div class="shift"><small>START → TARGET</small><span class="from">职称候选人</span><span class="arrow">→</span><b>有证据链的教授候选人</b></div>
+  </div>
+</section>
+
+<section class="section wrap" id="gaps">
+  <div class="section-head"><span class="sec-no">02</span><h2>能力缺口地图：只补真短板</h2><span class="sub">按“起点 → 50天后的可用状态”定义，而不是追求“学完”。</span></div>
+  <div class="gap-grid">
+    <div class="gap-card"><div class="gap-top"><h3>数理与统计基础</h3><span class="wk-chip">W1</span></div><div class="gap-line"><b>起点</b><span>能看懂公式，但推导与符号直觉不稳</span></div><div class="gap-line to"><b>50天</b><span>能解释向量/概率/优化/梯度与机器学习的关系，并用Python验证</span></div></div>
+    <div class="gap-card"><div class="gap-top"><h3>机器学习与深度学习</h3><span class="wk-chip">W1–W2</span></div><div class="gap-line"><b>起点</b><span>会用工具，但原理与实验设计偏零散</span></div><div class="gap-line to"><b>50天</b><span>能独立复现基线、解释偏差—方差与反向传播，能读懂论文方法</span></div></div>
+    <div class="gap-card"><div class="gap-top"><h3>大模型 · RAG · 智能体</h3><span class="wk-chip">W2–W3</span></div><div class="gap-line"><b>起点</b><span>有课程应用经验，缺系统架构、评测与治理方法</span></div><div class="gap-line to"><b>50天</b><span>能设计并评测一个可运行的课程/运筹智能体，说清幻觉、护栏、成本与边界</span></div></div>
+    <div class="gap-card"><div class="gap-top"><h3>系统工程与 MBSE</h3><span class="wk-chip">W4</span></div><div class="gap-line"><b>起点</b><span>有软件架构功底，但未形式化、体系化</span></div><div class="gap-line to"><b>50天</b><span>能用需求—架构—接口—V&amp;V框架建模一个管理系统，并看懂AI4SE研究缺口</span></div></div>
+    <div class="gap-card"><div class="gap-top"><h3>管理理论与研究方法</h3><span class="wk-chip">W5–W6</span></div><div class="gap-line"><b>起点</b><span>教学经验丰富，管理理论对话与科研方法偏弱</span></div><div class="gap-line to"><b>50天</b><span>能把研究问题接入决策/组织/运营理论，选对方法（DSR、实验、仿真等）并写好设计</span></div></div>
+    <div class="gap-card"><div class="gap-top"><h3>学术表达与成果转化</h3><span class="wk-chip">W5–W7</span></div><div class="gap-line"><b>起点</b><span>工程交付力强，但论文、申报书、教学成果表达缺训练</span></div><div class="gap-line to"><b>50天</b><span>形成研究计划、教学模块、Pitch、课题摘要与个人作品集，可用于汇报/申报/评审</span></div></div>
+  </div>
+</section>
+
+<section class="section wrap" id="roadmap">
+  <div class="section-head"><span class="sec-no">03</span><h2>50天路线图：7周 + 1个结业日</h2><span class="sub">点击周次切换；每天勾选完成即自动保存并更新总进度。可设定开始日期。</span></div>
+  <div class="roadmap-tools">
+    <div class="tool-group">
+      <span class="tool-label">时间模式</span>
+      <div class="segmented" role="group" aria-label="选择每日投入模式">
+        <button type="button" class="seg-btn active" data-mode="standard" aria-pressed="true">90–120 分钟 · 标准</button>
+        <button type="button" class="seg-btn" data-mode="lite" aria-pressed="false">60 分钟 · 轻量</button>
+      </div>
+      <span class="mini-hint" id="modeHint">显示“核心＋加练”</span>
+    </div>
+    <div class="tool-group">
+      <label class="date-field" for="startDate">开始日期
+        <input type="date" class="date-input" id="startDate" aria-label="选择50天计划的开始日期">
+      </label>
+      <span class="mini-hint">留空则仅显示 Day 编号</span>
+    </div>
+  </div>
+  <div class="week-tabs" id="weekTabs" role="tablist" aria-label="每周主题"></div>
+  <div id="weekPanels"></div>
+</section>
+
+<section class="section wrap" id="gates">
+  <div class="section-head"><span class="sec-no">04</span><h2>复盘关口：每周日只做四件事</h2><span class="sub">不要等“学完再复盘”。每个关口用可验证的标准检查：会讲、会做、有产出、有反馈。</span></div>
+  <div class="gates-grid" id="gatesGrid"></div>
+</section>
+
+<section class="section wrap" id="outputs">
+  <div class="section-head"><span class="sec-no">05</span><h2>结业产出：三张地图，同时喂饱教学、科研与职业</h2><span class="sub">50天后你手里应该有的，不只是“学过”，而是可展示、可评审、可申请的硬资产。</span></div>
+  <div class="output-grid">
+    <article class="out-card">
+      <div class="out-kicker">TEACHING ASSETS</div>
+      <h3>教学转化</h3>
+      <ul>
+        <li>一个课程助教 / 运筹解题 Agent 原型（带10题评测与安全护栏）</li>
+        <li>《运筹学》“自然语言→优化模型→求解”90分钟教学单元与 rubric</li>
+        <li>课程 AI 使用规范草案，可直接进教学设计与智慧课程材料</li>
+        <li>一份教学案例/教改论文初稿，用于教改申报、教创赛或校内验收</li>
+      </ul>
+      <div class="out-link"><b>去向：</b>《AI技术应用》《运筹学》课程改造 · 校级智慧课程持续建设 · 教改项目/教学创新大赛</div>
+    </article>
+    <article class="out-card">
+      <div class="out-kicker">RESEARCH SEED</div>
+      <h3>科研种子</h3>
+      <ul>
+        <li>AI4SE 文献矩阵（15–20篇）与4张结构化精读卡</li>
+        <li>研究问题画布 + 2页研究计划 v2（问题、缺口、框架、方法、数据、计划）</li>
+        <li>OR+LLM mini benchmark 与 MBSE 需求—架构—验证 mini 案例</li>
+        <li>一份课题申报摘要骨架 / 论文 Introduction 草稿 / 10页Pitch</li>
+      </ul>
+      <div class="out-link"><b>去向：</b>省教育科学规划、省社科/软科学、校教改、横向课题；目标期刊论文的下一步</div>
+    </article>
+    <article class="out-card">
+      <div class="out-kicker">CAREER CAPITAL</div>
+      <h3>职业资产</h3>
+      <ul>
+        <li>个人作品集/主页：把 demo、研究框架、教学模块放在一页可点击的证据链上</li>
+        <li>50天前后自评对照 + 50天复盘报告 + 90天Top5行动</li>
+        <li>6个月 / 1年 / 3年 OKR 与2027申报日历</li>
+        <li>可在学院/团队汇报的15分钟演讲，以及可争取合作与支持的请求清单</li>
+      </ul>
+      <div class="out-link"><b>去向：</b>职称评审证据库 · 学院/系部项目与团队合作 · 产教融合与横向服务</div>
+    </article>
+  </div>
+  <div class="bridge"><b>同一条价值流：</b> W1–W3 的 AI 底座 <i>→</i> Agent/RAG 原型 <i>→</i> W6 课堂与教学模块 <i>→</i> 教改/大赛；W4–W5 的系统工程与研究设计 <i>→</i> W6–W7 论文与课题；全程沉淀 <i>→</i> 作品集与职称材料。</div>
+</section>
+
+<section class="section wrap" id="research">
+  <div class="section-head"><span class="sec-no">06</span><h2>研究方向建议：把“AI+系统工程+管理”收敛成可做的题</h2><span class="sub">一个主攻，两个备选；先活下来，再图大。选主攻的判断标准：6个月能出最小结果、能拿到数据、能形成持续成果。</span></div>
+  <article class="topic-main">
+    <div class="tl">
+      <div class="topic-tag">主推方向 · RECOMMENDED</div>
+      <h3>AI智能体驱动的 MBSE：复杂管理系统的“需求—架构—验证”辅助方法</h3>
+      <p>以 MBSE 的需求—架构建模为骨架，用大模型智能体完成需求抽取、需求冲突检测、架构方案生成与一致性/验证追踪；把“复杂管理系统”作为应用场景（如供应链风险预警、学院智能体教学平台）。这是你的最佳交叉点：20年软件架构与系统设计让你比纯管理学者更懂模型、接口与验证，又比纯AI学者更懂管理问题与真实场景。</p>
+    </div>
+    <div class="tr">
+      <div class="topic-facts">
+        <div class="fact"><span>理论接口</span><span>系统工程/MBSE、设计科学（DSR）、决策与组织韧性</span></div>
+        <div class="fact"><span>6个月产出</span><span>方法框架 + 原型工具 + 公开 benchmark + 1篇论文初稿 + 校级/省级课题1项</span></div>
+        <div class="fact"><span>数据来源</span><span>公开系统建模文档与标准、教材案例、企业/学院真实流程、自建小样本评测集</span></div>
+        <div class="fact"><span>你的优势</span><span>系统架构、接口与验证的工程直觉；能做出别人只写在论文里的原型</span></div>
+      </div>
+    </div>
+  </article>
+  <div class="topic-alt">
+    <article class="alt">
+      <div class="alt-k">备选 A · 管理决策 × 运筹优化</div>
+      <h4>大语言模型辅助运筹优化建模：自然语言到可信管理决策模型</h4>
+      <p>把管理问题文本自动转成线性/整数规划模型，加入约束校验、求解与敏感性解释；用 mini benchmark 比较正确率、可解释性与人机协作效率。与《运筹学》教学天然同频，容易产出教学案例与课堂实验。</p>
+      <div class="tags"><span class="tag">运筹学</span><span class="tag">决策支持</span><span class="tag">立即能上课</span></div>
+    </article>
+    <article class="alt">
+      <div class="alt-k">备选 B · 管理理论 × 实证研究</div>
+      <h4>人机协同管理：AI智能体在管理教育/企业流程中的采纳、信任与绩效</h4>
+      <p>围绕 TAM/UTAUT、信任校准、知识与组织韧性，设计问卷、准实验或设计科学研究；以本校智慧课程/学院管理平台为实验田，获取过程数据与真实反馈。适合作为长期可积累实证论文的方向。</p>
+      <div class="tags"><span class="tag">TAM/UTAUT</span><span class="tag">准实验</span><span class="tag">组织韧性</span></div>
+    </article>
+  </div>
+  <p class="research-note"><b>选题三把尺：</b>① 6个月内能否拿到最小可用数据或案例？② 是否能同时产出教学成果与学术论文？③ 是否能让评审说出“为什么必须由既懂系统工程又懂管理的人来做”？三题里主推方向得分最高，备选A最快出教学成果，备选B最易做持续实证。</p>
+</section>
+
+<section class="section wrap" id="toolkit">
+  <div class="section-head"><span class="sec-no">07</span><h2>资源与工具：精选，不贪多</h2><span class="sub">一份书单不是读完的清单；每周只精读1–2个关键章节/论文，先产出卡片与代码，再扩展。</span></div>
+  <div class="kit-grid">
+    <div class="kit-card">
+      <h3>数理 · 机器学习</h3>
+      <ul>
+        <li><b>Mathematics for Machine Learning</b>：线性代数/概率/优化三章</li>
+        <li><b>《统计学习方法》李航</b> / <b>《机器学习》周志华</b>：选章精读</li>
+        <li><b>动手学深度学习 D2L</b>：只跑透MLP、注意力、微调示例</li>
+        <li><b>Convex Optimization (Boyd)</b>：前3章选读，建立优化直觉</li>
+      </ul>
+    </div>
+    <div class="kit-card">
+      <h3>LLM · RAG · 智能体</h3>
+      <ul>
+        <li><b>The Illustrated Transformer</b> 与《Attention Is All You Need》</li>
+        <li><b>ReAct</b>；<b>RAG</b>（Lewis et al.）；<b>GraphRAG</b> 论文</li>
+        <li>LangGraph / LlamaIndex / Dify / Coze / Ollama 官方文档（选1主用）</li>
+        <li>Hugging Face PEFT / Transformers；学校《教育智能体教学应用参考指南》</li>
+      </ul>
+    </div>
+    <div class="kit-card">
+      <h3>系统工程 · MBSE</h3>
+      <ul>
+        <li><b>INCOSE Systems Engineering Handbook</b> 与 NASA SE Handbook（选读）</li>
+        <li>ISO/IEC/IEEE 15288；SysML 2.0 规范导读</li>
+        <li>汪应洛《系统工程》；钱学森《论系统工程》（思维框架）</li>
+        <li>数字孪生、AI for Systems Engineering、LLM for MBSE 近三年综述</li>
+      </ul>
+    </div>
+    <div class="kit-card">
+      <h3>管理 · 研究方法</h3>
+      <ul>
+        <li>TAM（Davis, 1989）；UTAUT（Venkatesh et al., 2003）</li>
+        <li>Design Science in IS Research（Hevner et al., 2004）；Yin《案例研究》</li>
+        <li>《系统工程理论与实践》《中国管理科学》《管理科学学报》近两年目录</li>
+        <li>Journal of Systems Science and Systems Engineering、Decision Support Systems 等选题对照</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tool-strip"><b>工具箱</b><span>Python · Jupyter</span><span>NumPy · Pandas · scikit-learn · PyTorch</span><span>SciPy · PuLP / Gurobi</span><span>Zotero + Obsidian</span><span>draw.io · Capella · InsightMaker</span><span>Dify / Coze · LangGraph / LlamaIndex · Ollama</span><span>Git / GitHub</span></div>
+</section>
+
+<section class="section wrap" id="routine">
+  <div class="section-head"><span class="sec-no">08</span><h2>执行方法与抗风险底气</h2><span class="sub">计划能否完成，不取决于你有多拼，而取决于最低可行日、复盘节奏与成果护栏。</span></div>
+  <div class="routine-grid">
+    <article class="routine">
+      <h3>每日 1–2 小时时间盒</h3>
+      <div class="timebox">
+        <div class="tb-row"><b>10′ 回看</b><span>回看昨天卡片/代码，写下今天要解决的一个问题。</span></div>
+        <div class="tb-row"><b>35–45′ 核心</b><span>只做当天最重要的一项：读一章/推一遍/跑通一段/写一段，不切屏。</span></div>
+        <div class="tb-row"><b>10′ 交付</b><span>用3-2-1卡片收尾：3个要点、2个疑问、1个下一步；保存到学习库。</span></div>
+        <div class="tb-row"><b>+60′ 加练</b><span>标准版选做：代码复现、论文精读、写申报/论文段落或做小实验。</span></div>
+      </div>
+      <p><b>3-2-1 卡片：</b>所有笔记必须能回答“它解决了什么问题、怎么做、证据是什么、我能怎么迁移”。不要复制粘贴大段原文。</p>
+      <div class="anti"><b>防掉线机制：</b>忙到只能学20分钟时，做“最低可行日”：读1篇摘要+写1张卡片也算打卡；<b>绝不允许连续断两天</b>。周中欠下的加练，不补到周日晚上，改到周日白天90分钟整块时间。</div>
+    </article>
+    <article class="routine">
+      <h3>每周日复盘五问</h3>
+      <ol>
+        <li><b>本周交付了吗？</b>对照里程碑：能打开、能运行、能给别人看吗？</li>
+        <li><b>哪个概念还讲不清？</b>用费曼法讲给一个“学生/外行”，讲不通就回去补。</li>
+        <li><b>这周的东西如何进课堂/进论文？</b>至少写下一个可迁移的片段或RQ。</li>
+        <li><b>下周最重要的一个产出是什么？</b>写成可验收的一句话，而不是“继续学习”。</li>
+        <li><b>需要谁的反馈？</b>提前约同事/导师/学生，不要等全部做完才见光。</li>
+      </ol>
+      <div class="anti"><b>关于“教授目标”：</b>不要只等职称文件。用50天建立一条可积累的证据链：课程有设计、有数据、有反馈；研究有问题、有文献、有原型；个人有作品集、有汇报、有合作者。评审看的是“影响力＋不可替代性”，而不是“你学了多少”。</div>
+    </article>
+  </div>
+
+  <div class="resilience" id="resilience">
+    <div class="eyebrow">Career Resilience · 把 AI 当杠杆，而不是对手</div>
+    <h3>AI 会压缩“会写代码”的溢价，但会放大系统判断、问题定义与信任治理的价值。</h3>
+    <p>你的 20 年工程经验与 2 年教学现场，恰好是这些能力的底座。这套计划不是让你变成“另一个 AI 工程师”，而是把你升级为“懂系统、懂管理、能把 AI 做成可信系统与课程”的稀缺交叉型教师。真正的底气来自：你既能讲清原理，又能做出原型，还能把它写成研究、带上课堂、形成可复用的成果链。</p>
+    <div class="risk-grid">
+      <div class="risk"><div class="rk">RISK 01 · 编码被平权</div><h4>不再与 AI 比“写代码”</h4><p>向问题定义、系统工程架构、验证与治理升维；让 AI 成为你的实现团队，而不是你的竞争对手。</p></div>
+      <div class="risk"><div class="rk">RISK 02 · 课堂被重构</div><h4>成为课程与规则的设计者</h4><p>把智能体嵌入《运筹学》《AI技术应用》，做学习路径、评价量规与治理规范的设计者。</p></div>
+      <div class="risk"><div class="rk">RISK 03 · 科研门槛提高</div><h4>用工程优势做可复现成果</h4><p>以原型、benchmark、真实场景数据为武器，在 AI+系统工程+管理交叉处占住别人难替代的位置。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="final">
+  <div class="section-head"><span class="sec-no">09</span><h2>结业验收清单：50天后交付什么</h2><span class="sub">达到其中8项以上，50天即算成功；所有产出建议放进同一个可链接的作品集。</span></div>
+  <div class="final-check">
+    <div class="checklist">
+      <h3>可验证的结业物</h3>
+      <ul>
+        <li>50天完成≥45天（允许5天机动/最低可行日），有连续复盘记录</li>
+        <li>1个可运行 Agent 原型：课程助教或运筹解题，含10题以上评测报告与护栏清单</li>
+        <li>1个 Mini-RAG v0.1 + 10题评测；能讲清RAG/微调/Agent边界</li>
+        <li>1份 MBSE mini 案例（需求—架构—验证）或系统动力学模型</li>
+        <li>1份15–20篇 AI4SE/管理交叉文献矩阵 + 4张精读卡</li>
+        <li>1份2页研究计划 v2：研究问题、缺口、框架、方法、数据、6个月计划</li>
+        <li>1个《运筹学》AI教学单元设计（或OR+LLM benchmark）与评价 rubric</li>
+        <li>1份教学案例/教改论文初稿 或 400字课题申报摘要＋3个创新点</li>
+        <li>1份10页 Pitch（中英标题）＋15分钟汇报交付</li>
+        <li>1个个人作品集主页＋6个月/1年/3年 OKR＋2027申报日历</li>
+      </ul>
+    </div>
+    <div class="quote">
+      <div class="qk">写给50天后的你</div>
+      <blockquote>不要用“我很忙”来证明价值。用一门被学生喜欢的课、一个能跑起来的原型、一份能拿出去评审的研究计划来证明。</blockquote>
+      <p>寒暑假50天，不是逃离工作的暂停键，而是你主动设计下一轮职业曲线的发射窗口。每天60分钟，先做起来；第50天，你会拥有继续走下去的证据与底气。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div><b>50天AI跃迁计划｜AI + 系统工程 + 管理</b><br>每天1–2小时 · 7周＋结业日 · 学习成果：教学产出 / 科研种子 / 职业资产</div>
+    <div class="print-hide">打卡与复盘自动保存在本机浏览器 · 可打印/导出为PDF · 可导出学习记录 Markdown</div>
+  </div>
+</footer>
+
+<script>
+/* ============ DATA ============ */
+const WEEKS = [
+{
+  id:1, code:"W1", theme:"地基重启", tagline:"数学直觉 × 机器学习骨架", range:"Day 1–7", color:"#1d4ed8",
+  question:"能否用工程语言讲清 AI 的数学与优化基础？",
+  why:"你已有20年工程实现与系统架构经验，短板通常不在“写不出来”，而在数学推导、概率统计与优化建模的“说得清”。本周用代码直觉重建“向量—概率—优化—学习”的统一地图，为读论文、做研究和写本子打底。",
+  milestone:"1张知识地图 + 4个可运行Notebook + AI知识缺口清单Top10",
+  gate:"闭卷讲清“从数据到梯度更新”的链路；能用运筹学例子解释约束与对偶；能说出3个研究兴趣方向。",
+  days:[
+    {d:1,title:"学习操作系统与基线诊断",core:["搭建第二大脑（Obsidian/Notion）与 Git 学习仓库；建立“论文卡片”“实验日志”“教学灵感”三个模板。","用 30 问自测（数学/ML/LLM/系统工程各 5–8 题）记录起点；写下 50 天三目标：课程改造、研究种子、职业资产。"],plus:["速读一篇“AI for Systems Engineering”综述的摘要与引言，圈出 10 个关键词；用一句话写下你理解的研究缺口。"],out:"基线自评表 + 50天OKR一页纸"},
+    {d:2,title:"线性代数：AI 的坐标系",core:["向量、矩阵乘法、内积与范数、秩、特征值分解、SVD；在 NumPy 中手算验证。","理解嵌入空间与余弦相似度；把“特征值/SVD”与降维、推荐系统联系起来。"],plus:["25 行内做一个小 SVD 降维或推荐 demo；写 100 字笔记：矩阵分解如何支撑 AI 系统。"],out:"Notebook：d02_linear_algebra.ipynb"},
+    {d:3,title:"概率统计：从数据到判断",core:["条件概率、贝叶斯、常见分布、期望与方差、大数定律与中心极限定理。","MLE、置信区间与假设检验；用 A/B 测试理解统计显著性。"],plus:["用 Python 模拟一次 A/B 实验并画图；整理“样本 → 估计 → 结论”的统计决策图。"],out:"Notebook：d03_probability_stats.ipynb"},
+    {d:4,title:"优化：运筹学的现代接口",core:["凸集、凸函数、梯度、拉格朗日乘子与 KKT 直觉；线性规划/整数规划与《运筹学》课堂的连接。","用 scipy.optimize 或 PuLP 求解一个生产计划/配餐小问题。"],plus:["比较数学规划、启发式与强化学习各自的适用边界；记下 1 个可改成课程案例的管理问题。"],out:"Notebook：d04_optimization.ipynb + 1个OR案例草稿"},
+    {d:5,title:"机器学习：统一的偏差—方差视角",core:["经验风险最小化、损失函数、正则化、偏差—方差、交叉验证与评价指标。","用 scikit-learn 跑一个分类/回归基线，并读懂学习曲线。"],plus:["以“学生成绩预测/流失预警”为管理场景做特征与指标设计，记下 3 个可能的数据泄漏陷阱。"],out:"Notebook：d05_ml_baseline.ipynb"},
+    {d:6,title:"神经网络：手推反向传播",core:["MLP、激活函数、损失函数、链式法则与反向传播。","用 NumPy 手写两层网络，与 PyTorch autograd 的结果对照。"],plus:["画清张量 shape 的流动图；用三条直觉解释“为什么深度网络能学到表示”。"],out:"Notebook：d06_mlp_backprop.ipynb"},
+    {d:7,title:"周复盘1：画一张图，找三个问题",core:["闭卷画“向量—概率—优化—学习”知识地图；做 20 题自测并归因错题。","更新 AI 知识缺口 Top10；对照 20 年工程经验写“可迁移优势 vs 真短板”。"],plus:["确定 3 个研究兴趣方向初稿（如 AI+MBSE、AI+管理决策、AI+教育），各写一句“为什么是我”。"],out:"周报1 + 研究兴趣短名单 + 查漏表"}
+  ]
+},
+{
+  id:2, code:"W2", theme:"大模型内核", tagline:"从 Transformer 到 RAG 与推理", range:"Day 8–14", color:"#0f766e",
+  question:"能否不看黑话，把一个 token 从输入到生成讲清楚，并亲手做出 RAG？",
+  why:"你已有系统设计底子，本周重点补齐生成式 AI 的“机制层”：注意力、预训练/后训练、检索增强、模型适配与评测。理解机制后，读论文与设计系统会快一个量级。",
+  milestone:"本地 Mini-RAG v0.1（20篇文献可问答+引用） + LLM原理一页白板 + 10题评测表",
+  gate:"白板讲清 Transformer 与 KV cache；解释 RAG、微调、Agent 的边界；能说出 3 种幻觉来源与对策。",
+  days:[
+    {d:8,title:"Transformer 拆解：注意力就是信息路由",core:["tokenization、embedding、QKV 自注意力、多头、位置编码、残差与 LayerNorm。","手画张量 shape：批次 × 头 × 序列 × 维度，标出每一步变换。"],plus:["读 The Illustrated Transformer 或《Attention Is All You Need》关键节；用 30 字记下注意力的 O(n²) 瓶颈与含义。"],out:"1页白板图 + 100字总结"},
+    {d:9,title:"预训练与后训练：能力如何被塑造",core:["下一词预测损失、数据与 scaling law 的直觉。","SFT、RLHF、DPO；推理模型与 test-time compute 的基本逻辑。"],plus:["对比两个开源/闭源模型的技术报告（参数、数据、对齐策略）；做一张“模型选型表”（成本/能力/合规）。"],out:"模型选型对比卡"},
+    {d:10,title:"提示工程与结构化输出",core:["few-shot、CoT、角色/约束/格式；JSON Schema 与 function calling。","搭建 5 个可复用的 prompt 模板：摘要、抽取、对比、批改、出题。"],plus:["用同一任务测 3 个提示版本，记录通过率与稳定性；建立个人 Prompt 库目录。"],out:"prompt_library_v1.md + 评测记录"},
+    {d:11,title:"RAG 基础：把知识放到模型手边",core:["embedding、chunking、BM25 与 dense retrieval 的差异。","rerank 的作用；用本地 20 篇 PDF/笔记搭建最小 RAG。"],plus:["设计 10 题评测集（事实/多跳/边界/拒答各若干），测出基线正确率。"],out:"Mini-RAG v0.1 + 评测表"},
+    {d:12,title:"RAG 进阶：从向量检索到图谱增强",core:["query 改写、混合检索、rerank、多跳检索。","GraphRAG / 知识图谱增强的直觉；引用溯源与拒答策略。"],plus:["给“课程知识/系统工程概念”画一个小型知识图谱草图（实体—关系—证据）；思考 GraphRAG 如何用于 MBSE。"],out:"RAG架构草图 + GraphRAG可行性笔记"},
+    {d:13,title:"模型适配：LoRA、量化与蒸馏",core:["全参微调 vs PEFT（LoRA/QLoRA）；量化（INT8/INT4）与蒸馏的取舍。","估算一次微调/推理的显存、时间与 token 成本。"],plus:["跑通一个 Hugging Face PEFT 最小示例（或 Colab）；记录本地可承受的模型规模与成本边界。"],out:"适配技术对比卡 + 成本估算表"},
+    {d:14,title:"周复盘2：把原理讲成故事",core:["白板 5 分钟讲“一个 token 的旅程”，录音回听并修正。","RAG 评测复盘：把错例归为检索失败 / 生成幻觉 / 任务误解。"],plus:["写一页“RAG、微调、Agent 何时用”的决策树；更新研究问题清单（LLM + 系统工程）。"],out:"周报2 + 决策树 + LLM一页白板"}
+  ]
+},
+{
+  id:3, code:"W3", theme:"智能体工程", tagline:"从对话到行动，再到可控运营", range:"Day 15–21", color:"#6d28d9",
+  question:"如何把 20 年架构经验转化为可评测、可治理的智能体系统？",
+  why:"2025–2026 年最热的主战场是智能体。你擅长系统设计、接口与状态管理；把 ReAct、工具调用、MCP、记忆、多智能体、评测、护栏与成本工程学扎实，就能直接迁移到教学与研究。",
+  milestone:"课程助教 / 运筹解题 Agent v0.2 + 架构设计文档（C4/时序图） + 评测与安全清单",
+  gate:"画出 Agent 循环与状态机；能定量评测一个 Agent；能说出至少 5 类失败模式与缓解措施。",
+  days:[
+    {d:15,title:"Agent 基础：ReAct 与工具调用",core:["Agent = LLM + 计划 + 记忆 + 工具 + 反思；理解 ReAct 与 Plan-Execute。","function calling 与 MCP；分析什么时候值得用 Agent、什么时候用普通流程。"],plus:["画“智能体循环”状态机；列出你的课程里可工具化的 5 个任务。"],out:"Agent 概念图 + 工具候选清单"},
+    {d:16,title:"多智能体与编排",core:["角色分工、辩论/批判者、supervisor、handoff 等常见模式。","分析单 Agent vs 多 Agent 的收益、成本与失败模式。"],plus:["为“运筹学助教”设计三 Agent 方案（出题、求解、讲评）并画时序图；类比系统工程的多学科协同。"],out:"多 Agent 方案时序图"},
+    {d:17,title:"动手：课程助教 / 运筹解题 Agent 原型",core:["用 Dify、Coze、LangGraph 或 Ollama 任一搭建：知识库 + 调用 Python/OR 求解器 + 步骤讲解 + “不直接给答案”模式。","设 5 个学生典型问题测试，记录回答质量、工具调用与错误并修 prompt。"],plus:["给原型加一条“引用/来源”输出与一条“超出课程范围则建议问老师”的边界规则。"],out:"Agent demo v0.2 + 运行日志"},
+    {d:18,title:"Agent 评测与护栏",core:["离线评测集设计：正确性、步骤完整性、引用、安全、拒答。","LLM-as-judge 的偏差；轨迹可观测与失败模式库。"],plus:["建 10 题评测表与评分 rubric；做一次红队测试（越狱、超纲、过度依赖）。"],out:"评测报告 + 护栏规则"},
+    {d:19,title:"LLMOps：成本、延迟与部署取舍",core:["缓存、批处理、模型路由；RAG / 微调 / Agent 的决策矩阵。","云、本地、校内私有化的合规与成本；监控与告警。"],plus:["给学校场景写一页部署方案：数据边界、账号权限、日志、预算与 SLO。"],out:"1页部署与成本方案"},
+    {d:20,title:"AI 安全与教育治理",core:["数据隐私、学术诚信、版权、偏差、透明度；生成式 AI 管理规范与教育应用边界。","对照《教育智能体教学应用参考指南》，形成课堂规则。"],plus:["起草 1 页《课程 AI 使用说明》：允许/禁止/标注/引用/申诉流程。"],out:"课程 AI 使用规范草案"},
+    {d:21,title:"周复盘3：从 Demo 到可信系统",core:["期中里程碑评审：交付可运行 Agent、评测与护栏；对照 Day1 基线自评四项能力。","写“从 Java 架构到 Agent 架构”的迁移笔记。"],plus:["确定下半程 1 个主研究问题 + 1 个备选，并各写 100 字理由。"],out:"周报3 + 阶段评审记录 + 主/备选题"}
+  ]
+},
+{
+  id:4, code:"W4", theme:"系统工程与 MBSE", tagline:"重建系统抽象层，让 AI 理解系统", range:"Day 22–28", color:"#c2410c",
+  question:"当 AI 会写代码、会生成文档，系统工程专业能力如何成为不可替代的判断力？",
+  why:"要在“AI+系统工程”上做出教授级贡献，必须能使用系统工程的形式化语言：需求—架构—接口—验证—确认—生命周期。MBSE 把这过程模型化，AI 正好可辅助需求追踪、架构生成与一致性验证。",
+  milestone:"小型 MBSE 案例 v0.1 + 系统动力学模型 + AI4SE 文献矩阵10篇 + 研究问题画布 v1",
+  gate:"用 SysML/结构化模型表达一个管理系统的需求与架构；讲清 V 模型每步输入/输出；能从 3 篇论文提炼研究缺口。",
+  days:[
+    {d:22,title:"系统工程全景：V 模型与生命周期",core:["INCOSE/NASA handbook 核心：利益相关者需求 → 系统需求 → 架构 → 设计 → 验证/确认。","V 模型、迭代与敏捷的关系；系统边界与环境。"],plus:["选一个管理/财经系统问题（如“供应链中断风险预警”或“学院智能体教学平台”），画边界与环境图。"],out:"问题陈述 + 系统上下文图"},
+    {d:23,title:"需求工程与可追溯性",core:["SMART/需求质量、功能 vs 非功能需求；SysML Requirements 图与需求—测试追踪矩阵。","用 AI 辅助抽取需求，再做人工审校与冲突检查。"],plus:["把选定的管理问题写成 10 条可验证需求；做一张 traceability 表。"],out:"需求规格 v0.1 + 追踪矩阵"},
+    {d:24,title:"架构建模与 SysML 入门",core:["SysML Blocks / IBD / Activity / State；结构 vs 行为；接口与约束。","认识 Capella、Enterprise Architect、draw.io 等建模工具，选一个上手。"],plus:["画出系统高层架构（3 层、5–8 个块）与 1 张关键活动/状态图。"],out:"架构图 v0.1"},
+    {d:25,title:"验证与确认：让模型可被检验",core:["V&V 计划、测试、仿真与形式化；验证“建对了吗”与确认“对的需求吗”。","与运筹优化/仿真结合，设计验收指标。"],plus:["为需求写测试用例与验收准则；画“数据—模型—决策”评价链。"],out:"V&V 计划草案"},
+    {d:26,title:"系统动力学与复杂系统思维",core:["因果回路图（CLD）、存量与流量、反馈、延迟与非线性；系统韧性与风险传播。","用 Python 或 InsightMaker 建一个小模型。"],plus:["对管理情景画 2 个增强/平衡回路；思考如何接入 LLM 生成模型与解释。"],out:"系统动力学小模型 + CLD"},
+    {d:27,title:"AI4SE 前沿地图：LLM / MBSE / 数字孪生",core:["检索并速读 5 篇 AI4SE、LLM+MBSE、数字孪生综述或代表性论文。","整理方法—任务—数据—指标四栏。"],plus:["在矩阵中标出“已解决/有争议/空白”；圈出你能结合管理学科做的 1 个缺口。"],out:"AI4SE 文献矩阵 v0.1（10篇）"},
+    {d:28,title:"周复盘4：出研究问题画布",core:["用“现象—理论—方法—数据—评价—贡献”六格画布写出 2 个候选问题。","按数据可得性、方法可行性、6个月可产出打分。"],plus:["向一位同事或学生讲 5 分钟并收集 3 条质疑；修订画布。"],out:"研究问题画布 v1 + 周报4"}
+  ]
+},
+{
+  id:5, code:"W5", theme:"AI4SE 文献深潜", tagline:"从读到写，锁定研究缺口", range:"Day 29–35", color:"#a16207",
+  question:"能否把“AI+系统工程+管理”的宏大方向，收敛成6个月可做、1–2年可发表的论文问题？",
+  why:"教授级竞争力不是读了多少，而是能否定义问题、构建理论与方法的贡献。本周四篇精读 + 研究设计工作坊，完成开题雏形，为课题与论文做第一轮冲刺。",
+  milestone:"文献矩阵（15–20篇） + 精读卡4篇 + 研究计划草案 v1（2页）",
+  gate:"能说出3本目标期刊、3篇最相关文献、你的增量贡献1句话、数据来源1个、风险与备选方案。",
+  days:[
+    {d:29,title:"文献检索与知识管理",core:["搭检索式（LLM/MBSE/Systems Engineering/Digital Twin/Decision Support 等）与中英文数据库策略。","建 Zotero 分组、标签与文献矩阵字段。"],plus:["筛出 20 篇 seed papers（含2篇系统综述 + 3篇高引方法）；给每篇打相关性分。"],out:"检索式 + 20篇文献清单"},
+    {d:30,title:"精读1：AI + MBSE / 需求工程综述",core:["精读 1 篇 LLM for requirements / MBSE 综述或高引论文。","写结构化卡片：问题、方法、数据、结论、局限、可迁移。"],plus:["画领域研究脉络图（3条流派）；记录 3 个 gap。"],out:"精读卡1 + 领域脉络图"},
+    {d:31,title:"精读2：LLM 辅助架构建模 / 可追溯性",core:["精读 1 篇 LLM 辅助 SysML/架构建模/需求追踪论文。","记录任务定义、baseline、评测指标与数据规模。"],plus:["对照你的 mini MBSE 案例，写 3 条“迁移到管理系统要改什么”。"],out:"精读卡2 + 迁移思考"},
+    {d:32,title:"精读3：智能决策 / 运营 / 风险韧性",core:["精读 1 篇 AI 辅助决策/风险/供应链或金融运营管理论文。","关注构念、机制、识别策略与数据。"],plus:["在“管理贡献”栏写清楚对理论/实践的意义，不要只写“提升效率”。"],out:"精读卡3"},
+    {d:33,title:"精读4：GraphRAG / 智能体评测 / 知识图谱",core:["精读 1 篇方法论文（GraphRAG、Agent Evaluation 或 KG reasoning）。","拆解可复现的最小方法组件与评测方式。"],plus:["画一张“证据图谱 + RAG + MBSE”结合示意；列所需工具/数据。"],out:"精读卡4 + 方法组件图"},
+    {d:34,title:"研究设计工作坊：从问题到可执行方案",core:["选 1 个主问题；写 1 句话 RQ（2–3个子问题）；画概念框架/变量/机制图。","选方法（DSR/实验/准实验/案例/仿真/benchmark）；列数据来源与基线。"],plus:["预演审稿人 10 问并逐条回应；设 6 个月里程碑与停止规则。"],out:"研究计划草案 v1（2页）"},
+    {d:35,title:"周复盘5：评审你的研究",core:["找 1 位导师/同事做 15 分钟 critique，记录 5 条最尖锐意见。","据此修改研究计划。"],plus:["查 3 本目标期刊/会议近两年目录，列投稿定位、格式与时间表。"],out:"研究计划 v1.1 + 目标期刊清单"}
+  ]
+},
+{
+  id:6, code:"W6", theme:"AI×管理交叉与教学转化", tagline:"让成果可教、可用、可发表", range:"Day 36–42", color:"#be185d",
+  question:"如何把研究问题变成课堂生产力、管理理论贡献与可申报成果？",
+  why:"你的目标是教授，教学和科研必须互馈。本周把 AI 与研究转化为：1个教学重构模块、1个运筹 AI 建模 benchmark、1份课题/论文骨架，并强化与管理学科理论的对话。",
+  milestone:"《运筹学》AI教学模块 v1 + LLM辅助优化建模 demo + 申报书/论文骨架 + 10页 Pitch",
+  gate:"能让评委在3分钟内听明白“问题—方法—创新—成果”；教学模块能实际进1节课。",
+  days:[
+    {d:36,title:"管理学理论接口：让研究有理论根",core:["决策理论（有限理性）、TAM/UTAUT、知识管理、运营与组织韧性、数字治理。","选 2 个可对话的理论，画“AI智能体—管理过程—组织结果”框架。"],plus:["写 2 个可检验命题或设计原则；列出每个构念的测量/代理变量。"],out:"理论框架草图 + 2条命题"},
+    {d:37,title:"AI + 管理研究方法工具箱",core:["预测性研究 vs 因果推断（DiD/IV 直觉）；问卷与实验、设计科学(DSR)、案例研究、仿真。","根据 RQ 选 1 主 1 辅方法。"],plus:["给主问题写“数据 + 识别/评估策略 + 效度威胁 + 应对”。"],out:"方法设计一页纸"},
+    {d:38,title:"运筹学×AI：自然语言到优化模型",core:["用 LLM 把管理问题文本转为 LP/IP 模型（集合、变量、目标、约束），用 scipy/PuLP 求解并校验。","记录失败案例：条件遗漏、逻辑错误、单位错误。"],plus:["做 10 题 mini benchmark（题干、标准模型、求解结果、错误类型）；形成教学案例。"],out:"OR+LLM mini benchmark + demo"},
+    {d:39,title:"《运筹学》教学重构：AI助教与AI建模进课堂",core:["设计 1 个 90 分钟教学单元：课前预习 → 课中建模 → AI求解 → 反思。","嵌入学习目标、评价 rubric 与 AI 使用边界。"],plus:["制作学生任务单与评分量表；对照学校智慧课程/AI指南检查合规。"],out:"教学单元设计 v1 + rubric"},
+    {d:40,title:"课题申报书 / 论文骨架撰写",core:["按省级/校级课题模板写：题目、摘要400字、研究问题、框架、方法、创新点、预期成果。","用 AI 辅助润色，但保留本人判断与学术诚信。"],plus:["写论文 Introduction 漏斗（领域重要性→缺口→RQ→贡献）300字；检查每个论断的依据。"],out:"申报书骨架 + Introduction 草稿"},
+    {d:41,title:"学术表达：10页 Pitch 与模拟评审",core:["做 10 页 slides（中英各一版）：问题、缺口、框架、方法、数据、贡献、计划。","录 10 分钟试讲并回听一次。"],plus:["请同事/学生模拟评审提 10 问；整理 Q&A 手册。"],out:"Pitch deck v1 + Q&A 10条"},
+    {d:42,title:"周复盘6：教学—科研双产物联调",core:["整合本周产物，检查逻辑一致性；把教学案例作为 pilot 写进研究计划 v2。","更新研究计划并列出下阶段“可投稿/可申报”的 3 个目标与截止日期。"],plus:["给课程组或学生做一次小范围预演，收集 3 条反馈。"],out:"教学案例包 v1 + 研究计划 v2 + 周报6"}
+  ]
+},
+{
+  id:7, code:"W7", theme:"成果固化与职业布局", tagline:"把50天变成可见的教授级资产", range:"Day 43–49", color:"#0369a1",
+  question:"如何让评审、领导和同行快速看见你的价值，并把能力变成长期复利？",
+  why:"最后一公里是“打包证据、建立叙事、持续复利”。你已有20年工程经验，需要把它变成可被学术界理解的资产：教学案例、研究计划、课题申报、个人主页与未来3年路线。",
+  milestone:"个人作品集/主页 + 教学案例初稿 + 研究计划 v2 + 课题申报摘要 + 6-12-36个月 OKR",
+  gate:"三张图（教学、科研、职业）+ 五件交付物全部可点击；找 2 位同行审阅并记录反馈。",
+  days:[
+    {d:43,title:"搭建个人作品集：让价值可见",core:["建立 GitHub README 或个人主页：放 1–2 个 demo、研究框架、教学模块。","整理 50 天 Notebook 目录与引用规范（数据合规、隐私脱敏）。"],plus:["写 200 字个人研究定位（你是谁、研究什么、为何可信）；检查学校数据合规。"],out:"作品集 v1"},
+    {d:44,title:"教学案例 / 教改论文初稿",core:["以“AI智能体辅助运筹学教学”为题写 3000–5000 字教学案例/论文：背景、设计、实施、数据、反思。","引用自己的教学反馈与数据（如可用）。"],plus:["对照教学创新大赛/教改论文模板；列 3 个可投校刊/省级征文或会议。"],out:"教学案例初稿"},
+    {d:45,title:"论文 / 开题报告深化",core:["完成主问题论文方案：摘要、引言、文献、框架、方法、实验设计与预期结果、进度。","列 3 个创新点：理论/方法/应用。"],plus:["做一张研究路线甘特图（6个月）；找 2–3 个目标期刊/会议并核对范围。"],out:"研究计划 v2 / 开题报告"},
+    {d:46,title:"课题申报布局与摘要",core:["建 2027 申报日历：校教改、省教育科学规划、省社科/软科学、横向课题等。","按模板写 3 个申报题目 + 400 字摘要。"],plus:["把 50 天成果对应到申报书论据；请有经验同事提意见。"],out:"申报日历 + 3个申报摘要"},
+    {d:47,title:"教学成果沉淀：把课程变成大赛/成果",core:["把 AI 助教、AI 建模教学单元、rubric、学生作品样张整理成可展示的教学成果包。","匹配教创赛、信息化大赛、智慧课程验收指标。"],plus:["制定下学期前 4 周的真实课堂试用计划（1个班、1个单元、1次前后测）。"],out:"教学成果包目录 + 试用计划"},
+    {d:48,title:"职业发展与 AI 时代抗风险底盘",core:["做个人 SWOT；设计 3 条情景路径（教学科研型/系统工程研究方向/产教融合型）。","更新简历与成果档案，建立“职称证据库”目录。"],plus:["设 6个月 / 1年 / 3年 OKR；写“AI 不能替代的 3 个能力”：问题定义、系统判断、伦理与信任。"],out:"职业路线图 + OKR 表"},
+    {d:49,title:"总复盘：50 天前后对照",core:["重做 Day1 的 30 问自测；对比基线，量化提升。","清点 50 项打卡与交付物，补齐最关键的 2 个缺口。"],plus:["清理知识库与文献库；写下未来 90 天 Top5 行动；预约导师/领导沟通一次。"],out:"50天复盘报告 + 90天计划"}
+  ]
+},
+{
+  id:8, code:"D50", theme:"结业发布日", tagline:"15 分钟，讲清你的三张图", range:"Day 50", color:"#172126",
+  question:"能否用 15 分钟让别人看见：你已不是“学过 AI 的老师”，而是能做 AI 交叉研究的教授候选人？",
+  why:"结业不是结束，而是把 50 天转成“可被看见、可被评价、可持续”的起点。把三张图讲清楚，你就把个人叙事从“忙碌”切换成“成果—影响力—下一步”。",
+  milestone:"结业汇报 + 成果包 v1.0 + 下一阶段 90 天冲刺计划",
+  gate:"用 3 张图讲清教学、科研、职业三条线；收集至少 3 条外部反馈；确定未来 90 天 Top5 行动。",
+  days:[
+    {d:50,title:"结业发布日：15分钟讲清你的三张图",core:["用 3 张图（教学转化图、研究框架图、职业路线图）做 15 分钟汇报并录制回看。","收集反馈并定稿《50天成果包 v1.0》：作品集、教学模块、研究计划、Pitch、复盘报告。"],plus:["发布个人主页/向学院提交 1 份教学改革建议或研究申请意向；给下一个 50 天写一封信。"],out:"结业汇报 + 成果包 v1.0 + 下一阶段 90 天计划"}
+  ]
+}
+];
+
+const GATES = [
+  {d:"D7", small:"复盘 1", title:"知识地图 + 兴趣短名单", f:"做一张图，找三个问题", c:"能闭卷讲清 ML 链路；4个Notebook可运行；AI缺口Top10更新。"},
+  {d:"D14", small:"复盘 2", title:"Mini-RAG + 评测表", f:"把原理讲成故事", c:"10题评测可量化；讲清 RAG/微调/Agent 边界；完成一页白板。"},
+  {d:"D21", small:"期中关口", title:"Agent v0.2 + 架构/评测/护栏", f:"从Demo到可信系统", c:"Demo可运行；≥10题评测；状态机清楚；确定1主1备选题。"},
+  {d:"D28", small:"复盘 4", title:"MBSE mini 案例 + 研究画布", f:"让AI理解系统", c:"需求—架构—验证闭环可展示；10篇AI4SE文献矩阵；V&V计划。"},
+  {d:"D35", small:"复盘 5", title:"研究计划 v1.1 + 目标期刊", f:"从读到写，锁定缺口", c:"2页提案经同行 critique；3个 gap 有文献依据；数据来源明确。"},
+  {d:"D42", small:"复盘 6", title:"教学模块 v1 + Pitch + 申报骨架", f:"可教、可用、可发表", c:"90分钟教学单元可落地；10分钟试讲通过；申报摘要完成。"},
+  {d:"D49", small:"总复盘", title:"50天复盘 + 90天计划", f:"前后对照，证据清点", c:"重做30问自测；交付物清点≥80%；未来90天Top5明确。"},
+  {d:"D50", small:"结业日", title:"15分钟三图汇报 + 成果包", f:"让价值被看见", c:"教学/科研/职业三张图清楚；收集≥3条外部反馈；确定下一步。"}
+];
+
+/* ============ STATE ============ */
+const STORAGE_KEY = "ai50-plan-v2";
+let state = {
+  done: {},
+  notes: {},
+  startDate: "",
+  mode: "standard",
+  activeWeek: 1
+};
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") state = Object.assign(state, parsed);
+  }
+} catch (e) {}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+const ALL_DAYS = WEEKS.flatMap(w => w.days.map(d => Object.assign({weekId: w.id}, d)));
+const TOTAL = ALL_DAYS.length;
+const WEEK_COLORS = {};
+WEEKS.forEach(w => WEEK_COLORS[w.id] = w.color);
+
+/* ============ HELPERS ============ */
+const WEEKDAY = ["日","一","二","三","四","五","六"];
+function dateForDay(d) {
+  if (!state.startDate) return "";
+  const parts = state.startDate.split("-").map(Number);
+  if (parts.length !== 3 || parts.some(isNaN)) return "";
+  const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+  dt.setDate(dt.getDate() + d - 1);
+  return (dt.getMonth() + 1) + "月" + dt.getDate() + "日 · 周" + WEEKDAY[dt.getDay()];
+}
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function listItems(items) {
+  return items.map(t => "<li>" + esc(t) + "</li>").join("");
+}
+
+/* ============ RENDER ============ */
+const tabsEl = document.getElementById("weekTabs");
+const panelsEl = document.getElementById("weekPanels");
+
+function buildTabs() {
+  tabsEl.innerHTML = WEEKS.map(w => {
+    const total = w.days.length;
+    return `<button type="button" class="week-tab${w.id === state.activeWeek ? " active" : ""}" role="tab" id="tab-${w.id}" aria-controls="panel-${w.id}" aria-selected="${w.id === state.activeWeek}" tabindex="${w.id === state.activeWeek ? "0" : "-1"}" data-week="${w.id}" style="--tab:${w.color}">
+      <span class="code">${w.code}</span><span>${esc(w.theme)}</span><span class="tab-count" data-tab-count="${w.id}">0/${total}</span>
+    </button>`;
+  }).join("");
+}
+
+function buildWeekPanel(w) {
+  const days = w.days.map(d => {
+    const done = !!state.done[d.d];
+    const date = dateForDay(d.d);
+    return `<article class="day-card${done ? " done" : ""}" id="day-${d.d}" data-day-card="${d.d}" style="--wk:${w.color}">
+      <div class="day-head">
+        <div class="day-num"><small>DAY</small><b>${String(d.d).padStart(2,"0")}</b></div>
+        <div class="day-title-wrap">
+          <h4 class="day-title">${esc(d.title)}</h4>
+          <div class="day-sub"><span>${w.code} · ${esc(w.theme)}</span><span class="date-chip" data-date-day="${d.d}">${date}</span></div>
+        </div>
+        <label class="check-wrap">
+          <input type="checkbox" class="day-check" data-day="${d.d}" ${done ? "checked" : ""} aria-label="标记第 ${d.d} 天完成">
+          <span class="check-text">完成</span>
+        </label>
+      </div>
+      <div class="day-body">
+        <div class="core-block">
+          <div class="block-label">核心 · 约 60 分钟</div>
+          <ul class="core-list">${listItems(d.core)}</ul>
+        </div>
+        <div class="stretch">
+          <div class="block-label">＋60′ 加练 · 标准版</div>
+          <ul>${listItems(d.plus)}</ul>
+        </div>
+      </div>
+      <div class="deliver"><b>当日交付</b><span>${esc(d.out)}</span></div>
+    </article>`;
+  }).join("");
+  let brief = "";
+  if (w.id <= 7) {
+    brief = `<div class="week-brief">
+      <div class="brief-card question"><div class="lbl">本周核心问题</div><p>${esc(w.question)}</p></div>
+      <div class="brief-card"><div class="lbl">本周里程碑</div><p>${esc(w.milestone)}</p></div>
+      <div class="brief-card"><div class="lbl">过关标准 · 复盘关口</div><p>${esc(w.gate)}</p></div>
+    </div>`;
+  } else {
+    brief = `<div class="week-brief">
+      <div class="brief-card question"><div class="lbl">结业挑战</div><p>${esc(w.question)}</p></div>
+      <div class="brief-card"><div class="lbl">结业交付</div><p>${esc(w.milestone)}</p></div>
+      <div class="brief-card"><div class="lbl">验收标准</div><p>${esc(w.gate)}</p></div>
+    </div>`;
+  }
+  return `<section class="week-panel" id="panel-${w.id}" role="tabpanel" aria-labelledby="tab-${w.id}" data-week-panel="${w.id}" style="--wk:${w.color}" ${w.id === state.activeWeek ? "" : "hidden"}>
+    <div class="week-hero">
+      <div class="week-kicker">${w.code} · ${w.range} · ${w.days.length} 天</div>
+      <h3>${esc(w.theme)}<span class="tagline">${esc(w.tagline)}</span></h3>
+    </div>
+    ${brief}
+    <div class="why-line" style="font-size:13px;line-height:1.75;color:var(--ink-2);margin:-6px 0 18px;max-width:900px"><b style="color:var(--wk)">为什么是这一周：</b>${esc(w.why)}</div>
+    <div class="days">${days}</div>
+    <div class="week-notes">
+      <label for="notes-${w.id}">本周复盘 / 疑问 / 灵感<span>自动保存在本机浏览器，不随打卡清除</span></label>
+      <textarea id="notes-${w.id}" class="week-notes-input" data-week-notes="${w.id}" rows="2" placeholder="例：本周最大收获、卡住的点、下周要调整的一步……">${esc(state.notes[w.id] || "")}</textarea>
+    </div>
+  </section>`;
+}
+
+function buildPanels() {
+  panelsEl.innerHTML = WEEKS.map(buildWeekPanel).join("");
+}
+
+function buildGates() {
+  document.getElementById("gatesGrid").innerHTML = GATES.map(g => `
+    <article class="gate">
+      <div class="gd">${g.d}<small>${g.small}</small></div>
+      <h3>${esc(g.title)}</h3>
+      <p><b>${esc(g.f)}</b><br>${esc(g.c)}</p>
+    </article>`).join("");
+}
+
+/* ============ PROGRESS & TABS ============ */
+function updateProgress() {
+  let done = 0;
+  ALL_DAYS.forEach(d => { if (state.done[d.d]) done++; });
+  const pct = Math.round(done / TOTAL * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("doneCount").textContent = done;
+  document.getElementById("progressPct").textContent = pct + "%";
+  const progressWrap = document.querySelector(".top-progress");
+  progressWrap.setAttribute("role", "progressbar");
+  progressWrap.setAttribute("aria-valuenow", String(pct));
+  progressWrap.setAttribute("aria-valuemin", "0");
+  progressWrap.setAttribute("aria-valuemax", "100");
+  progressWrap.setAttribute("aria-label", "50天计划总进度：" + pct + "%");
+  WEEKS.forEach(w => {
+    const el = document.querySelector('[data-tab-count="' + w.id + '"]');
+    if (el) {
+      const n = w.days.filter(d => state.done[d.d]).length;
+      el.textContent = n + "/" + w.days.length;
+    }
+  });
+}
+
+function setActiveWeek(id, moveFocus) {
+  state.activeWeek = id;
+  saveState();
+  document.querySelectorAll(".week-tab").forEach(btn => {
+    const on = Number(btn.dataset.week) === id;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-selected", String(on));
+    btn.tabIndex = on ? 0 : -1;
+    if (on && moveFocus) btn.focus();
+  });
+  document.querySelectorAll(".week-panel").forEach(panel => {
+    panel.hidden = Number(panel.dataset.weekPanel) !== id;
+  });
+}
+
+tabsEl.addEventListener("click", e => {
+  const btn = e.target.closest(".week-tab");
+  if (!btn) return;
+  setActiveWeek(Number(btn.dataset.week), false);
+});
+tabsEl.addEventListener("keydown", e => {
+  const active = document.activeElement;
+  if (!active || !active.classList.contains("week-tab")) return;
+  if (!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+  e.preventDefault();
+  const ids = WEEKS.map(w => w.id);
+  let idx = ids.indexOf(Number(active.dataset.week));
+  if (e.key === "ArrowLeft") idx = (idx - 1 + ids.length) % ids.length;
+  if (e.key === "ArrowRight") idx = (idx + 1) % ids.length;
+  if (e.key === "Home") idx = 0;
+  if (e.key === "End") idx = ids.length - 1;
+  setActiveWeek(ids[idx], true);
+});
+
+/* ============ CHECKBOXES ============ */
+panelsEl.addEventListener("change", e => {
+  const cb = e.target.closest(".day-check");
+  if (!cb) return;
+  const d = Number(cb.dataset.day);
+  state.done[d] = cb.checked;
+  if (!cb.checked) delete state.done[d];
+  const card = cb.closest(".day-card");
+  if (card) card.classList.toggle("done", cb.checked);
+  saveState();
+  updateProgress();
+});
+
+/* ============ MODE ============ */
+const modeButtons = document.querySelectorAll(".seg-btn");
+const modeHint = document.getElementById("modeHint");
+function applyMode(mode, announce) {
+  state.mode = mode;
+  document.body.classList.toggle("lite-mode", mode === "lite");
+  modeButtons.forEach(b => {
+    const on = b.dataset.mode === mode;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+  modeHint.textContent = mode === "lite" ? "仅显示“核心60分钟”" : "显示“核心＋加练”";
+  saveState();
+}
+modeButtons.forEach(b => b.addEventListener("click", () => applyMode(b.dataset.mode, true)));
+
+/* ============ START DATE ============ */
+const startInput = document.getElementById("startDate");
+function refreshDates() {
+  document.querySelectorAll("[data-date-day]").forEach(el => {
+    el.textContent = dateForDay(Number(el.dataset.dateDay));
+  });
+}
+startInput.addEventListener("change", () => {
+  state.startDate = startInput.value || "";
+  saveState();
+  refreshDates();
+});
+
+/* ============ NOTES ============ */
+panelsEl.addEventListener("input", e => {
+  const ta = e.target.closest(".week-notes-input");
+  if (!ta) return;
+  state.notes[ta.dataset.weekNotes] = ta.value;
+  saveState();
+});
+
+/* ============ EXPORT / RESET / PRINT ============ */
+function exportMarkdown() {
+  let done = 0;
+  ALL_DAYS.forEach(d => { if (state.done[d.d]) done++; });
+  const lines = [
+    "# 50天AI跃迁计划 · 学习记录",
+    "",
+    "- 导出时间：" + new Date().toLocaleString("zh-CN"),
+    "- 开始日期：" + (state.startDate || "未设置"),
+    "- 完成进度：" + done + " / " + TOTAL + " 天（" + Math.round(done / TOTAL * 100) + "%）",
+    "- 学习模式：" + (state.mode === "lite" ? "60分钟轻量" : "90–120分钟标准"),
+    ""
+  ];
+  WEEKS.forEach(w => {
+    const wDone = w.days.filter(d => state.done[d.d]);
+    lines.push("## " + w.code + " " + w.theme + "（" + w.range + "）");
+    lines.push("");
+    lines.push("完成：" + wDone.length + "/" + w.days.length + (wDone.length ? "（" + wDone.map(d => "D" + d.d).join("、") + "）" : ""));
+    const note = (state.notes[w.id] || "").trim();
+    lines.push("复盘笔记：" + (note ? note.replace(/\n/g, "\n  ") : "（暂无）"));
+    lines.push("");
+    lines.push("| 天 | 主题 | 交付 | 完成 |");
+    lines.push("| --- | --- | --- | --- |");
+    w.days.forEach(d => {
+      lines.push("| D" + d.d + " | " + d.title + " | " + d.out + " | " + (state.done[d.d] ? "✓" : " ") + " |");
+    });
+    lines.push("");
+  });
+  const blob = new Blob([lines.join("\n")], {type: "text/markdown;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "50天AI跃迁计划-学习记录.md";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+document.getElementById("exportBtn").addEventListener("click", exportMarkdown);
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("确定要清除本机保存的所有打卡、复盘笔记和开始日期吗？此操作不可撤销。")) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  state = { done: {}, notes: {}, startDate: "", mode: "standard", activeWeek: 1 };
+  startInput.value = "";
+  applyMode("standard");
+  buildTabs();
+  buildPanels();
+  updateProgress();
+});
+
+/* ============ INIT ============ */
+buildTabs();
+buildPanels();
+buildGates();
+if (state.startDate) startInput.value = state.startDate;
+applyMode(state.mode === "lite" ? "lite" : "standard");
+setActiveWeek(Number(state.activeWeek) >= 1 && Number(state.activeWeek) <= 8 ? Number(state.activeWeek) : 1, false);
+refreshDates();
+updateProgress();
+</script>
+</body>
+</html>

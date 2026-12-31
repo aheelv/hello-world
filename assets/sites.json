@@ -1,7 +1,7 @@
 {
   "template": "Simple.css / MIT",
-  "updated": "2026-12-27",
-  "structure": "5 个主题域（clusters）→ 15 个主题分组（groups）→ 95 个页面（items）",
+  "updated": "2026-12-31",
+  "structure": "5 个主题域（clusters）→ 15 个主题分组（groups）→ 96 个页面（items）",
   "clusters": [
     {
       "id": "c-teaching",
@@ -29,7 +29,7 @@
       "no": "四",
       "name": "阅读与学习",
       "desc": "书库、读书笔记与学习路径：把书读成可执行的知识，把学习安排成可持续的计划。",
-      "pages": 22
+      "pages": 23
     },
     {
       "id": "c-reference",
@@ -126,7 +126,7 @@
       "cluster": "c-reading",
       "name": "学习路径",
       "desc": "AI 学习路书与路线图：从大模型基础到智能体应用开发的分层路径与 36 个月学习计划。",
-      "pages": 3
+      "pages": 4
     },
     {
       "id": "title-review",
@@ -1816,6 +1816,23 @@
         "归档"
       ],
       "badge": "归档",
+      "external": false,
+      "featured": false
+    },
+    {
+      "cluster": "c-reading",
+      "clusterName": "阅读与学习",
+      "group": "learning",
+      "groupName": "学习路径",
+      "name": "50 天 AI 跃迁计划 · 五版合集",
+      "desc": "50 天学习计划五版合集：系统版、职业风险版、网页设计方案、总览版与交互执行版。",
+      "url": "ai-50day/",
+      "rawUrl": "ai-50day/",
+      "tags": [
+        "5 个页面",
+        "合集"
+      ],
+      "badge": "合集",
       "external": false,
       "featured": false
     }

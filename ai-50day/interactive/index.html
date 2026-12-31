@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>50天 AI 跃迁计划 · AI × 系统工程 × 管理</title>
+  <meta name="description" content="写给 20 年 Java 架构师出身的高校教师：每天 1–2 小时、50 天系统补齐 AI 底层与前沿，把「AI + 系统工程 + 管理」做成可教学、可发表、可申报的研究主线。">
+  <meta name="theme-color" content="#0e1820">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1820'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23f2eadc'%3E50%3C/text%3E%3Ccircle cx='50' cy='16' r='5' fill='%23e26844'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ai50.theme");
+        if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="AI50 跃迁计划 · 回到顶部">
+        <span class="brand-mark" aria-hidden="true">50</span>
+        <span class="brand-text">AI 跃迁计划<small>AI × SE × MGMT</small></span>
+      </a>
+      <nav class="nav" aria-label="章节导航">
+        <a href="#diagnosis" data-nav="diagnosis">诊断</a>
+        <a href="#roadmap" data-nav="roadmap">路线图</a>
+        <a href="#method" data-nav="method">方法</a>
+        <a href="#outcomes" data-nav="outcomes">成果</a>
+        <a href="#research" data-nav="research">方向</a>
+        <a href="#resilience" data-nav="resilience">底气</a>
+        <a href="#toolkit" data-nav="toolkit">工具</a>
+      </nav>
+      <div class="header-tools">
+        <div class="header-progress" title="总进度" aria-label="学习总进度">
+          <svg class="ring" viewBox="0 0 36 36" aria-hidden="true">
+            <circle class="ring-track" cx="18" cy="18" r="14.5"></circle>
+            <circle class="ring-fill" id="headerProgressRing" cx="18" cy="18" r="14.5"></circle>
+          </svg>
+          <span id="headerProgressText">0/50</span>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色 / 深色主题" title="切换主题">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <button class="icon-btn" id="printTop" type="button" aria-label="打印计划" title="打印 / 存为 PDF">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9V3.5h11V9M6.5 17.5h11v3.2h-11zM4 9h16a1.5 1.5 0 0 1 1.5 1.5v6H18v-3.2H6v3.2H2.5v-6A1.5 1.5 0 0 1 4 9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="top">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>50-DAY SELF-DIRECTED RESEARCH SPRINT · 寒 / 暑假期</p>
+          <h1>把二十年的工程深度，<br>炼成 AI 时代的<span class="hl">学术底气</span>。</h1>
+          <p class="hero-lead">写给一位 20 年 Java 架构师出身的高校教师：每天 1–2 小时，用 50 天补齐 AI 底层与前沿，把「AI + 系统工程 + 管理」做成<strong>可教学、可发表、可申报</strong>的研究主线。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#today">查看今天的任务
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#roadmap">纵览 50 天路线</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>周期</dt>
+              <dd>50<small>天</small></dd>
+              <span>7 周主题 + 终章</span>
+            </div>
+            <div>
+              <dt>成果</dt>
+              <dd>7<small>件</small></dd>
+              <span>每周 1 件可展示作品</span>
+            </div>
+            <div>
+              <dt>投入</dt>
+              <dd>51–81<small>h</small></dd>
+              <span>60′ 保底 / 100′ 左右完整</span>
+            </div>
+            <div>
+              <dt>落点</dt>
+              <dd>3<small>条</small></dd>
+              <span>教学 · 论文与课题 · 职业</span>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-figure" aria-labelledby="vennCaption">
+          <div class="figure-frame">
+            <div class="fig-top">
+              <span>FIG. 01</span>
+              <span>研究定位 / RESEARCH POSITION</span>
+            </div>
+            <svg class="venn" viewBox="0 0 520 448" role="img" aria-labelledby="vennTitle vennDesc">
+              <title id="vennTitle">AI、系统工程与管理决策的三力交汇图</title>
+              <desc id="vennDesc">人工智能、系统工程、管理决策三个圆相交，中心是可信智能决策，也就是本计划的研究定位。</desc>
+              <g class="venn-ticks" aria-hidden="true">
+                <path d="M60 40h6M60 40v6M460 40h-6M460 40v6M60 408h6M60 408v-6M460 408h-6M460 408v-6"/>
+                <path d="M110 224h300" class="tick-line"/>
+                <path d="M260 70v320" class="tick-line"/>
+              </g>
+              <circle class="vc vc-ai" cx="260" cy="150" r="128"/>
+              <circle class="vc vc-se" cx="186" cy="280" r="128"/>
+              <circle class="vc vc-mg" cx="334" cy="280" r="128"/>
+              <g class="venn-label vc-ai-label">
+                <text class="v-zh" x="260" y="76">人工智能</text>
+                <text class="v-en" x="260" y="95">AI · LLM · AGENT</text>
+              </g>
+              <g class="venn-label vc-se-label">
+                <text class="v-zh" x="128" y="356">系统工程</text>
+                <text class="v-en" x="128" y="374">SE · MBSE · V&amp;V</text>
+              </g>
+              <g class="venn-label vc-mg-label">
+                <text class="v-zh" x="392" y="356">管理决策</text>
+                <text class="v-en" x="392" y="374">OR · ORG · GOV</text>
+              </g>
+              <g class="venn-core">
+                <circle cx="260" cy="246" r="49"/>
+                <text class="core-kicker" x="260" y="229">RESEARCH CORE</text>
+                <text class="core-title" x="260" y="248">可信智能决策</text>
+                <text class="core-sub" x="260" y="264">AI4SE × MGMT</text>
+              </g>
+            </svg>
+            <figcaption id="vennCaption">一个中心，三条主线：让人工智能、系统工程与管理决策在“可信”处交汇。</figcaption>
+          </div>
+          <div class="figure-stamp" aria-hidden="true">
+            <span>补短板</span><i></i><span>出成果</span><i></i><span>建底气</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ TODAY ============================ -->
+    <section class="today-section" id="today" aria-label="今日任务">
+      <div class="container">
+        <div class="today-card" id="todayCard">
+          <div class="today-date-col">
+            <span class="today-kicker">TODAY · 今天</span>
+            <div class="today-day" id="todayDayNum" aria-hidden="true">D01</div>
+            <div class="today-date-text" id="todayDateText">—</div>
+          </div>
+          <div class="today-main" id="todayMain" aria-live="polite">
+            <p class="today-week" id="todayWeek">第 1 周 · 地基重构</p>
+            <h2 class="today-title" id="todayTitle">定标：绘制地图，建立基线</h2>
+            <p class="today-goal" id="todayGoal">把“我想学 AI”拆成可检验的 50 天路线，并搭好学习与产出的最小环境。</p>
+            <p class="today-first" id="todayFirst"></p>
+          </div>
+          <div class="today-side">
+            <label class="date-field" for="startDate">
+              <span>启动日（可改为假期第一天）</span>
+              <input type="date" id="startDate" aria-describedby="todayHint">
+            </label>
+            <div class="today-side-actions">
+              <button class="btn btn-primary btn-sm" id="todayJump" type="button">定位到今天</button>
+              <button class="btn btn-outline btn-sm" id="todayDone" type="button" aria-pressed="false">标记完成</button>
+            </div>
+            <p class="today-range" id="todayRange"></p>
+          </div>
+        </div>
+        <p class="today-hint" id="todayHint">默认从今天起算第 1 天；若假期另有开始日，直接修改日期即可。完成进度按“第几天”保存，不受日期调整影响。</p>
+      </div>
+    </section>
+
+    <!-- ============================ 01 DIAGNOSIS ============================ -->
+    <section class="section" id="diagnosis">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>01</span> 诊断 <em>DIAGNOSIS</em></p>
+          <h2>先看清棋盘，<br>再落下第一子。</h2>
+          <p class="lead">你的起点并不低：缺的不是又一张 IT 证书，而是把工程经验转译成 AI 学术话语的桥梁。先诚实盘点资产与短板，再决定 50 天把力气花在哪里。</p>
+        </header>
+
+        <div class="diag-grid">
+          <article class="card asset-card reveal">
+            <div class="card-topline">
+              <span class="card-tag">资产 / ASSETS</span>
+              <span class="card-index">A</span>
+            </div>
+            <h3>你已经握在手里的三张牌</h3>
+            <ul class="asset-list">
+              <li>
+                <span class="asset-num">01</span>
+                <div>
+                  <h4>系统工程直觉</h4>
+                  <p>20 年全栈与架构训练，让你天然理解边界、接口、权衡、失效模式与交付闭环——这正是 AI 系统最缺的“工程判断力”。</p>
+                </div>
+              </li>
+              <li>
+                <span class="asset-num">02</span>
+                <div>
+                  <h4>运筹与管理场景</h4>
+                  <p>正在教《运筹学》与《AI 技术应用》，手里同时有“决策优化”的方法和“课堂实验场”，这是纯技术背景教师不具备的。</p>
+                </div>
+              </li>
+              <li>
+                <span class="asset-num">03</span>
+                <div>
+                  <h4>转译与教学能力</h4>
+                  <p>能把复杂技术讲给管理类学生听。AI 时代最稀缺的不是又一个会调 API 的人，而是能把技术、管理与责任连起来的“接口型”教师。</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card gap-card reveal">
+            <div class="card-topline">
+              <span class="card-tag">短板 / GAPS</span>
+              <span class="card-index">B</span>
+            </div>
+            <h3>必须直面的四个缺口</h3>
+            <ul class="gap-list">
+              <li>
+                <span class="gap-mark" aria-hidden="true"></span>
+                <div>
+                  <h4>底层不牢</h4>
+                  <p>数学、概率优化、深度学习多为“二手知识”，经不起学生追问一句“为什么”。</p>
+                </div>
+              </li>
+              <li>
+                <span class="gap-mark" aria-hidden="true"></span>
+                <div>
+                  <h4>前沿缺环</h4>
+                  <p>LLM 训练 / 对齐 / 推理、Agent 工程、评测与安全缺少系统动手，容易停留在“会用”。</p>
+                </div>
+              </li>
+              <li>
+                <span class="gap-mark" aria-hidden="true"></span>
+                <div>
+                  <h4>学术转化弱</h4>
+                  <p>缺顶刊式问题意识、文献对话、申报书写作与成果打包的完整训练，工程能力还没变成学术资本。</p>
+                </div>
+              </li>
+              <li>
+                <span class="gap-mark" aria-hidden="true"></span>
+                <div>
+                  <h4>标签不清</h4>
+                  <p>方向散，尚未形成一句能被同行记住的研究身份——这会让论文、课题与合作都失焦。</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="strategy-strip reveal">
+          <div class="strategy-intro">
+            <span class="card-tag">破局策略 / STRATEGY</span>
+            <p>用 20 年工程深度做支点，用 50 天补上 AI 与学术转化的杠杆。</p>
+          </div>
+          <div class="strategy-items">
+            <div class="strategy-item">
+              <span class="strategy-num">01</span>
+              <h4>以工程带理论</h4>
+              <p>每个概念都落到一段能跑的代码或一次实验，不做纯读书式学习。</p>
+            </div>
+            <div class="strategy-item">
+              <span class="strategy-num">02</span>
+              <h4>以教学带研究</h4>
+              <p>每份产出先过“能否进课堂”这一关，再问“能否进论文与课题”。</p>
+            </div>
+            <div class="strategy-item">
+              <span class="strategy-num">03</span>
+              <h4>一个中心打穿</h4>
+              <p>不学 AI 全家桶，所有内容服务于“可信 AI 驱动的系统工程与管理决策”。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 能力画像图 -->
+        <div class="card chart-card reveal" id="capability">
+          <div class="chart-head">
+            <div>
+              <span class="card-tag">能力画像 / CAPABILITY PROFILE</span>
+              <h3>从「工程强、AI 偏科」到「交叉型学者」</h3>
+              <p class="chart-sub">0–10 自评。浅色点是示例起点，深色点是 50 天目标；目标值用于校准方向，不是承诺。请在第 1 天换成你的真实自评，并在第 25、49 天重测。</p>
+            </div>
+            <div class="chart-controls">
+              <div class="chart-legend" aria-label="图例">
+                <span><i class="lg-dot lg-start"></i>Day 1 起点（示例）</span>
+                <span><i class="lg-dot lg-target"></i>Day 50 目标</span>
+              </div>
+              <button class="text-btn" id="capTableToggle" type="button" aria-expanded="false" aria-controls="capTableWrap">查看数据表</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="capChartWrap">
+            <div id="capChart" class="cap-chart" role="img" aria-label="七项能力从起点到 50 天目标的哑铃图"></div>
+            <div class="chart-tooltip" id="capTooltip" role="status" aria-hidden="true"></div>
+          </div>
+          <div class="table-wrap" id="capTableWrap" hidden>
+            <table class="data-table cap-table">
+              <caption class="sr-only">能力画像数据表：Day 1 起点、Day 50 目标与验收证据</caption>
+              <thead>
+                <tr><th scope="col">能力维度</th><th scope="col">起点</th><th scope="col">目标</th><th scope="col">提升</th><th scope="col">第 50 天拿得出手的证据</th></tr>
+              </thead>
+              <tbody id="capTableBody"></tbody>
+            </table>
+          </div>
+          <div class="chart-foot">
+            <p><strong>三个真正的杠杆：</strong>LLM 应用架构（工程优势可迁移）× AI × 系统工程（蓝海交叉，竞争少）× 学术转化（必须补的最后一公里）。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 02 ROADMAP ============================ -->
+    <section class="section section-alt" id="roadmap">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>02</span> 路线图 <em>ROADMAP</em></p>
+          <h2>50 天，一条从地基<br>到成果的爬坡线。</h2>
+          <p class="lead">前两周修内功，中间两周造系统，最后三周做研究、出成果。第 7、14、21、28、35、42、49 天是复盘与交付节点；第 50 天用一场真实路演收束。点击格子或周标签查看每天的具体任务。</p>
+        </header>
+
+        <div class="roadmap-top reveal">
+          <div class="roadmap-controls">
+            <div class="budget-control">
+              <span class="control-label">每日时间预算</span>
+              <div class="segmented" id="budgetToggle" role="group" aria-label="每日时间预算模式">
+                <button type="button" data-budget="lean" aria-pressed="false">60′ 保底</button>
+                <button type="button" data-budget="full" class="active" aria-pressed="true">90–120′ 完整</button>
+              </div>
+            </div>
+            <p class="budget-note" id="budgetNote">完整模式：保底任务 + 进阶加餐全部显示。只有 1 小时的日子，切到“60′ 保底”即可。</p>
+            <div class="tile-legend" aria-label="进度图例">
+              <span><i class="tl tl-today"></i>今天</span>
+              <span><i class="tl tl-done"></i>已完成</span>
+              <span><i class="tl tl-review"></i>复盘 / 交付</span>
+            </div>
+          </div>
+          <div class="day-grid" id="dayGrid" aria-label="50 天进度总览"></div>
+        </div>
+
+        <div class="week-tabs" id="weekTabs" role="tablist" aria-label="每周主题"></div>
+        <div class="week-panels" id="weekPanels"></div>
+      </div>
+    </section>
+
+    <!-- ============================ 03 METHOD ============================ -->
+    <section class="section" id="method">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>03</span> 方法 <em>METHOD</em></p>
+          <h2>每天 60 分钟保底，<br>每周一次闭环。</h2>
+          <p class="lead">计划能否执行，取决于最忙的一天能不能完成，而不是状态最好的一天能做多少。所有任务都分「保底」与「加餐」，断档有预案，复盘有固定动作。</p>
+        </header>
+
+        <div class="method-grid">
+          <article class="card rhythm-card reveal">
+            <div class="card-topline">
+              <span class="card-tag">每日节奏 / DAILY RHYTHM</span>
+              <span class="card-time">60′ 保底 · 90–120′ 完整</span>
+            </div>
+            <h3>四段式：从“看过”到“留下证据”</h3>
+            <div class="rhythm-steps">
+              <div class="rhythm-step step-1">
+                <div class="rhythm-step-top"><span class="step-no">01</span><span class="step-time">5–10′</span></div>
+                <h4>回忆提取</h4>
+                <p>合上笔记，写下昨天 3 个要点与 1 个疑问。先激活，再输入。</p>
+              </div>
+              <div class="rhythm-step step-2">
+                <div class="rhythm-step-top"><span class="step-no">02</span><span class="step-time">20–30′</span></div>
+                <h4>单点输入</h4>
+                <p>只开 1–2 个信源，带着问题读 / 看；记关键词与问题，不抄书。</p>
+              </div>
+              <div class="rhythm-step step-3">
+                <div class="rhythm-step-top"><span class="step-no">03</span><span class="step-time">25–50′</span></div>
+                <h4>动手产出</h4>
+                <p>写代码、跑实验、画图或写段落。以“可展示物”为终点，不以“看完了”为终点。</p>
+              </div>
+              <div class="rhythm-step step-4">
+                <div class="rhythm-step-top"><span class="step-no">04</span><span class="step-time">10–15′</span></div>
+                <h4>收束日志</h4>
+                <p>写 3-2-1 日志：3 条收获 / 2 个疑问 / 1 个明日第一步；commit 并更新进度。</p>
+              </div>
+            </div>
+            <p class="micro-rule"><strong>20 分钟卡点规则：</strong>卡住超过 20 分钟，先让 AI 给提示（不要直接要答案），再查官方文档，仍不通就记入问题清单，带着问题睡觉比原地消耗更高效。</p>
+          </article>
+
+          <div class="method-side">
+            <article class="card review-card reveal">
+              <div class="card-topline">
+                <span class="card-tag">每周复盘 / WEEKLY REVIEW</span>
+                <span class="card-time">第 7 天 · 45′</span>
+              </div>
+              <h3>五个问题，完成一次闭环</h3>
+              <ol class="review-questions">
+                <li><span>01</span><p><strong>交付验收：</strong>本周作品达到“敢拿给别人看”的最低标准了吗？缺什么？</p></li>
+                <li><span>02</span><p><strong>证据盘点：</strong>新增了哪些代码、图表、文字或反馈？</p></li>
+                <li><span>03</span><p><strong>认知更新：</strong>哪一条原有理解被推翻或修正了？</p></li>
+                <li><span>04</span><p><strong>精力审计：</strong>哪天最容易断档？下周六的同一时段能否提前锁定？</p></li>
+                <li><span>05</span><p><strong>下周取舍：</strong>保留哪 1 件、删掉哪 1 件、提前哪 1 件？</p></li>
+              </ol>
+              <p class="review-output"><span>复盘输出</span>≤300 字周复盘日志 + 下周日历锁定 7 个固定时段（建议早 7:00–8:00 或晚 21:00–22:00）。</p>
+            </article>
+
+            <article class="card rules-card reveal">
+              <div class="card-topline">
+                <span class="card-tag">防断档规则 / ANTI-BREAK</span>
+              </div>
+              <h3>断了怎么办？</h3>
+              <ul class="rule-list">
+                <li><span class="rule-tag">最小可行日 · 20′</span><p>5′ 回忆 + 10′ 读 / 看核心材料 + 5′ 写 3 行日志。只求不断链，不求学完。</p></li>
+                <li><span class="rule-tag">缺 1 天</span><p>不补双倍。次日只用“加餐”时段补最关键的一个任务，其余果断跳过。</p></li>
+                <li><span class="rule-tag">连续缺 3 天</span><p>暂停新内容，先做 30 分钟复盘并重排日历：砍掉加餐，保住 7 件作品。</p></li>
+                <li><span class="rule-tag">状态很差</span><p>把“学新”换成“整理 / 复述 / 提问”。输出优先于输入，节奏比强度重要。</p></li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="card methods-card reveal">
+            <div class="card-topline">
+              <span class="card-tag">学习法 / HOW TO LEARN</span>
+            </div>
+            <h3>六条学习法，和三条学术红线</h3>
+            <ul class="method-list">
+              <li><b>以教促学：</b>每周产出都问一句“能否讲给管理学院学生听？”讲不清楚，就是没学会。</li>
+              <li><b>最小可复现：</b>代码、实验必须能按 README 跑通；记录随机种子、数据版本与失败案例。</li>
+              <li><b>一手信源优先：</b>论文、官方文档、模型卡优先于二手短视频；AI 用来解释、出题、挑刺，不用来代替理解。</li>
+              <li><b>问题清单：</b>把卡点写下来，每周集中解决一次；不要在每个小问题上无限搜索。</li>
+              <li><b>公开承诺：</b>每周一篇札记或一次 10 分钟汇报，用温和的外部压力对抗拖延。</li>
+              <li><b>精力优先：</b>固定时段、关闭通知、一次只开一个窗口。50 天拼的是可持续，不是某一天的 6 小时。</li>
+            </ul>
+            <div class="redlines">
+              <p><span>学术红线</span>① 不编造文献、数据、结果与引用；AI 给出的每条引用必须回到原文核验。</p>
+              <p><span>学术红线</span>② 不让 AI 代替核心论证与写作，只用于解释、提问、代码辅助、语言润色与红队审稿。</p>
+              <p><span>学术红线</span>③ 按学校、期刊与基金要求声明 AI 使用；涉及个人数据与企业数据时先脱敏、先审查。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="review-nodes card reveal">
+          <div class="review-nodes-head">
+            <div>
+              <span class="card-tag">复盘节点 / CHECKPOINTS</span>
+              <h3>九次校准，不让偏差滚雪球</h3>
+            </div>
+            <p>复盘不是“再学一遍”，而是对着证据做三个决定：<strong>保留什么、砍掉什么、下周先做什么</strong>。</p>
+          </div>
+          <ol class="node-list">
+            <li><span class="node-day">D07</span><b>W1 复盘</b><p>知识地图 + 节奏校准</p></li>
+            <li><span class="node-day">D14</span><b>W2 交付</b><p>基准报告评审</p></li>
+            <li><span class="node-day">D21</span><b>W3 交付</b><p>教学讲义试讲</p></li>
+            <li class="node-mid"><span class="node-day">D25</span><b>期中校准</b><p>进度 / 精力 / 取舍</p></li>
+            <li><span class="node-day">D28</span><b>W4 交付</b><p>原型 Demo + 评测</p></li>
+            <li><span class="node-day">D35</span><b>W5 评审</b><p>选题卡 + 文献矩阵</p></li>
+            <li><span class="node-day">D42</span><b>W6 评审</b><p>论文提案 + 申报书</p></li>
+            <li><span class="node-day">D49</span><b>W7 总复盘</b><p>作品集 + 90 天计划</p></li>
+            <li class="node-final"><span class="node-day">D50</span><b>终期路演</b><p>对外答辩 + 公开承诺</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 04 OUTCOMES ============================ -->
+    <section class="section section-alt" id="outcomes">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>04</span> 成果 <em>OUTPUTS</em></p>
+          <h2>一鱼三吃：七件作品，<br>同时喂给教学、科研与职业。</h2>
+          <p class="lead">每件作品都不是交完就扔的作业：它既是课堂里的一个模块，也是论文 / 课题里的一块砖，还是简历与职称材料里的一条证据。50 天结束时，把七件作品整理成一本作品集、一个研究故事。</p>
+        </header>
+
+        <div class="table-wrap outcomes-wrap reveal">
+          <table class="data-table outcomes-table">
+            <caption class="sr-only">七件阶段作品与教学、科研、职业发展的对应关系</caption>
+            <thead>
+              <tr>
+                <th scope="col">周 / 作品</th>
+                <th scope="col">教学用途</th>
+                <th scope="col">科研用途</th>
+                <th scope="col">职业资产</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="w-pill">W1</span><b>AI 知识地图 + 基线自评</b><small>第 7 天交付</small></th>
+                <td data-label="教学用途">《AI 技术应用》第一课“课程地图与 AI 能力自评”。</td>
+                <td data-label="科研用途">明确研究坐标；为 30 篇文献建立分类框架。</td>
+                <td data-label="职业资产">个人主页“研究兴趣”与学习叙事的素材。</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="w-pill">W2</span><b>管理数据预测基准报告</b><small>第 14 天交付</small></th>
+                <td data-label="教学用途">监督学习实验案例 + 评估指标 / 误差分析课件。</td>
+                <td data-label="科研用途">实证与实验的方法模板、基线结果与可复现代码。</td>
+                <td data-label="职业资产">一份能展示科研规范与工程能力的代码仓。</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="w-pill">W3</span><b>《LLM 是怎么工作的》讲义 + demo</b><small>第 21 天交付</small></th>
+                <td data-label="教学用途">直接替换“大模型原理”2 学时；学生可复现的 Attention / mini-GPT 演示。</td>
+                <td data-label="科研用途">学术表达训练；申报书“研究基础”与科普影响力素材。</td>
+                <td data-label="职业资产">教学比赛、教改项目、课程建设与科普作品。</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="w-pill">W4</span><b>管理研究助理 v1（RAG + Agent + 评测）</b><small>第 28 天交付</small></th>
+                <td data-label="教学用途">RAG 与 Agent 实验课：教师演示 + 学生任务单 + 验收标准。</td>
+                <td data-label="科研用途">AI4SE 实验平台、需求 / 架构 / 测试实验的载体与评测基线。</td>
+                <td data-label="职业资产">开源作品、技术博客、校企合作与项目承接的接口。</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="w-pill">W5</span><b>研究选题卡 + 20 篇文献矩阵</b><small>第 35 天交付</small></th>
+                <td data-label="教学用途">毕业设计、大学生创新项目与学科竞赛的选题库。</td>
+                <td data-label="科研用途">论文与课题共享的“问题定义”底稿，避免换题重来。</td>
+                <td data-label="职业资产">与同行、评审沟通的 1 页“研究名片”。</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="w-pill">W6</span><b>工作论文提案 + 课题申报书骨架</b><small>第 42 天交付</small></th>
+                <td data-label="教学用途">研究方法论素材；财经 AI 案例与课程思政案例。</td>
+                <td data-label="科研用途">直接进入论文写作与申报书填报，不再是空白文档。</td>
+                <td data-label="职业资产">职称材料中“在研论文 / 在研课题”的起点。</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="w-pill">W7</span><b>论文初稿 v0.5 + 教学重构包 + 90 天计划</b><small>第 49 天交付</small></th>
+                <td data-label="教学用途">4 模块 × 2 学时课程包、rubric、课程思政案例、跨课程实验。</td>
+                <td data-label="科研用途">教学学术论文 / 教改项目素材；形成可持续的科研工作流。</td>
+                <td data-label="职业资产">“教学—科研—服务”证据链、Research Statement、作品集与公开影响力。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="output-flow reveal">
+          <div class="flow-step"><span>7 件作品</span><small>每周一个可展示交付物</small></div>
+          <i aria-hidden="true">→</i>
+          <div class="flow-step"><span>1 本作品集</span><small>第 50 天整理索引与叙事</small></div>
+          <i aria-hidden="true">→</i>
+          <div class="flow-step"><span>1 条研究主线</span><small>AI4SE × 管理决策</small></div>
+          <i aria-hidden="true">→</i>
+          <div class="flow-step flow-end"><span>3 类职业证据</span><small>课堂 · 论文 / 课题 · 影响力</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 05 RESEARCH ============================ -->
+    <section class="section" id="research">
+      <div class="container">
+        <header class="section-head research-head reveal">
+          <p class="kicker"><span>05</span> 方向 <em>RESEARCH AGENDA</em></p>
+          <h2>一个中心，三条主线：<br>把「AI + 系统工程 + 管理」做成标签。</h2>
+          <p class="lead">不要做“什么都沾一点”的 AI 教师。把 20 年架构经验、运筹学训练与管理场景放进同一个问题域：AI 如何成为复杂系统全生命周期中的可信协作者，并改善管理决策。</p>
+        </header>
+
+        <div class="core-question reveal">
+          <div class="core-q-label"><span>中心问题</span><em>CORE QUESTION</em></div>
+          <p class="core-q-text">如何设计、评估并治理嵌入复杂系统全生命周期的 AI 协作者，使<strong>系统工程过程更可靠</strong>、<strong>管理决策更优</strong>、<strong>组织采用更负责任</strong>？</p>
+          <div class="core-q-chips">
+            <span><i class="chip-dot dot-blue"></i>可信：可追溯、可验证、可校准</span>
+            <span><i class="chip-dot dot-orange"></i>决策：从预测准确到决策价值</span>
+            <span><i class="chip-dot dot-aqua"></i>组织：人机分工、治理与问责</span>
+          </div>
+        </div>
+
+        <div class="track-grid">
+          <article class="track-card track-a reveal">
+            <div class="track-head">
+              <span class="track-tag"><i class="track-dot dot-blue"></i>主攻 · 60% 精力</span>
+              <span class="track-en">TRACK A</span>
+            </div>
+            <h3>可信 AI4SE</h3>
+            <p class="track-sub">AI 赋能系统工程：需求 → 架构 → 验证的智能闭环</p>
+            <p class="track-q">LLM 与 Agent 能否在需求、架构、V&amp;V 中可靠协作？如何验证、追溯与问责？</p>
+            <div class="track-block">
+              <h4>论文选题示例</h4>
+              <ol>
+                <li>《面向复杂系统需求工程的大模型可信增强：歧义识别、冲突检测与可测试化》</li>
+                <li>《LLM 驱动的 MBSE 模型生成与一致性验证闭环》</li>
+                <li>《人机协同的 V&amp;V 测试生成：何时信任、何时复核？》</li>
+              </ol>
+            </div>
+            <dl class="track-meta">
+              <div><dt>方法</dt><dd>设计科学（DSR）+ 基准构建 + 人机对照实验 + 规则 / 约束检查</dd></div>
+              <div><dt>数据 / 实验</dt><dd>100–200 条课程 / 开源项目需求金标准；复用 W4 原型与 D30–D32 实验</dd></div>
+              <div><dt>目标阵地</dt><dd>《系统工程理论与实践》《中国管理科学》《管理科学学报》；Systems Engineering、IEEE TSMC、RE / CAiSE 等（按成果匹配）</dd></div>
+              <div><dt>基金方向</dt><dd>教育部人文社科、省社科 / 省软科学、国家自然科学基金（管理科学部，按当年资格与限项）</dd></div>
+            </dl>
+            <p class="track-fit"><b>为什么是你：</b>架构师懂“需求—架构—验证”的真实痛点，AI 教师懂 LLM 的能力边界，两者交集正是可信 AI4SE 的空白。</p>
+          </article>
+
+          <article class="track-card track-b reveal">
+            <div class="track-head">
+              <span class="track-tag"><i class="track-dot dot-orange"></i>方法支撑 · 25% 精力</span>
+              <span class="track-en">TRACK B</span>
+            </div>
+            <h3>学习型优化与智能决策</h3>
+            <p class="track-sub">AI 赋能运筹与管理科学：让预测服务于决策</p>
+            <p class="track-q">当预测模型嵌入排班、库存、信贷、供应链决策时，如何以决策价值而非预测精度为目标？</p>
+            <div class="track-block">
+              <h4>论文选题示例</h4>
+              <ol>
+                <li>《决策聚焦的学习型优化在信贷审批 / 排班中的应用：预测精度与决策成本的权衡》</li>
+                <li>《LLM Agent 驱动的供应链风险仿真与韧性策略》</li>
+                <li>《数字孪生环境下的库存 / 资源配置：仿真优化与强化学习对比》</li>
+              </ol>
+            </div>
+            <dl class="track-meta">
+              <div><dt>方法</dt><dd>OR-Tools / 优化建模 + 仿真 + 决策聚焦评估 + 因果识别（视问题）</dd></div>
+              <div><dt>数据 / 实验</dt><dd>公开财经 / 信贷 / 需求数据；模拟仿真；复用 D33、D37、D40 实验</dd></div>
+              <div><dt>目标阵地</dt><dd>EJOR、Computers &amp; Industrial Engineering、Decision Support Systems；《运筹与管理》《中国管理科学》</dd></div>
+              <div><dt>基金方向</dt><dd>省社科 / 省自科、教育部人文社科、校级重点培育项目</dd></div>
+            </dl>
+            <p class="track-fit"><b>为什么是你：</b>运筹学教学积累 + 工程实现能力，最容易做出“可复现实验 + 清晰管理洞见”的论文，也是 Track A 的方法工具箱。</p>
+          </article>
+
+          <article class="track-card track-c reveal">
+            <div class="track-head">
+              <span class="track-tag"><i class="track-dot dot-aqua"></i>情境与治理 · 15% 精力</span>
+              <span class="track-en">TRACK C</span>
+            </div>
+            <h3>人机协同与 AI 治理</h3>
+            <p class="track-sub">AI 赋能管理与财经：信任、责任与组织变革</p>
+            <p class="track-q">管理者与客户如何信任、校准并问责 AI 建议？金融机构与组织如何治理算法风险？</p>
+            <div class="track-block">
+              <h4>论文选题示例</h4>
+              <ol>
+                <li>《AI 建议的解释方式与来源线索对管理者采纳与决策质量的影响：2×2 实验》</li>
+                <li>《生成式 AI 采用对财经类企业决策效率与风险的影响：准自然实验》</li>
+                <li>《智能信贷 / 投顾中的算法公平、可解释与人工复核：治理框架与案例》</li>
+              </ol>
+            </div>
+            <dl class="track-meta">
+              <div><dt>方法</dt><dd>行为实验 / 问卷、DID / IV、多案例研究、治理框架设计</dd></div>
+              <div><dt>数据 / 实验</dt><dd>校内学生 / 管理者样本；财经企业访谈；公开面板数据；复用 D38–D40</dd></div>
+              <div><dt>目标阵地</dt><dd>《管理世界》《南开管理评论》《管理科学》《研究与发展管理》；Information &amp; Management、TFSC；教改论文</dd></div>
+              <div><dt>基金方向</dt><dd>省社科、教育部人文社科、教改项目；与财经院系联合申报</dd></div>
+            </dl>
+            <p class="track-fit"><b>为什么是你：</b>财经民办高校场景 + 管理学院跨专业合作资源 + 课程思政需求，适合做“有中国与财经情境”的研究。</p>
+          </article>
+        </div>
+
+        <div class="track-strategy reveal">
+          <span class="ts-label">精力分配建议</span>
+          <p><strong>60 / 25 / 15，不是三道平行线。</strong>Track A 是主攻，Track B 为它提供方法与实验工具，Track C 为它提供管理情境、治理视角与教学案例。先在一个方向做出 2 篇代表作，再扩展；三个方向同时开五个坑，是假期计划最常见的失败方式。</p>
+        </div>
+
+        <div class="ladder reveal">
+          <div class="ladder-head">
+            <span class="card-tag">三年阶梯 / FROM SPRINT TO PROFESSORSHIP</span>
+            <h3>50 天是种子，不是终点</h3>
+            <p>把 50 天产出嵌入 3 年节奏：先有作品，再有项目与论文，最后形成方向与影响力。以下为规划建议，具体以所在学校职称文件与当年申报通知为准。</p>
+          </div>
+          <div class="ladder-grid">
+            <article class="ladder-step">
+              <div class="ladder-time"><span>0–6 个月</span><b>播种</b></div>
+              <h4>把 3 个硬节点打出去</h4>
+              <ul>
+                <li>申报 1 项校级 / 省部级 / 教育厅课题（按本单位通知）。</li>
+                <li>工作论文按审稿人红队意见修改后投出或上预印本。</li>
+                <li>教学重构包在 1 门课落地，收集前测 / 后测与反馈数据。</li>
+                <li>带 1 项学生大创 / 竞赛，把 D28 原型变成学生项目底座。</li>
+              </ul>
+            </article>
+            <article class="ladder-step">
+              <div class="ladder-time"><span>6–18 个月</span><b>扎根</b></div>
+              <h4>形成代表作与轻量实验室</h4>
+              <ul>
+                <li>主攻方向产出 2–3 篇论文，争取 1 篇核心 / CSSCI / SSCI 录用或发表。</li>
+                <li>拿到 1 项省部级 / 厅局级课题，完成从“申请”到“结题”的闭环。</li>
+                <li>建成轻量“AI4SE 管理实验室”：数据集 + 原型 + 2–3 名学生助研。</li>
+                <li>参加 1–2 个学术会议或专委会活动，开始跨校合作与审稿。</li>
+              </ul>
+            </article>
+            <article class="ladder-step">
+              <div class="ladder-time"><span>18–36 个月</span><b>成势</b></div>
+              <h4>成为方向带头人</h4>
+              <ul>
+                <li>形成 3–5 篇“AI4SE × 管理决策”代表作集群，而非零散论文。</li>
+                <li>冲击国家级课题（青年 / 地区 / 面上，视年龄、单位资格与限项）。</li>
+                <li>争取教学成果奖 / 一流课程 / 规划教材；把课程包变成学院方案。</li>
+                <li>对照学校职称文件逐项补齐硬条件，带着证据进入教授评审。</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 06 RESILIENCE ============================ -->
+    <section class="section section-dark" id="resilience">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>06</span> 底气 <em>RESILIENCE</em></p>
+          <h2>AI 不会淘汰会思考的工程师，<br>但会淘汰只做搬运的人。</h2>
+          <p class="lead">真正的职业风险，不是“AI 会写代码”，而是你的能力结构只剩“会写代码”或“只会念旧 PPT”。50 天计划在三个维度上给你可验证的底气。</p>
+        </header>
+
+        <div class="moat-grid">
+          <article class="moat-card reveal">
+            <div class="moat-top"><span class="moat-num">01</span><span class="moat-en">JUDGEMENT</span></div>
+            <h3>判断力护城河</h3>
+            <p>问题定义、系统权衡、验证与问责，是 AI 最难替代的部分。你 20 年的架构决策经验——哪些需求会坏事、哪个接口会拖垮系统——正是训练研究判断力的素材。</p>
+            <span class="moat-evidence">证据：研究选题卡 · 工作论文提案 · 效度威胁清单</span>
+          </article>
+          <article class="moat-card reveal">
+            <div class="moat-top"><span class="moat-num">02</span><span class="moat-en">INTEGRATION</span></div>
+            <h3>整合力护城河</h3>
+            <p>能把 LLM、运筹求解器、数据、评测与组织流程接成一个可评估的系统，而不是停留在聊天窗口。这是“AI 应用架构师”型教师的稀缺性。</p>
+            <span class="moat-evidence">证据：管理研究助理 v1 · 评测报告 · 开源仓库</span>
+          </article>
+          <article class="moat-card reveal">
+            <div class="moat-top"><span class="moat-num">03</span><span class="moat-en">TRANSLATION</span></div>
+            <h3>转译力护城河</h3>
+            <p>能向管理者、学生与评审讲清 AI 能做什么、不能做什么、如何负责。AI 时代最缺的不是更多术语，而是能跨越技术、管理与伦理的“接口型”人才。</p>
+            <span class="moat-evidence">证据：教学重构包 · 公开札记 · 50 天成果路演</span>
+          </article>
+        </div>
+
+        <div class="risk-block reveal">
+          <div class="risk-head">
+            <span class="card-tag">风险情景 / RISK PLAYBOOK</span>
+            <h3>把焦虑翻译成动作，再把动作翻译成证据</h3>
+          </div>
+          <div class="table-wrap risk-wrap">
+            <table class="data-table risk-table">
+              <caption class="sr-only">五类 AI 时代职业风险及对应的反制动作与 50 天证据</caption>
+              <thead>
+                <tr>
+                  <th scope="col">风险情景</th>
+                  <th scope="col">为什么会发生</th>
+                  <th scope="col">你的反制动作</th>
+                  <th scope="col">50 天后的证据</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">AI 让编程与基础课贬值，技术课被边缘化</th>
+                  <td data-label="为什么会发生">基础编码被自动化，单纯教语法 / API 不再稀缺。</td>
+                  <td data-label="你的反制动作">把课程升级为“原理 + 系统 + 治理”的模块化课程，成为院内 AI 课程设计者。</td>
+                  <td data-label="50 天后的证据">4 模块教学包 + 2 学时教案 + 学生可复现 demo。</td>
+                </tr>
+                <tr>
+                  <th scope="row">年轻博士更懂 AI，科研产出跟不上</th>
+                  <td data-label="为什么会发生">AI 工具拉平了文献与写作门槛，差距转到问题意识与持续执行。</td>
+                  <td data-label="你的反制动作">不打全面战，以“系统工程 + 运筹 + 架构”做差异化选题，用 90 天硬节点保持产出。</td>
+                  <td data-label="50 天后的证据">工作论文提案 + 申报书骨架 + 30 篇文献矩阵 + 90 天计划。</td>
+                </tr>
+                <tr>
+                  <th scope="row">Java 技术栈老化，工程经验贬值</th>
+                  <td data-label="为什么会发生">技术迭代快，单点技能半衰期短，年龄标签带来偏见。</td>
+                  <td data-label="你的反制动作">把工程能力迁移到 LLM 应用架构（RAG / Agent / 评测 / 服务化），保持 Python 原型 + Java 服务化双栈。</td>
+                  <td data-label="50 天后的证据">RAG + Agent 原型（含 Java 服务化路径）+ 评测报告 + 技术博客。</td>
+                </tr>
+                <tr>
+                  <th scope="row">民办高校岗位与生源波动，职业安全感下降</th>
+                  <td data-label="为什么会发生">高教分层与人口结构变化带来不确定性，单位更看重“能带来什么”。</td>
+                  <td data-label="你的反制动作">让自己与学院关键目标绑定：课程创新、课题经费、学生成果、校企合作；同时保持可迁移的作品集。</td>
+                  <td data-label="50 天后的证据">作品集索引 + 课程改革方案 + 2 个跨专业合作选题 + 公开成果帖。</td>
+                </tr>
+                <tr>
+                  <th scope="row">AI 使用带来学术诚信与合规风险</th>
+                  <td data-label="为什么会发生">编造文献、数据隐私、算法歧视与单位 AI 规范不清晰。</td>
+                  <td data-label="你的反制动作">建立个人 AI 使用红线与声明模板，研究设计内置治理、伦理审查与人工复核。</td>
+                  <td data-label="50 天后的证据">AI 使用声明模板 + 红队清单 + 治理设计清单 + 可复现实验仓库。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="scenario-grid">
+          <article class="scenario-card reveal">
+            <span class="scenario-tag">底线 · 1 年内</span>
+            <h3>在院内站稳“AI 课程骨干”</h3>
+            <p>1 门重构课程落地 + 1 个在研课题 + 1 篇在审论文。面对课程调整、专业评估或岗位变化，你有作品、有数据、有说辞，不再被动。</p>
+          </article>
+          <article class="scenario-card reveal">
+            <span class="scenario-tag">中线 · 2–3 年</span>
+            <h3>成为职称评审的合格竞争者</h3>
+            <p>省级课题 + 3 篇代表作 + 学生团队 + 教学成果。论文、项目、教学三条线互相引用，材料不再是临时拼凑。</p>
+          </article>
+          <article class="scenario-card scenario-up reveal">
+            <span class="scenario-tag">上线 · 3–5 年</span>
+            <h3>成为方向带头人，拥有跨体制选择权</h3>
+            <p>“AI4SE × 管理决策”方向教授 / 带头人；为院校、金融机构与政府部门提供 AI 治理与系统工程咨询——留下有底气，离开也有选择。</p>
+          </article>
+        </div>
+
+        <blockquote class="resilience-quote reveal">
+          <p>“底气不是‘我什么都会’，而是‘我知道自己解决哪一类问题，并且拿得出证据’。”</p>
+          <footer>—— 这 50 天真正要建成的东西</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============================ 07 TOOLKIT ============================ -->
+    <section class="section" id="toolkit">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker"><span>07</span> 执行 <em>TOOLKIT</em></p>
+          <h2>把计划变成今天的行动。</h2>
+          <p class="lead">先把启动日定下来，准备好的材料只有五样；其余资源在用到的那一天再打开。以下是本计划的全部工具与边界说明。</p>
+        </header>
+
+        <div class="action-deck reveal">
+          <div class="action-card action-main">
+            <span class="card-tag">启动面板 / LAUNCH PAD</span>
+            <h3>你的 50 天，从哪一天开始？</h3>
+            <div class="launch-fields">
+              <label class="date-field date-field-lg" for="startDateBottom">
+                <span>启动日</span>
+                <input type="date" id="startDateBottom">
+              </label>
+              <div class="launch-info">
+                <p><strong id="planRangeText">第 1 天 — 第 50 天</strong></p>
+                <p class="launch-sub" id="progressSummary">已完成 0 / 50 天 · 约 0 小时投入</p>
+              </div>
+            </div>
+            <div class="launch-actions">
+              <button class="btn btn-primary btn-sm" id="jumpTodayBtn" type="button">回到今日任务</button>
+              <button class="btn btn-outline btn-sm" id="exportMd" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>导出完整计划 (.md)
+              </button>
+              <button class="btn btn-outline btn-sm" id="printPlan" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9V3.5h11V9M6.5 17.5h11v3.2h-11zM4 9h16a1.5 1.5 0 0 1 1.5 1.5v6H18v-3.2H6v3.2H2.5v-6A1.5 1.5 0 0 1 4 9Z"/></svg>打印 / 存为 PDF
+              </button>
+              <button class="btn btn-danger-ghost btn-sm" id="resetProgress" type="button">清空本地进度</button>
+            </div>
+            <p class="launch-privacy">所有进度只保存在当前浏览器的 localStorage 中，不上传任何服务器；换设备或清理浏览器数据会丢失进度。</p>
+          </div>
+
+          <aside class="action-card action-checklist">
+            <span class="card-tag">开始前 / ONLY 5 THINGS</span>
+            <h3>你只需要准备五样东西</h3>
+            <ol class="prep-list">
+              <li><span>01</span><p><b>一个仓库或云文档</b>：ai50-sprint，放代码、笔记与每日日志。</p></li>
+              <li><span>02</span><p><b>Python 环境 + 模型入口</b>：Jupyter 与 PyTorch；一个 API Key 或 Ollama 本地模型（二选一即可）。</p></li>
+              <li><span>03</span><p><b>Zotero</b>：从第 1 天起收集文献，第 5 周你会感谢自己。</p></li>
+              <li><span>04</span><p><b>一个日历</b>：锁定每天固定的 60 分钟，先占位，再谈质量。</p></li>
+              <li><span>05</span><p><b>一位见证人</b>：同事、家人或学生，第 50 天来听你路演。</p></li>
+            </ol>
+          </aside>
+        </div>
+
+        <!-- 90 天延伸 -->
+        <div class="ninety reveal">
+          <div class="ninety-head">
+            <span class="card-tag">第 51–90 天 / KEEP THE FLYWHEEL SPINNING</span>
+            <h3>把势头变成节奏：90 天延伸计划</h3>
+            <p>50 天解决“从 0 到 1”，接下来 13 周解决“从 1 到可见成果”。每周保留 4–6 小时科研时间块，不再追求新内容密度。</p>
+          </div>
+          <div class="ninety-grid">
+            <article>
+              <span class="ninety-time">第 51–62 天</span>
+              <h4>定稿与提交</h4>
+              <ul>
+                <li>申报书按同事 / AI 评审意见定稿并提交。</li>
+                <li>论文按红队意见修改，投出或上预印本。</li>
+                <li>教学包在课堂上开始第一轮实施，收集前测数据。</li>
+              </ul>
+            </article>
+            <article>
+              <span class="ninety-time">第 63–76 天</span>
+              <h4>实验与数据</h4>
+              <ul>
+                <li>完成主实验或数据收集，保持每周实验日志。</li>
+                <li>记录教学数据：前测 / 后测、学生反馈、失败案例。</li>
+                <li>每两周一次同行交流，至少做 1 次跨院系请教。</li>
+              </ul>
+            </article>
+            <article>
+              <span class="ninety-time">第 77–90 天</span>
+              <h4>复盘与扩圈</h4>
+              <ul>
+                <li>处理投稿 / 返修，或把教学实施写成教改论文初稿。</li>
+                <li>启动 1 项学生大创 / 竞赛选题，形成小团队。</li>
+                <li>更新“职业韧性仪表盘”（教学创新 / 科研产出 / 工程作品 / 学术连接），设定下一个假期冲刺主题。</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- 资源清单 -->
+        <div class="resources reveal">
+          <div class="resources-head">
+            <span class="card-tag">资源清单 / CORE LIBRARY</span>
+            <h3>少即是多：每个阶段只开这几扇门</h3>
+            <p>版本会更新，以出版社、期刊与官网最新版本为准；论文请通过学校图书馆数据库获取。不要囤课，用到哪一天再打开哪一份。</p>
+          </div>
+          <div class="resource-grid">
+            <article class="resource-card">
+              <span class="res-phase phase-1">W1–W2 · 地基与内功</span>
+              <h4>数学、ML 与深度学习</h4>
+              <ul>
+                <li>3Blue1Brown《线性代数的本质》《神经网络》系列</li>
+                <li>《动手学深度学习》（D2L，李沐等）</li>
+                <li>《统计学习方法》李航（选读）</li>
+                <li>scikit-learn / PyTorch 官方教程；Deep Learning Tuning Playbook</li>
+              </ul>
+            </article>
+            <article class="resource-card">
+              <span class="res-phase phase-2">W3 · 大模型原理</span>
+              <h4>Transformer 与大模型</h4>
+              <ul>
+                <li>Karpathy《Zero to Hero》《Let's build GPT》；nanoGPT</li>
+                <li>Jay Alammar《The Illustrated Transformer》</li>
+                <li>《Attention Is All You Need》(2017)；InstructGPT (2022)；DPO (2023)</li>
+                <li>Phuong &amp; Hutter《Formal Algorithms for Transformers》(2022)</li>
+              </ul>
+            </article>
+            <article class="resource-card">
+              <span class="res-phase phase-2">W4 · 应用工程</span>
+              <h4>LLM 应用、Agent 与评测</h4>
+              <ul>
+                <li>Chip Huyen《AI Engineering》(O'Reilly, 2025)</li>
+                <li>Anthropic《Building Effective Agents》；OpenAI《A practical guide to building agents》</li>
+                <li>模型官方文档：Qwen / DeepSeek / OpenAI / Anthropic（按可用性选择）</li>
+                <li>OWASP Top 10 for LLM Applications；MCP 官方文档</li>
+              </ul>
+            </article>
+            <article class="resource-card">
+              <span class="res-phase phase-3">W5 · 系统工程</span>
+              <h4>系统工程与 MBSE</h4>
+              <ul>
+                <li>INCOSE Systems Engineering Handbook（第 5 版）；NASA SE Handbook</li>
+                <li>SysML v2 官方示例；ISO/IEC/IEEE 29148 需求工程摘要</li>
+                <li>目标期刊近 3 年 AI4SE / LLM for RE / MBSE 论文</li>
+                <li>Bengio, Lodi &amp; Prouvost (2021) EJOR；Elmachtoub &amp; Grigas (2022) Management Science</li>
+              </ul>
+            </article>
+            <article class="resource-card">
+              <span class="res-phase phase-3">W6 · 管理研究</span>
+              <h4>管理、运筹与财经</h4>
+              <ul>
+                <li>你的《运筹学》教材；OR-Tools / Mesa 官方文档</li>
+                <li>Gu, Kelly &amp; Xiu (2020) RFS；FinRL（可选）</li>
+                <li>Hevner et al. (2004) MISQ；Peffers et al. (2007) JMIS</li>
+                <li>《Causal Inference: The Mixtape》；目标期刊近 3 年 AI + 管理论文</li>
+              </ul>
+            </article>
+            <article class="resource-card">
+              <span class="res-phase phase-3">W7–90 天 · 转化</span>
+              <h4>写作、工具与合规</h4>
+              <ul>
+                <li>《The Craft of Research》；《Writing Science》</li>
+                <li>Zotero + Connected Papers / ResearchRabbit；Excalidraw</li>
+                <li>学校科研处课题申报模板与近年立项范文</li>
+                <li>《生成式人工智能服务管理暂行办法》；EU AI Act 风险分级摘要</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq reveal">
+          <div class="faq-head">
+            <span class="card-tag">常见问题 / FAQ</span>
+            <h3>执行前，先把这些疑问放下</h3>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>每天只有 60 分钟怎么办？</summary>
+              <div class="faq-body"><p>只做每天的“保底”任务；在路线图切换“60′ 保底”模式，加餐会自动隐藏。50 天的核心总量约 51 小时，足够完成 7 件作品的最小版本。质量与完成度优先于赶进度；如果某天只有 20 分钟，用“最小可行日”保住连续感。</p></div>
+            </details>
+            <details>
+              <summary>某天或某周彻底断了怎么办？</summary>
+              <div class="faq-body"><p>用“最小可行日（20 分钟）”保底不断链；缺 1 天不补双倍，次日只用加餐时段补最关键的一个任务；连续缺 3 天，先做复盘重排日历，砍掉加餐、保住 7 件作品。把 50 天顺延几天完全可以——计划服务于你，不是反过来。</p></div>
+            </details>
+            <details>
+              <summary>数学基础薄弱，能跟得上吗？</summary>
+              <div class="faq-body"><p>本计划只要求“够用的直觉”：会矩阵运算、懂概率与梯度的意义、能读懂公式在做什么。D2–D4 可以各多用 1 个加餐时段；遇到推导，先看 3Blue1Brown 建立画面，再回到公式与代码。不要在开头的数学细节上无限徘徊，后面会在 Attention 与损失函数里反复用到它们。</p></div>
+            </details>
+            <details>
+              <summary>没有 GPU，也不想花太多 API 费用？</summary>
+              <div class="faq-body"><p>全部核心实验都可以在 CPU + 免费额度 / 低价 API + 小模型（Ollama 3B–7B）上完成。不要一开始训练大模型：mini-GPT 用字符级小语料、2–4 层即可。W4 的 RAG 与工具调用可用小模型或 API，重点是评测与工程闭环，不是模型规模。</p></div>
+            </details>
+            <details>
+              <summary>选 Python 还是 Java 做原型？</summary>
+              <div class="faq-body"><p>用你最快能交付的栈。Python 生态更全、示例更多；Java（Spring AI / LangChain4j）是你的差异化优势。建议先 Python 快速验证概念，再在 D26 加餐把核心能力服务化为 Java API。不要同时学两套框架，也不要为了“用 Java”而拖慢作品交付。</p></div>
+            </details>
+            <details>
+              <summary>50 天后就能评上教授吗？</summary>
+              <div class="faq-body"><p>不能，也不应该这样承诺。50 天产出的是知识结构、7 件作品、1 条研究主线、1 套工作流与 90 天计划；教授是 2–4 年持续产出的结果。本计划的价值，是让你从“没有地图”变成“有一张可执行的地图和第一批证据”。职称、课题与期刊要求，请以所在学校与主管部门当年官方文件为准。</p></div>
+            </details>
+            <details>
+              <summary>如何避免 AI 代写导致学术不端？</summary>
+              <div class="faq-body"><p>守住三条红线：不编造文献、数据、结果与引用；不让 AI 代替核心论证与写作，只用于解释、提问、代码辅助、语言润色与红队审稿；按学校、期刊与基金要求声明 AI 使用。所有 AI 给出的引用必须逐条核验原文，涉及个人数据与企业数据先脱敏、先审查。</p></div>
+            </details>
+            <details>
+              <summary>这个网页的进度保存在哪里？换设备会同步吗？</summary>
+              <div class="faq-body"><p>进度与启动日只保存在当前浏览器的 localStorage 中，不上传服务器，也不会自动同步到其他设备或浏览器。换设备、清理浏览器数据或使用无痕模式会丢失进度；重要进度可随时用“导出完整计划 (.md)”留档。</p></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="closing reveal">
+          <p class="closing-kicker">ONE LAST THING</p>
+          <h3>50 天后，你不需要成为另一个谁。<br>你需要成为<em>“懂 AI 的系统工程与管理研究者”</em>。</h3>
+          <p>把今天的第一步走完：打开日历，锁定 60 分钟；打开编辑器，建一个叫 ai50-sprint 的仓库；然后回到第 1 天，写下你的三个问题。</p>
+          <div class="closing-actions">
+            <a class="btn btn-primary" href="#today">从今天开始</a>
+            <a class="btn btn-outline" href="#roadmap">回到 50 天路线图</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">50</span>
+        <div>
+          <p><strong>AI50 · 50 天 AI 跃迁计划</strong></p>
+          <p>AI × 系统工程 × 管理 · 写给一位 20 年 Java 架构师出身的高校教师</p>
+        </div>
+      </div>
+      <p class="footer-note">本页为个人学习与研究发展计划建议，不构成职称、课题、期刊录用或合规意见；相关要求以所在学校、主管部门、期刊与基金官方最新文件为准。文献、工具与政策信息请以官方来源核验。</p>
+      <p class="footer-meta">所有进度仅保存在本机浏览器 · 可打印 / 导出 Markdown · <a href="#top">回到顶部 ↑</a></p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">本页的路线图、进度记录与图表需要启用 JavaScript 才能交互；你仍然可以阅读页面上的静态说明。</div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

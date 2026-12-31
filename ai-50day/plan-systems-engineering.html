@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50 天学习计划｜AI + 系统工程 + 管理</title>
+<style>
+:root{color-scheme:light;--ink:#172b33;--sub:#4a5f68;--line:#c9d6d2;--brand:#0f6b57;--brand2:#0f6b57;--pale:#edf5f1;--amber:#8a5a0b;--amberpale:#fbf3e2;--bg:#f5f7f4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:#125b78;text-underline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+.hero,.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 32px;margin-bottom:20px}
+.hero{background:var(--pale);border-color:#b9d3c8}
+.tag{color:var(--brand);font-size:13px;letter-spacing:.08em}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:8px 0 12px}
+h2{font-size:26px;line-height:1.35;margin:4px 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:6px 0 12px}
+.lead{font-size:18px;max-width:820px}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid #b9d3c8}
+.controls label{font-size:14px;color:var(--sub)}
+input[type=date],button,select{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--brand);border-radius:8px;background:#fff;color:var(--brand);cursor:pointer}
+input[type=date]{color:var(--ink);border-color:var(--line);cursor:default}
+.bar{flex:1;min-width:180px;height:10px;background:#dbe7e1;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.count{font-size:14px;color:var(--sub);min-width:120px}
+nav{position:sticky;top:0;z-index:5;background:rgba(245,247,244,.96);border-bottom:1px solid var(--line);margin:0 -20px 20px;padding:10px 20px;display:flex;flex-wrap:wrap;gap:6px}
+nav button{border-color:var(--line);color:var(--sub);padding:3px 11px;font-size:14px}
+nav button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid3>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.grid3 h3{margin:0 0 6px}
+.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:14px 0 4px}
+.strip div{border-radius:8px;padding:8px 6px;font-size:13px;line-height:1.4;text-align:center;color:#fff;background:var(--brand)}
+.strip div:nth-child(2n){background:#1d8a70}
+.strip div:last-child{background:var(--amber)}
+.strip b{display:block;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+th,td{text-align:left;border:1px solid var(--line);padding:8px;vertical-align:top}
+th{background:var(--pale)}
+.week{padding-top:22px}
+.week.hidden{display:none}
+.whead{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;border-bottom:2px solid var(--brand);padding-bottom:10px;margin-bottom:14px}
+.whead .rn{font-size:14px;color:#fff;background:var(--brand);border-radius:6px;padding:2px 10px}
+.whead .days{color:var(--sub);font-size:14px}
+.whead .hours{color:var(--sub);font-size:14px}
+.box{border-left:3px solid var(--brand);background:var(--pale);padding:10px 16px;margin:12px 0}
+.box.amber{border-color:var(--amber);background:var(--amberpale)}
+.box b{color:var(--brand)}
+.box.amber b{color:var(--amber)}
+.day{display:grid;grid-template-columns:92px 1fr auto;gap:14px;padding:14px 0;border-top:1px solid #dde6e2;align-items:start}
+.day:first-of-type{border-top:0}
+.day .dn{font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.4}
+.day .dd{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.day h4{margin:0 0 4px;font-size:16px}
+.day .m{display:inline-block;font-size:12px;color:var(--amber);border:1px solid #e3c78f;border-radius:4px;padding:0 7px;margin-right:6px;background:#fff}
+.day .o{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.day .o:before{content:"当日产出：";color:var(--ink);font-weight:700}
+.day label{font-size:13px;color:var(--sub);white-space:nowrap;cursor:pointer;padding-top:3px}
+.day.done .dn{color:#8aa39a}
+.day.done h4{text-decoration:line-through;color:var(--sub)}
+.day.done{opacity:.62}
+ul,ol{padding-left:22px;margin:6px 0 10px}
+li{margin:3px 0}
+.muted{color:var(--sub);font-size:14px}
+footer{text-align:center;color:var(--sub);font-size:13px;margin-top:10px}
+@media(max-width:720px){.grid3{grid-template-columns:1fr}.strip{grid-template-columns:repeat(4,1fr)}.day{grid-template-columns:64px 1fr}.day label{grid-column:2}.hero,.card{padding:18px}}
+@page{size:A4;margin:13mm 14mm}
+@media print{html{scroll-behavior:auto}body{background:#fff;font-size:10.5pt;line-height:1.45}.wrap{max-width:none;padding:0}nav,.controls{display:none!important}.hero,.card,.grid3>div{border:0;border-radius:0;padding:0;margin:0 0 10px;background:#fff}.hero{border-bottom:2px solid var(--brand);padding-bottom:8px}h1{font-size:24pt}h2{font-size:16pt}h3{font-size:12pt}.lead{font-size:12pt}.week{padding-top:6px}.week.hidden{display:block}.week{break-before:page}.week:first-of-type{break-before:auto}.day{break-inside:avoid;padding:7px 0}.day label{display:none}.day.done{opacity:1}.day.done h4{text-decoration:none;color:var(--ink)}#link,#final,#res{break-before:page}.box,li,tr{break-inside:avoid}.day .m{border-color:#c9a866}table{font-size:9.5pt}footer{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero" id="top">
+<div class="tag">高校教师假期研修计划 · 50 天 · 每天 1–2 小时</div>
+<h1>用 AI 把管理语言变成可信决策</h1>
+<p class="lead">面向有 20 年 Java 全栈与架构经验、主讲《AI技术应用》《运筹学》的管理学院教师。50 天只做三件事：补齐 AI 底层原理，打通“需求 → 模型 → 求解 → 验收”的系统工程链路，把过程沉淀为课堂、论文构想与职称证据。</p>
+<p><strong>贯穿案例：</strong>学院实训室排班。早、晚班各需一人，每人最多一班；甲、乙只能值早班，成本为 1 和 3；丙早晚皆可，成本为 5。合规最低成本是 6（甲早、丙晚）。若 AI 漏译“乙只能值早班”，求解器会给出成本 4 的“最优”班表。求解器没有算错，它精确求解了一个错误的问题。这个问题在课堂上可教、在科研上可检验、在管理各学科中可迁移。</p>
+<div class="controls">
+<label>开始日期 <input type="date" id="start"></label>
+<div class="bar"><i id="pbar"></i></div>
+<span class="count" id="pcount">已完成 0 / 50 天</span>
+<button type="button" id="reset">清空进度</button>
+<button type="button" onclick="window.print()">打印 / 另存 PDF</button>
+</div>
+</header>
+
+<nav id="nav">
+<button type="button" class="on" data-w="all">全部</button>
+<button type="button" data-w="w1">第1周</button>
+<button type="button" data-w="w2">第2周</button>
+<button type="button" data-w="w3">第3周</button>
+<button type="button" data-w="w4">第4周</button>
+<button type="button" data-w="w5">第5周</button>
+<button type="button" data-w="w6">第6周</button>
+<button type="button" data-w="w7">第7周</button>
+<button type="button" data-w="w8">第50天</button>
+</nav>
+
+<section class="card">
+<div class="tag">总体设计</div>
+<h2>七个阶段，一条主线</h2>
+<div class="strip">
+<div><b>第1周</b>AI 基础</div>
+<div><b>第2周</b>大模型原理</div>
+<div><b>第3周</b>需求可追踪</div>
+<div><b>第4周</b>求解与验算</div>
+<div><b>第5周</b>反馈与实验设计</div>
+<div><b>第6周</b>对照实验</div>
+<div><b>第7周</b>教学科研转化</div>
+<div><b>D50</b>总验收</div>
+</div>
+<div class="grid3">
+<div><h3>补短板：AI 底层</h3><p class="muted">前两周不装框架，用手算和反例搞懂梯度、注意力、训练目标、检索与微调的边界。已有把握的内容用一道反例免修。</p></div>
+<div><h3>做贯通：系统工程</h3><p class="muted">中间四周把排班需求做成可追踪的系统：原句 → 规则编号 → 约束 → 求解 → 独立验算 → 变更影响，并用对照实验检验一种改进。</p></div>
+<div><h3>留成果：教学科研职业</h3><p class="muted">最后一周把同一个案例变成两门课的教学设计、一把评分量规、一份两页研究构想和一张职称证据差距表。</p></div>
+</div>
+<h3>每天 60 / 90 / 120 分钟怎么分配</h3>
+<table>
+<thead><tr><th style="width:110px">投入</th><th>安排</th></tr></thead>
+<tbody>
+<tr><td>60 分钟（保底）</td><td>10 分钟闭卷回忆昨天 → 15 分钟读指定小节或例题 → 25 分钟完成当天最小动作 → 10 分钟保存产物并记录一个错误。时间到此为止。</td></tr>
+<tr><td>90 分钟（标准）</td><td>多出的 30 分钟用于更换一个输入，检查结论是否仍然成立。每周第七天不学新内容，只补缺和复盘。</td></tr>
+<tr><td>120 分钟（上限）</td><td>再多的 30 分钟三选一：读一张论文结果表、请同事复核一道题、录一段微课。不用双倍时间补漏。</td></tr>
+</tbody>
+</table>
+<h3>研究问题（假设，待检验）</h3>
+<p>同一模型处理同一排班题时，第二轮收到<strong>定位到规则编号的校验反馈</strong>，是否比仅被要求“请自检”交付更少的违规班表？额外的人工复核时间是多少？两组复用同一题、同一模型、同一首轮输出、同一求解器，各限一次修订。主指标为 6 道可行留出题中交付合规班表的题数，负例（2 道确实无解）单列；同时记录硬规则遗漏数、成本差和复核分钟数。B 组没有更好同样有价值：要分清是反馈器没看见语义遗漏，还是修正引入了新错误。</p>
+<div class="box"><b>50 天的边界：</b>完成的是方法可行性预实验，不是对普遍效果的证明。只用虚构人员和公开材料，不上传师生数据，不训练大模型，不开发后台界面。</div>
+</section>
+
+<div id="weeks"></div>
+
+<section class="card" id="final">
+<div class="tag">D50 · 总验收</div>
+<h2>用四项证据衡量进步，而不是“看了多少课”</h2>
+<table>
+<thead><tr><th style="width:120px">维度</th><th>验收线</th><th style="width:34%">不足时怎么办</th></tr></thead>
+<tbody>
+<tr><td>AI 原理</td><td>D01 的五道诊断题至少四题能举反例；能在纸上走通一次梯度更新或注意力计算。</td><td>用两次 30 分钟只补最弱的一项，不回炉整门课。</td></tr>
+<tr><td>系统工程</td><td>正确输入可复现；故意删掉的约束能被独立验算发现；人手不足时报告不可行而不是伪装成功。</td><td>重做追踪表与验算器，再扩展案例。</td></tr>
+<tr><td>科研</td><td>8 道留出题的 A/B 原始记录齐全，正负例分报，结论写明反例与局限。</td><td>缺证据就标为探索性，先补日志，不追加有利题目。</td></tr>
+<tr><td>教学与职业</td><td>两份课案、一把量规、一份两页构想、一张按本校文件核实的差距表。</td><td>先与教研室约一次试讲或评议，不把构想写成已有成果。</td></tr>
+</tbody>
+</table>
+<h3>开学后 90 天</h3>
+<ul>
+<li><strong>第 1–30 天｜教学：</strong>两门课各试用一次，保留授课记录、匿名作业样例与量规得分。课堂改进与科研数据采集分开；学生数据用于研究前，先按学校要求完成伦理审查或豁免、授权与知情同意。</li>
+<li><strong>第 31–60 天｜科研：</strong>请一位人力资源或运营管理教师、一位实际排班人员审题；在授权范围内扩展到第二个部门，区分“规则漏译”与“管理者偏好不一致”，建立独立标注与分歧裁决。</li>
+<li><strong>第 61–90 天｜职业：</strong>在系内报告预实验。信号稳定且有外部数据，推进论文或课题申请；信号弱，先打磨案例库与教改项目。按本校认可的口径归档，并向人事处复核申报序列、资历、代表作和教学要求。</li>
+</ul>
+<p><strong>长期方向：</strong>研究 AI 如何在多方约束的管理系统中辅助需求建模、暴露模型偏差并支持人的决策。排班是第一个可控场景，后续可迁移到运营资源配置、人力公平、项目资源冲突；每次只换一个场景或一个机制，保留基线与可验证接口。</p>
+</section>
+
+<section class="card" id="link">
+<div class="tag">与教学、科研、职业发展的衔接</div>
+<h2>同一份材料，三种用途，三种证据标准</h2>
+<div class="grid3">
+<div><h3>教学</h3><p>《AI技术应用》考“能否发现模型误读并用原文举证”；《运筹学》考“能否正确建模、验算并解释取舍”。同一案例、不同目标。</p><p class="muted">证据：课案、匿名作业、量规得分。</p></div>
+<div><h3>科研</h3><p>先做能被推翻的小问题，再扩展场景。8 道合成题是预实验，不报告为普遍效果。</p><p class="muted">证据：冻结的协议、逐题原始记录、错误机理分析。</p></div>
+<div><h3>职业</h3><p>用本校职称文件倒推所需成果，区分已设计、已试讲、已有成效证据三种状态。</p><p class="muted">证据：条件对照表、试讲记录、合作与申报时间表。</p></div>
+</div>
+<h3>如何推动系统工程与管理各学科的应用</h3>
+<ul>
+<li><strong>对系统工程：</strong>把需求追踪、独立验证、变更影响分析做成 AI 生成模型时必经的检查点，研究哪些环节可以交给模型，哪些必须由人批准。</li>
+<li><strong>对管理学科：</strong>排班可改写为人力资源的公平轮班、运营管理的需求高峰增员、项目管理的人员冲突；每次迁移都重新确认决策者和评价指标。</li>
+<li><strong>保持前沿敏感：</strong>每读一篇新论文只问三个问题：它替代了哪一步？和哪个基线比？在我的失败题上是否仍然成立？能回答再引入，不因模型换代重做课程。</li>
+</ul>
+</section>
+
+<section class="card" id="res">
+<div class="tag">阅读入口</div>
+<h2>按任务读，不按课程目录读</h2>
+<ul>
+<li><strong>第 1–2 周：</strong><a href="https://zh.d2l.ai/" target="_blank" rel="noopener">《动手学深度学习》中文版</a>，只取线性回归、自动微分、注意力机制小节；<a href="https://huggingface.co/learn/llm-course/chapter1/1" target="_blank" rel="noopener">Hugging Face LLM Course</a> 只查 Transformer、分词与预训练术语。</li>
+<li><strong>第 3–4 周：</strong><a href="https://developers.google.com/optimization/scheduling/employee_scheduling" target="_blank" rel="noopener">OR-Tools 官方排班例题</a>，借用布尔变量与排班约束写法，替换成自己的题面。熟悉 Java 就用 Java，不花一周补 Python 语法。</li>
+<li><strong>第 5 周：</strong><a href="https://arxiv.org/abs/2405.17743" target="_blank" rel="noopener">Huang 等，ORLM（Operations Research，2025）</a>，关注 IndustryOR 衡量什么，以及“求得解”与“模型忠实”是否等价；<a href="https://doi.org/10.1017/pds.2026.10630" target="_blank" rel="noopener">Model context protocol for MBSE（Proceedings of the Design Society，2026）</a>，比较模型直接操作与经工具约束修改系统模型的差别。</li>
+<li><strong>第 7 周：</strong><a href="https://gsgl.zjsu.edu.cn/2026/1203/c77a235889/page.htm" target="_blank" rel="noopener">智能建模、运筹重构与管理学科变革（浙江工商大学报告纪要）</a>，用于界定本土教学与学科问题，不作实证依据。</li>
+</ul>
+<h3>每周复盘只写四句</h3>
+<p class="muted">① 我现在能独立解释或运行什么？ ② 哪条反例改变了我的判断？ ③ 这件事在课堂或研究中怎么用？ ④ 下周只修哪一个短板？</p>
+</section>
+
+<footer>日次与具体日期无关，寒假或暑假均可从任意一天开始。进度保存在本浏览器中。</footer>
+</div>
+
+<script>
+const WEEKS=[
+{n:1,range:"D01–D07",title:"从软件“通过测试”到模型“能泛化”",hours:"约 7–11 小时",out:"一页基础诊断卡、一个“预测更准不等于决策更好”的数值例子、职称条件来源清单。",review:"D07：不看笔记重算一次梯度，口述一次数据泄漏；找出本校现行职称文件，拿不到就列出来要向人事处核实的问题。做不到，用下周一次加时段重做，不重看整套课程。",days:[
+{d:1,t:"闭卷诊断五问",c:"回答：损失为何会下降；训练与测试为何分开；注意力在计算什么；检索为何不能保证真实；最优解为何可能不合规。每题按不会、能讲、能举反例记 0、1、2 分，选两项最弱点。",m:"诊断自测",o:"10 分制起点卡；排班例题的纸笔答案"},
+{d:2,t:"矩阵与向量",c:"把一周虚拟客流和开放时段写成矩阵 X，需求写成向量 y；手算一次 Xw，核对维度与单位。",m:"手算推导",o:"一张标注维度和单位的预测草图"},
+{d:3,t:"损失与梯度",c:"用两条样本手算均方误差和单参数梯度，更新一次权重；再把学习率调大，观察损失怎样变化。",m:"手算推导",o:"两种步长的损失对照；一句话说明梯度方向"},
+{d:4,t:"概率与决策",c:"用 10 次虚拟到岗记录估计缺勤率，比较 1/2 与 5/10 两个估计的证据强弱；把“预测概率”和“配班规则”分开写。",m:"手算推导",o:"一道概率、决策与不确定性的课堂例题卡"},
+{d:5,t:"预测基线",c:"把 12 天虚拟客流按时间切分，只用前 8 天拟合，分别用历史均值和简单线性预测估计后 4 天，计算平均绝对误差。",m:"对照实验",o:"两组误差；标出一处可能的数据泄漏"},
+{d:6,t:"预测误差与决策损失",c:"分别计算一次高峰低估和一次闲时高估的绝对误差；设缺员损失是富余损失的 3 倍，比较同样误差下的管理损失。",m:"手算推导",o:"一个数值反例：误差更小，损失未必更小"},
+{d:7,t:"复盘与职称条件",c:"闭卷重算梯度，口述数据泄漏；查找本校现行职称评审文件，记录教学、科研、项目各类要求的原文和出处。",m:"复盘写作",o:"一页基础诊断；职称条件来源与待核项"}]},
+{n:2,range:"D08–D14",title:"理解大模型：不把流畅当成准确",hours:"约 7–11 小时",out:"一张大模型原理讲义、一道学生可手算的练习题及答案。",review:"D14：用 5 分钟白板讲解“从一个词到一条漏掉的约束”，对照 D01 的两项短板自测；讲不清的地方改写成学生能动手算的题。",days:[
+{d:8,t:"分词与嵌入",c:"对“甲不能值晚班”和“甲不宜值晚班”做分词观察；用三维玩具词向量算一次点积，区分切分、嵌入和语义解释。",m:"手算推导",o:"两句规则的硬性/偏好标签；一次向量计算"},
+{d:9,t:"注意力机制",c:"选 3 个词，用二维 Q、K、V 手算一个位置的注意力权重和加权和，画出因果掩码屏蔽了谁。",m:"手算推导",o:"一份单头注意力计算纸，能说明权重不是事实的可信度"},
+{d:10,t:"训练目标",c:"对“下一个词”的三个候选概率手算正确词的负对数损失；画一层 Transformer 的残差与前馈，回看为什么预测词不等于验证约束。",m:"手算推导",o:"一张训练目标与失误机制的对应图"},
+{d:11,t:"输出波动",c:"同一句排班需求生成三次，逐条核对硬性规则；可调温度就改变一次，否则只记录重复输出。记下模型名称与日期。",m:"对照实验",o:"三次输出的差异表（不当作三道独立题）"},
+{d:12,t:"检索、微调与工具",c:"用“规则更新了”“输出格式总出错”“需要求最优解”三张卡片，判断该用检索、监督微调还是外部工具；读 LoRA 简介，写清它改变哪些参数。",m:"阅读选型",o:"一页技术选型表：什么时候不该训练模型"},
+{d:13,t:"后训练与推理时验证",c:"理解示范学习、偏好或可验证奖励、多生成再验证的概念；给两份候选班表打分，找出一个“得分高但漏需求”的反例。",m:"阅读选型",o:"一张奖励设计卡（不实施强化学习训练）"},
+{d:14,t:"复盘与讲义",c:"完成 5 分钟讲解；把最难讲明白的一点改写成一道练习题。",m:"试讲复盘",o:"一页讲义、一道练习题及参考答案"}]},
+{n:3,range:"D15–D21",title:"系统工程：把管理语言翻译成可追踪的需求",hours:"约 7–11 小时",out:"需求字段说明、追踪矩阵、4 道开发题、8 道留出题（6 道可行、2 道无解）及人工答案。",review:"D21：从一条规则追到对应测试，再反向追溯；复核题面有无歧义；冻结留出题和答案的版本，此后不再用它们改提示。",days:[
+{d:15,t:"系统边界",c:"画出排班系统边界：管理者、助教、服务对象各自要什么；标明哪些由系统建议，哪些必须由人批准。",m:"建模绘图",o:"一张边界图和三个可能相互冲突的评价指标"},
+{d:16,t:"需求字段",c:"写 4 条虚构规章，分别含“必须、不得、尽量、除非”；规定字段：编号、原文、对象、时段、硬性或偏好、参数、例外。",m:"建模标注",o:"字段说明和 4 个手工标注示例"},
+{d:17,t:"结构化抽取",c:"编写 4 道开发题，让模型按字段输出 JSON；对照原句标出漏译、错译和无依据新增，评分以人工为准。",m:"编码实验",o:"开发题、人工答案和一页错误清单"},
+{d:18,t:"最小检索增强",c:"用 4 条规章做最小检索增强生成：先按关键词选两条，再据此抽取；构造一次因否定或例外导致的漏检，区分“没找到”和“找到了却理解错”。",m:"编码实验",o:"4 个查询的命中记录和一个“引用不支持结论”的反例"},
+{d:19,t:"追踪矩阵与留出题（一）",c:"把每条规则连到字段和预期测试；编写 4 道留出题及人工答案，覆盖资格、时段、容量和措辞，类型要区别于开发题。",m:"建模写作",o:"追踪矩阵第一版；独立存放的 4 道题"},
+{d:20,t:"留出题（二）",c:"再写 4 道，使总数达到 6 道可行、2 道无解，并写出可行见证或矛盾证明；把“尽量”被误判为“必须”单列为一类错误。",m:"建模写作",o:"8 道题的人工判定和评分要点"},
+{d:21,t:"复盘与冻结",c:"完成正反向追溯和题面复核，冻结题集版本。",m:"复盘写作",o:"题集 v1、追踪矩阵、歧义与待确认清单"}]},
+{n:4,range:"D22–D28",title:"运筹求解与独立验算",hours:"约 7–14 小时",out:"一个可重跑的排班原型：结构化规则到班表，附独立验算和运行说明。",review:"D28：从空目录按说明跑通一题；临时改变一条需求并指出受影响的测试；用管理者听得懂的话讲一次公平与成本的取舍。未通过验收不加入代理框架。",days:[
+{d:22,t:"数学模型",c:"写二元变量 x[人,班]；列出班次覆盖、个人班数上限、可用性与资格、最小成本的表达式；手算首页例题。",m:"手算推导",o:"一页数学模型和成本 6 的可行见证"},
+{d:23,t:"调用求解器",c:"修改官方排班样例还原三人两班问题；打印变量、求解状态、班表和成本。只做命令行。",m:"编码实现",o:"可运行的人工标准模型和一次运行记录"},
+{d:24,t:"规则到约束的转换器",c:"实现固定类型的“字段到约束”转换；未知规则明确报告“待人工处理”，不静默跳过。模型只生成字段，不执行模型生成的代码。",m:"编码实现",o:"从 JSON 到班表的最短路径"},
+{d:25,t:"独立验算",c:"根据原文另写验算器或人工核对表，不复用转换器；故意删掉乙的时段限制，确认能抓到成本 4 的伪优解。",m:"编码测试",o:"一次故意失败和修复后的通过记录"},
+{d:26,t:"硬性规则与偏好",c:"先求最低成本，再加入公平惩罚重求；方案不变就调整惩罚阈值并解释原因。",m:"对照实验",o:"一张成本与工作量差异对照；两类管理者各自的选择"},
+{d:27,t:"变更与不可行",c:"模拟晚班需求增加或人员缺勤，重新求解并记录影响；区分已证明无解与求解超时，无解时给出人工处理建议。",m:"编码实验",o:"原计划、扰动后的计划和无法承诺的服务边界"},
+{d:28,t:"复盘与原型验收",c:"按说明重跑，演示正确解、伪优解、无解三种情况。",m:"复盘演示",o:"原型 v1、运行说明、正常与失败演示各一例"}]},
+{n:5,range:"D29–D35",title:"反馈工作流与实验设计",hours:"约 7–11 小时",out:"一条带回执反馈的固定流程、一页冻结的实验协议、一张空白结果表。",review:"D35：冻结 A/B 指令、求解器时限、指标和评分要点，写下什么结果会推翻原假设。能回答：如果 B 更好，如何排除“只是多问了一次”？",days:[
+{d:29,t:"固定流程与停止条件",c:"画出固定步骤：抽取、检查、一次修订、求解、交付或转人工；对比自主智能体，标明哪些步骤允许模型决定，哪些必须固定。",m:"建模绘图",o:"五步流程和停止条件（不引入多智能体编排）"},
+{d:30,t:"模型外检查",c:"实现两个不依赖模型的检查：字段类型与取值范围、引用编号与原文标记是否对应；按“规则号、错误、待确认”返回。",m:"编码实现",o:"两条可定位的异常记录；列出检查器发现不了的语义错误"},
+{d:31,t:"A/B 两种修订",c:"固定 A 组的自检指令，给 B 组加入检查结果；在两道开发题上复用同一份首轮输出，各修订一次。",m:"编码实验",o:"4 份第二轮输出和指令版本"},
+{d:32,t:"停止与人工接管",c:"用另外两道开发题测试反馈无效、修正引入新错、重复调用三种情况；设置超时和一次重试上限。不使用留出题。",m:"编码实验",o:"错误分类、停止与人工接管记录"},
+{d:33,t:"精读两篇论文",c:"读 ORLM 的任务与评估部分，再读模型驱动系统工程论文的案例部分；各摘录“作者测了什么”，不只摘结论。",m:"精读论文",o:"两行文献笔记：问题、对照、指标、不能支持的结论"},
+{d:34,t:"结果表与前沿摘要",c:"预先写好结果表，用一道开发题演练复核计时、成本差、超时与无解如何记录；再读一个前沿摘要，只记它可能改变哪个实验环节。",m:"建模写作",o:"评分说明与空白结果表；一条技术取舍记录"},
+{d:35,t:"复盘与协议冻结",c:"冻结流程与指标，写下推翻假设的条件。",m:"复盘写作",o:"带日期的实验协议和冻结版本号"}]},
+{n:6,range:"D36–D42",title:"在没见过的题上做对照实验",hours:"约 7–11 小时",out:"8 对逐题原始记录、一张结果汇总表、两张错误机理卡、一份预实验报告。",review:"D42：写 300 字结论：观察到什么、付出什么、不能推出什么；请同事盲核 2 题，无人可约就打乱顺序自核并注明不是独立复核。",days:[
+{d:36,t:"留出题 1–2",c:"生成成对的 A/B 输出并封存，再对照人工规则评分；不看着答案改提示。",m:"对照实验",o:"2 对原始记录，包含所有失败"},
+{d:37,t:"留出题 3–4",c:"同法进行；复核计时从看到结果开始，到判定交付或退回为止；交替先看 A 或 B。",m:"对照实验",o:"2 对记录及复核时间"},
+{d:38,t:"留出题 5–6",c:"同法进行；多个可行班表逐项验算，不因与手写排法不同而判错；未证明最优就不记为最优。",m:"对照实验",o:"2 对记录；可行性与成本分开判定"},
+{d:39,t:"留出题 7–8",c:"跑完最后两题并补齐缺项；把无解、超时、格式失败、人工拒绝分开标记。",m:"对照实验",o:"最后 2 对记录，共 8 对，逐题可查"},
+{d:40,t:"汇总",c:"计算可行题合规数（/6）、无解识别数（/2）、B 组修好和改坏的题数；复核时间报告中位数并附逐题数值。",m:"分析写作",o:"逐题结果表和汇总表，不填占位数字"},
+{d:41,t:"错误机理",c:"回看共用的首轮输出，区分首轮即对、自检修好、反馈独有修正、修正引入新错；挑两道结果不同的题做原文到班表的追溯。",m:"分析写作",o:"两张错误机理卡；两组完全相同时分析检查器为何没起作用"},
+{d:42,t:"复盘与预实验报告",c:"撰写结论与局限，安排盲核。",m:"复盘写作",o:"预实验报告和局限清单"}]},
+{n:7,range:"D43–D49",title:"转化为课堂、科研构想与职称证据",hours:"约 7–11 小时",out:"两份 45 分钟课案、一把 10 分量规、一份两页研究构想、一张职称证据差距表、90 天行动草案。",review:"D49：请另一位老师只凭材料备课，并能说出研究要检验的机制；成果包注明哪些已设计、哪些已试讲、哪些尚无学习成效证据。",days:[
+{d:43,t:"《AI技术应用》课案",c:"45 分钟：看伪优解 5 分钟，读规则 10 分钟，对照抽取 15 分钟，修复 10 分钟，提交课堂小结条 5 分钟。",m:"教学设计",o:"课案、学生材料和退出题“引用存在为什么仍可能错”"},
+{d:44,t:"《运筹学》课案",c:"45 分钟：给题 5 分钟，写变量 10 分钟，建模求解 15 分钟，审查伪优解 10 分钟，说明公平的代价 5 分钟。",m:"教学设计",o:"任务单、教师答案和多种可行解的评分原则"},
+{d:45,t:"评分量规",c:"制定 10 分量规：约束忠实 4 分、求解与验算 3 分、管理解释 2 分、过程证据 1 分；用一份流畅但违规的作业试评并修正。",m:"教学设计",o:"量规和一份带批注的示范作业"},
+{d:46,t:"研究构想",c:"按问题、机制、对照、证据、局限写两页；用文献笔记核对相近工作，未核实的新颖性写“待查”。",m:"学术写作",o:"研究构想 v1 和下一轮需要的数据与合作者"},
+{d:47,t:"跨学科迁移",c:"改写成一道其他学科的题：人力资源的公平轮班，或运营管理的需求高峰增员；说明保留哪些模块、重做哪些指标。",m:"学术写作",o:"一页迁移案例和一个不能直接推广的假设"},
+{d:48,t:"试讲",c:"做一次 10 分钟试讲或自录；请听众复述伪优解为何出现，按其误解修改一处。没有听众就记下开学后要验证的问题。",m:"试讲复盘",o:"试讲记录、修改前后对照、待验证的学习目标"},
+{d:49,t:"职称证据与 90 天计划",c:"按本校正式文件整理“条件原文、已有证据、缺口、下一步”；整理数据说明、代码与引用。",m:"复盘写作",o:"职称证据差距表、成果包索引、90 天行动草案"}]},
+{n:8,range:"D50",title:"总验收",hours:"约 1–2 小时",out:"前后测对照、一次现场重跑记录、开学后的第一个时间节点。",review:"D50：10 分钟闭卷重答 D01 五问；15 分钟从原始题面重新运行；15 分钟演示一条规则变更及其影响；10 分钟用一张表陈述实验与局限；10 分钟确定开学后的第一次试课或合作讨论。",days:[
+{d:50,t:"验收与下一学期",c:"按左侧五步完成验收；比较 D01 与 D50 对同一问题的回答，保留两份原稿。",m:"复盘演示",o:"前后测对照、重跑记录、下一步的负责人和日期"}]}
+];
+const KEY="ai-se-plan-50-v1";
+let state={done:{},start:""};
+try{const s=localStorage.getItem(KEY);if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}
+const box=document.getElementById("weeks");
+const fmt=d=>d.toLocaleDateString("zh-CN",{month:"long",day:"numeric",weekday:"short"});
+function dateOf(d){if(!state.start)return"";const s=new Date(state.start+"T00:00:00");if(isNaN(s))return"";s.setDate(s.getDate()+d-1);return fmt(s);}
+function render(){
+box.innerHTML=WEEKS.map(w=>`<section class="card week" data-week="w${w.n}" id="w${w.n}">
+<div class="whead"><span class="rn">第 ${w.n===8?"50 天":w.n+" 周"}</span><h2 style="margin:0">${w.title}</h2><span class="days">${w.range}</span><span class="hours">${w.hours}</span></div>
+<h3 style="margin-top:4px">本周主题</h3><p>${w.out}</p>
+${w.days.map(k=>`<div class="day${state.done[k.d]?" done":""}" id="d${k.d}">
+<div class="dn">D${String(k.d).padStart(2,"0")}<span class="dd">${dateOf(k.d)}</span></div>
+<div><h4>${k.t}</h4><p style="margin:0"><span class="m">${k.m}</span>${k.c}</p><p class="o">${k.o}</p></div>
+<label><input type="checkbox" data-d="${k.d}"${state.done[k.d]?" checked":""}> 完成</label>
+</div>`).join("")}
+<div class="box amber"><b>复盘节点｜</b>${w.review}</div>
+</section>`).join("");
+const n=Object.keys(state.done).filter(k=>state.done[k]).length;
+document.getElementById("pbar").style.width=(n/50*100)+"%";
+document.getElementById("pcount").textContent=`已完成 ${n} / 50 天`;
+box.querySelectorAll("input[type=checkbox]").forEach(el=>el.addEventListener("change",()=>{state.done[el.dataset.d]=el.checked;save();render();}));
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+const startEl=document.getElementById("start");
+startEl.value=state.start||"";
+startEl.addEventListener("change",()=>{state.start=startEl.value;save();render();});
+document.getElementById("reset").addEventListener("click",()=>{if(!confirm("确定清空全部完成记录和开始日期？"))return;state={done:{},start:""};startEl.value="";save();render();});
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{
+document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));
+const w=b.dataset.w;
+document.querySelectorAll(".week").forEach(s=>s.classList.toggle("hidden",w!=="all"&&s.dataset.week!==w));
+if(w!=="all")document.getElementById(w).scrollIntoView({block:"start"});
+}));
+render();
+</script>
+</body>
+</html>
